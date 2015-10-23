@@ -21,6 +21,8 @@ module Action
   end
 
   def trigger_if_true
+    return unless repository_name == 'blendle/test'
+
     payload['team']['name'] != 'services' && !all_labels_match
   end
 

@@ -7,7 +7,9 @@ module Action
   end
 
   def trigger_if_true
-    repository_name == 'blendle/test' && payload['action'] == 'opened'
+    return unless repository_name == 'blendle/test'
+
+    payload['action'] == 'opened'
   end
 
   def action

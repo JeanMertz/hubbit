@@ -7,6 +7,8 @@ module Action
   end
 
   def trigger_if_true
+    return unless repository_name == 'blendle/test'
+
     %w(lgtm :+1:).include?(payload['comment']['body'])
   end
 
