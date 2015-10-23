@@ -1,14 +1,19 @@
-# This action adds the "size/*" labels to each repository the "services" team is
-# added to. These labels are then used in the `add_size_label_to_pr` action.
+# This action adds all global labels to each repository the "services" team is
+# added to. These labels can then be used in the other actions.
 #
 module Action
-  SIZE_LABELS = {
-    'size/XS'  => '068D00',
-    'size/S'   => '64B400',
-    'size/M'   => 'EAB000',
-    'size/L'   => 'EA8800',
-    'size/XL'  => 'EA3D00',
-    'size/XXL' => 'EA0000'
+  LABELS = {
+    'size/XS'     => '068D00',
+    'size/S'      => '64B400',
+    'size/M'      => 'EAB000',
+    'size/L'      => 'EA8800',
+    'size/XL'     => 'EA3D00',
+    'size/XXL'    => 'EA0000',
+    'lgtm'        => '15DE00',
+    'priority/P0' => 'DB0119',
+    'priority/P1' => 'E64D0A',
+    'priority/P2' => 'FAC200',
+    'priority/P3' => 'FEF1B0'
   }.freeze
 
   def trigger_if_event
@@ -20,6 +25,6 @@ module Action
   end
 
   def action
-    SIZE_LABELS.each { |name, color| gh.add_label(repository_name, name, color) }
+    LABELS.each { |name, color| gh.add_label(repository_name, name, color) }
   end
 end
