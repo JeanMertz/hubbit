@@ -38,7 +38,7 @@ module Hubbit
     end
 
     def run?
-      (trigger_if_true == true) && (trigger_if_event.to_s == request.headers['X-Github-Event'])
+      (trigger_if_event.to_s == request.headers['X-Github-Event']) && (trigger_if_true == true)
     end
 
     def server_log(msg)
