@@ -21,10 +21,16 @@ module Action
   end
 
   def trigger_if_true
-    payload['team']['name'] == 'services'
+    payload['team']['name'] != 'services' && !all_labels_match
   end
 
   def action
     LABELS.each { |name, color| gh.add_label(repository_name, name, color) }
+  end
+
+  private
+
+  def all_labels_match
+    (LABELS.keys - gh.labels(repository_name)).empty?
   end
 end
