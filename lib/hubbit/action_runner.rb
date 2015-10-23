@@ -17,8 +17,8 @@ module Hubbit
       @action_path = action_path
       @request     = request
 
-      require File.expand_path(action_path)
-      self.class.prepend Action
+      load File.expand_path(action_path)
+      class << self; prepend(Action) end
     end
 
     def action
