@@ -1,4 +1,9 @@
-fail LoadError, 'missing: OCTOKIT_ACCESS_TOKEN' if ENV['OCTOKIT_ACCESS_TOKEN'].to_s.empty?
+required_envs = %w(
+  OCTOKIT_ACCESS_TOKEN
+  WEBHOOK_SECRET_TOKEN
+)
+
+required_envs.each { |env| fail LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
 
 require './app'
 run Hubbit::App.adapter

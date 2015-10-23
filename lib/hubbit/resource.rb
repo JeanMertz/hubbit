@@ -1,3 +1,5 @@
+require 'rack/utils'
+require 'openssl'
 require 'webmachine'
 require 'webmachine/adapters/rack'
 require 'hubbit/action_runner'
@@ -11,6 +13,16 @@ module Hubbit
   class EventsResource < Webmachine::Resource
     def allowed_methods
       %w(POST)
+    end
+
+    def is_authorized?(_) # rubocop:disable Style/PredicateName
+      hex = OpenSSL::HMAC.hexdigest(
+        OpenSSL::Digest.new('sha1'),
+        ENV['WEBHOOK_SECRET_TOKEN'],
+        request.body.to_s
+      )
+
+      Rack::Utils.secure_compare("sha1=#{hex}", request.headers['X-Hub-Signature'])
     end
 
     def content_types_provided
