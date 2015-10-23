@@ -12,8 +12,10 @@ Every action that we have, is served from the [actions](actions/) directory. In
 this directory, you can place a new file, that will be triggered whenever an
 event is sent from GitHub to Hubbit.
 
-Hubbit is subscribed to *all* events sent by GitHub, so any event that GitHub
-tells us about, can be turned into one or more actionables.
+Hubbit is subscribed to *all* [events sent by GitHub][], so any event that
+GitHub tells us about, can be turned into one or more actionables.
+
+[events sent by GitHub]: https://developer.github.com/webhooks/#events
 
 ## Actions
 
@@ -23,19 +25,21 @@ file, and define a couple of methods to get things going.
 The most simple Action would be:
 
 ```ruby
-def action
-  puts 'Hello, World!'
+module Action
+  def action
+    puts 'Hello, World!'
+  end
 end
 ```
 
 This action would print `Hello, World!` to the server logs. Not particularly
-useful, but hey, every tool needs a `Hello World` example!
+useful, but hey, every tool needs a hello world example!
 
 ### Action Triggers
 
 A *trigger* is a small snippet of code that tells Hubbit if your action should
-be performed for each event sent by GitHub. A trigger is nothing more than a
-Ruby method that has an expected outcome.
+be performed for the event sent by GitHub. A trigger is nothing more than a Ruby
+method that has an expected outcome.
 
 There are two triggers you can use to run, or skip your action on an event:
 
@@ -47,7 +51,7 @@ There are two triggers you can use to run, or skip your action on an event:
   methods documented below to decide the output of this trigger.
 
 All triggers follow the simple rule: if undefined, the action will run *unless*
-it is prevented to by any other defined trigger.
+it is prevented to by any other defined triggers.
 
 [the name of the event]: https://developer.github.com/webhooks/#events
 
