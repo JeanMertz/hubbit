@@ -27,12 +27,18 @@ module Action
   end
 
   def action
-    LABELS.each { |name, color| gh.add_label(repository_name, name, color) }
+    LABELS.each { |name, color| add_label(name, color) }
   end
 
   private
 
+  def add_label(name, color)
+    gh.add_label(repository_name, name, color)
+  rescue Octokit::UnprocessableEntity
+    true
+  end
+
   def all_labels_match
-    (LABELS.keys - gh.labels(repository_name)).empty?
+    (LABELS.keys - gh.labels(repository_name).map(&:name)).empty?
   end
 end

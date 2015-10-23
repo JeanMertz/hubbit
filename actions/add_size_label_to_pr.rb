@@ -20,11 +20,12 @@ module Action
 
   def issue_size_label
     case payload['pull_request']['additions'] + payload['pull_request']['deletions']
-    when 0..10    then 'size/XS'
-    when 11..50   then 'size/S'
-    when 51..200  then 'size/M'
-    when 201..500 then 'size/L'
-    else 'size/XL'
+    when 0..10     then 'size/XS'
+    when 11..50    then 'size/S'
+    when 51..200   then 'size/M'
+    when 201..500  then 'size/L'
+    when 501..2000 then 'size/XL'
+    else 'size/XXL'
     end
   end
 end
