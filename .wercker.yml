@@ -1,0 +1,53 @@
+box: ruby:2.2
+
+build:
+  steps:
+  - bundle-install:
+      jobs: "8"
+      without: production
+  - script:
+      name: rubocop
+      code: script -c "bundle exec rubocop" -e /dev/null
+  - script:
+      name: prepare artifacts
+      code: cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_OUTPUT_DIR/
+
+deploy:
+  registry:
+  - bundle-install:
+      path: vendor/bundle
+      jobs: "8"
+      deployment: true
+      without: test,development
+      frozen: true
+      clean: true
+  - script:
+      name: create image tag
+      code: export IMAGE_TAG=${WERCKER_GIT_COMMIT::5}
+  - script:
+      name: prepare application environment
+      code: |
+        mkdir /app
+        mv $WERCKER_SOURCE_DIR/config/start.sh /start
+        mv $WERCKER_SOURCE_DIR/* /app/
+        rm -r /pipeline
+  - internal/docker-push:
+      username: blendle+wercker
+      password: $QUAY_PASSWORD
+      repository: quay.io/blendle/hubbit
+      registry: https://quay.io
+      working-dir: /app
+      tag: $IMAGE_TAG
+      entrypoint: /start
+      cmd: puma -t 4:8 -w 3 --preload -p 80
+      ports: "80"
+  - internal/docker-push:
+      username: blendle+wercker
+      password: $QUAY_PASSWORD
+      repository: quay.io/blendle/hubbit
+      registry: https://quay.io
+      working-dir: /app
+      tag: latest
+      entrypoint: /start
+      cmd: puma -t 4:8 -w 3 --preload -p 80
+      ports: "80"

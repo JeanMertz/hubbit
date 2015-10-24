@@ -1,7 +1,9 @@
-# Hubbit - your personal GitHub automator
+# Hubbit - Your Personal GitHub Automator
 
 Hubbit is your friendly neighborhood bot, helping us automate :allthetings:
 related to the Blendle GitHub organization, and all its repositories.
+
+[![Build Status](https://app.wercker.com/status/8c9534a33b4f8133440f41635ba35977/s/master)](https://app.wercker.com/project/bykey/8c9534a33b4f8133440f41635ba35977) [![Image Repository](https://quay.io/repository/blendle/hubbit/status?token=daa44622-6951-4f27-990a-c982549ff323)](https://quay.io/repository/blendle/hubbit)
 
 ## How To Contribute
 
