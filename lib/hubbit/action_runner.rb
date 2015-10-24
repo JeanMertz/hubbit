@@ -29,11 +29,11 @@ module Hubbit
 
     def run!
       unless run?
-        server_log 'action triggers failed, skipping action'
+        server_log 'skipped...'
         return
       end
 
-      server_log 'action triggers passed, running action'
+      server_log 'RUNNING...'
       action
     end
 
