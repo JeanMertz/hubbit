@@ -29,11 +29,11 @@ module Hubbit
 
     def run!
       unless run?
-        server_log 'skipped...'
+        server_log 'skipped'
         return
       end
 
-      server_log 'RUNNING...'
+      server_log 'RUNNING'
       action
     end
 
