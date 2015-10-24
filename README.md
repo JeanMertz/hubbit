@@ -41,7 +41,7 @@ A *trigger* is a small snippet of code that tells Hubbit if your action should
 be performed for the event sent by GitHub. A trigger is nothing more than a Ruby
 method that has an expected outcome.
 
-There are two triggers you can use to run, or skip your action on an event:
+There are several triggers you can use to run, or skip your action on an event:
 
 * `trigger_if_event` – this trigger prevents the action from running if the
   returned string does not match [the name of the event][] sent by GitHub.
@@ -49,6 +49,12 @@ There are two triggers you can use to run, or skip your action on an event:
 * `trigger_if_true` – this trigger prevents the action from running if the
   method returns anything other than `true`. You can use any of the public
   methods documented below to decide the output of this trigger.
+
+* `trigger_if_self_event` – this trigger prevents any action to be taken on an
+  event initialized by the Hubbit GitHub account. It's basically a check to
+  prevent infinite action loops. In some cases it might be useful to override
+  this trigger (by having it return `true`), but in general, the default value
+  of this trigger will work for you.
 
 All triggers follow the simple rule: if undefined, the action will run *unless*
 it is prevented to by any other defined triggers.

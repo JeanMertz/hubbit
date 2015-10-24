@@ -38,7 +38,19 @@ module Hubbit
     end
 
     def run?
-      (trigger_if_event.to_s == request.headers['X-Github-Event']) && (trigger_if_true == true)
+      trigger_if_self_event? && trigger_if_event? && trigger_if_true?
+    end
+
+    def trigger_if_event?
+      trigger_if_event.to_s == request.headers['X-Github-Event']
+    end
+
+    def trigger_if_true?
+      trigger_if_true == true
+    end
+
+    def trigger_if_self_event?
+      trigger_if_self_event || payload['sender']['login'] != ENV['GITHUB_SELF_NAME']
     end
 
     def server_log(msg)
