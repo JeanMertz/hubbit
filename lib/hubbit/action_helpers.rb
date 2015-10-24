@@ -1,5 +1,6 @@
 require 'json'
 require 'octokit'
+require 'slack-notifier'
 
 module Hubbit
   # ActionHelpers
@@ -17,6 +18,23 @@ module Hubbit
 
     def payload
       JSON.parse(request.body.to_s)
+    end
+
+    def slack
+      @slack ||= Slack::Notifier.new(
+        ENV['SLACK_WEBHOOK_URL'],
+        username: 'Hubbit',
+        icon_emoji: ':blendle:'
+      )
+    end
+
+    def day_period
+      case Time.now.hour
+      when 6..11 then 'morning'
+      when 12..16 then 'afternoon'
+      when 17..23 then 'evening'
+      else 'night'
+      end
     end
   end
 end

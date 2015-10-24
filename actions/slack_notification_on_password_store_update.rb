@@ -1,0 +1,24 @@
+# Notify #developers Slack channel whenever the password-store master branch is
+# updated.
+#
+module Action
+  def trigger_if_event
+    'push'
+  end
+
+  def trigger_if_true
+    repository_name == 'blendle/password-store' && payload['ref'] == 'refs/heads/master'
+  end
+
+  def action
+    slack.ping message, channel: '#jean-test'
+  end
+
+  private
+
+  def message
+    "Good #{day_period.capitalize}! The [password store]" \
+    '(https://github.com/blendle/password-store) was updated with new ' \
+    "commits. Don't forget to update your local copy. _Happy Hackin'_"
+  end
+end

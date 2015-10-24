@@ -72,4 +72,11 @@ Several helper methods exist to use in an action:
 * `repository_name` – The GitHub repository name (if available) of the event
   (`blendle/frontend`).
 
+* `slack` – A preconfigured [Slack notifier][], to send message to our Slack
+  account.
+
+* `day_period` – The current period of the day (morning, afternoon, evening,
+  night).
+
 [GitHub client]: https://github.com/octokit/octokit.rb
+[Slack notifier]: https://github.com/stevenosloan/slack-notifier
