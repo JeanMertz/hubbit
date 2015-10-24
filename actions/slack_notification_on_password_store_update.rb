@@ -11,13 +11,13 @@ module Action
   end
 
   def action
-    slack.ping message, channel: '#jean-test'
+    slack.ping message, channel: '#developers'
   end
 
   private
 
   def message
-    "Good #{day_period.capitalize}! The [password store]" \
+    "Good #{day_period} everyone! I was just told the [password store]" \
     '(https://github.com/blendle/password-store) was updated with new ' \
     "commits. Don't forget to update your local copy. _Happy Hackin'_"
   end
