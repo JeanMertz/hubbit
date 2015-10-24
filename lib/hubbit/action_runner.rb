@@ -42,7 +42,7 @@ module Hubbit
     end
 
     def trigger_if_event?
-      trigger_if_event.to_s == request.headers['X-Github-Event']
+      [trigger_if_event].flatten.any? { |t| t.to_s == request.headers['X-Github-Event'] }
     end
 
     def trigger_if_true?
