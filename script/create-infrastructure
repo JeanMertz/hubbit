@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+basedir=$(cd "$( dirname "$0" )/.." && pwd)
+
+echo
+echo "WARN: This script should ONLY be used for an initial deploy."
+echo "      For updates, use script/deploy"
+echo
+read -r -p "Are you sure you want to proceed? [y/N] " response
+case $response in
+  [yY][eE][sS]|[yY]);;
+  *) exit 1;;
+esac
+
+. $basedir/.envrc
+export X_HUBBIT_ALLOW_CREATE_RESOURCES=true
+
+wercker build
+wercker deploy --deploy-target registry-latest
+wercker deploy --deploy-target create-resources

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+basedir=$(cd "$( dirname "$0" )/.." && pwd)
+
+echo
+echo "WARN: This script will deploy your local state, INCLUDING any uncommitted"
+echo "      changes. Use this script wisely!"
+echo
+read -r -p "Are you sure you want to proceed? [y/N] " response
+case $response in
+  [yY][eE][sS]|[yY]);;
+  *) exit 1;;
+esac
+
+. $basedir/.envrc
+export X_HUBBIT_ALLOW_ROLLING_UPDATE=true
+
+wercker build
+wercker deploy --deploy-target registry
+wercker deploy --deploy-target rolling-update

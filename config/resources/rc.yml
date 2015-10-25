@@ -1,0 +1,28 @@
+kind: ReplicationController
+apiVersion: v1
+metadata:
+  generateName: hubbit-
+spec:
+  template:
+    metadata:
+      labels:
+        app: hubbit
+        uid: hubbit
+    spec:
+      containers:
+        - image: quay.io/blendle/hubbit:latest
+          name: hubbit
+          env:
+            - name: GITHUB_SELF_NAME
+              value: blendle-hubbit
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: secrets
+              mountPath: /etc/secrets
+      volumes:
+        - name: secrets
+          secret:
+            secretName: hubbit
+      imagePullSecrets:
+        - name: docker-registry
