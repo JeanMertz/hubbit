@@ -11,6 +11,10 @@ group :production do
 end
 
 group :development, :test do
+  gem 'cucumber'
+  gem 'mocha'
   gem 'pry'
+  gem 'rack-test'
   gem 'rubocop'
+  gem 'test-unit'
 end

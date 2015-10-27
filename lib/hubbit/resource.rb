@@ -30,17 +30,25 @@ module Hubbit
     end
 
     def process_post
-      Dir['actions/*.rb'].each do |path|
+      action_paths.each do |path|
         begin
           ActionRunner.new(path, request).send(:run!)
         rescue => e
-          $stderr.puts "[#{File.basename(path, '.rb')}]: error running action:"
-          $stderr.puts e.message
-          $stderr.puts e.backtrace
+          Hubbit.logger.error [
+            "[#{File.basename(path, '.rb')}]: error running action:",
+            e.message,
+            e.backtrace
+          ].flatten
         end
       end
 
       true
+    end
+
+    private
+
+    def action_paths
+      Dir['actions/*.rb']
     end
   end
 

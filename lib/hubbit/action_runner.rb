@@ -25,8 +25,6 @@ module Hubbit
       fail NotImplementedError, 'action called that does not have the `action` method defined'
     end
 
-    private
-
     def run!
       unless run?
         server_log 'skipped'
@@ -36,6 +34,8 @@ module Hubbit
       server_log 'RUNNING'
       action
     end
+
+    private
 
     def run?
       trigger_if_self_event? && trigger_if_event? && trigger_if_true?
@@ -54,7 +54,7 @@ module Hubbit
     end
 
     def server_log(msg)
-      puts "[#{File.basename(action_path, '.rb')}]: #{msg}"
+      Hubbit.logger.info "[#{File.basename(action_path, '.rb')}]: #{msg}"
     end
   end
 end
