@@ -1,7 +1,4 @@
-Feature: Slack notification on password store update
-  Background:
-    Given I am testing the "slack_notification_on_password_store_update" action
-
+Feature: slack_notification_on_password_store_update
   Scenario: Trigger action when repository is "blendle/password-store" and master was updated
     Given The event "push" is triggered:
       """json

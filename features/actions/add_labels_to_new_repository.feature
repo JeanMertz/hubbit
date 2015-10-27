@@ -1,7 +1,4 @@
-Feature: Add Labels To New Repository
-  Background:
-    Given I am testing the "add_labels_to_new_repository" action
-
+Feature: add_labels_to_new_repository
   @vcr
   Scenario: Trigger action when all labels are missing
     Given The event "team_add" is triggered:

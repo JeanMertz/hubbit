@@ -1,7 +1,4 @@
-Feature: Add "needs rebase" label to PR
-  Background:
-    Given I am testing the "add_needs_rebase_label_to_pr" action
-
+Feature: add_needs_rebase_label_to_pr
   @vcr
   Scenario: Trigger action when PR is not opened or closed, and is not mergeable
     Given The event "pull_request" is triggered:

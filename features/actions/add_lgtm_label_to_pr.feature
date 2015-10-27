@@ -1,7 +1,4 @@
-Feature: Add LGTM Label To PR
-  Background:
-    Given I am testing the "add_lgtm_label_to_pr" action
-
+Feature: add_lgtm_label_to_pr
   @vcr
   Scenario: Trigger action when lgtm comment is made, and no lgtm label exists yet
     Given The event "issue_comment" is triggered:

@@ -1,7 +1,4 @@
-Feature: Add "size" label to PR
-  Background:
-    Given I am testing the "add_size_label_to_pr" action
-
+Feature: add_size_label_to_pr
   @vcr
   Scenario: Trigger action when PR is opened
     Given The event "pull_request" is triggered:

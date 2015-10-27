@@ -1,7 +1,4 @@
-Feature: Add "size" label to PR
-  Background:
-    Given I am testing the "delete_default_labels_from_repository" action
-
+Feature: delete_default_labels_from_repository
   @vcr
   Scenario: Trigger action when team is added and default labels exist
     Given The event "team_add" is triggered:
