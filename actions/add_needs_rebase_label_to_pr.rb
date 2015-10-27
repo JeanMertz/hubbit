@@ -1,5 +1,5 @@
-# This action adds a "size" label to each PR, to make it easier to decide which
-# PR to quickly review, and which to save for later.
+# This action adds a "needs rebase" label to an unmergable PR, helping
+# developers to spot PRs that could use a rebase.
 #
 module Action
   def trigger_if_event

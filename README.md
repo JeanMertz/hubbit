@@ -82,6 +82,9 @@ Several helper methods exist to use in an action:
 * `repository_name` – The GitHub repository name (if available) of the event
   (`blendle/frontend`).
 
+* `services_team_name` – The GitHub team containing the "blendle-hubbit"
+  account.
+
 * `slack` – A preconfigured [Slack notifier][], to send message to our Slack
   account.
 

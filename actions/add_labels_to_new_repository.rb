@@ -24,7 +24,7 @@ module Action
   def trigger_if_true
     return unless repository_name == 'blendle/test'
 
-    payload['team']['name'] != 'services' && !all_labels_match
+    payload['team']['name'] != services_team_name && labels_mismatch?
   end
 
   def action
@@ -34,12 +34,16 @@ module Action
   private
 
   def add_label(name, color)
+    return if remote_labels.include?(name)
+
     gh.add_label(repository_name, name, color)
-  rescue Octokit::UnprocessableEntity
-    true
   end
 
-  def all_labels_match
-    (LABELS.keys - gh.labels(repository_name).map(&:name)).empty?
+  def labels_mismatch?
+    (LABELS.keys - remote_labels).any?
+  end
+
+  def remote_labels
+    @remote_labels ||= gh.labels(repository_name).map(&:name)
   end
 end

@@ -16,6 +16,10 @@ module Hubbit
       payload['repository']['full_name']
     end
 
+    def services_team_name
+      'services'
+    end
+
     def payload
       JSON.parse(request.body.to_s)
     end
