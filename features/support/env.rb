@@ -11,4 +11,5 @@ Before do |scenario|
 
   action = File.basename(scenario.feature.file, '.feature')
   step %(I am testing the "#{action}" action)
+  step %(the Hubbit config file exists)
 end
