@@ -1,0 +1,34 @@
+require_relative '../../app'
+
+def app
+  Hubbit::App.adapter
+end
+
+TESTLOG = StringIO.new
+def Hubbit.log_output
+  TESTLOG
+end
+
+# NoOpHTTPClient is used by the Slack client during tests to skip the actual
+# sending of messages.
+#
+class NoOpHTTPClient
+  def self.post(_, _ = {})
+    # optionally: capture posted params when we want to test this
+  end
+end
+
+module Hubbit
+  # :no-doc:
+  module ActionHelpers
+    def services_team_name
+      'services-test'
+    end
+
+    def slack
+      @slack ||= Slack::Notifier.new(ENV['SLACK_WEBHOOK_URL'], http_client: NoOpHTTPClient)
+    end
+  end
+end
+
+After { TESTLOG.rewind }

@@ -17,8 +17,12 @@ module Action
   private
 
   def message
-    "Good #{day_period} everyone! I was just told the [password store]" \
-    '(https://github.com/blendle/password-store) was updated with new ' \
-    "commits. Don't forget to update your local copy. _Happy Hackin'_"
+    "Good #{day_period} everyone! I was just informed the [password store]" \
+    "(https://github.com/blendle/password-store) was updated by #{pusher}. " \
+    "Don't forget to update your local copy. _Happy Hackin'_"
+  end
+
+  def pusher
+    payload['pusher']['name']
   end
 end

@@ -1,0 +1,1029 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '2'
+      Status:
+      - 200 OK
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: "[]"
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:43 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"size/XS","color":"068D00"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '100'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/size/XS
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/XS","name":"size/XS","color":"068D00"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:43 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"size/S","color":"64B400"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '98'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/size/S
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/S","name":"size/S","color":"64B400"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:49 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"size/M","color":"EAB000"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '98'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/size/M
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/M","name":"size/M","color":"EAB000"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:50 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"size/L","color":"EA8800"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '98'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/size/L
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/L","name":"size/L","color":"EA8800"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:51 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"size/XL","color":"EA3D00"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '100'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/size/XL
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/XL","name":"size/XL","color":"EA3D00"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:51 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"size/XXL","color":"EA0000"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '102'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/size/XXL
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/XXL","name":"size/XXL","color":"EA0000"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:52 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"lgtm","color":"15DE00"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '94'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/lgtm
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/lgtm","name":"lgtm","color":"15DE00"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:53 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"priority/P0","color":"DB0119"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '108'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/priority/P0
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P0","name":"priority/P0","color":"DB0119"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:54 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"priority/P1","color":"E64D0A"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '108'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/priority/P1
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P1","name":"priority/P1","color":"E64D0A"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:54 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"priority/P2","color":"FAC200"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '108'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/priority/P2
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P2","name":"priority/P2","color":"FAC200"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:55 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"priority/P3","color":"FEF1B0"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '108'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/priority/P3
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P3","name":"priority/P3","color":"FEF1B0"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:56 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/labels
+    body:
+      encoding: UTF-8
+      string: '{"name":"needs rebase","color":"AFAFAF"}'
+    headers:
+      Accept:
+      - application/vnd.github.v3+json
+      User-Agent:
+      - Octokit Ruby Gem 4.1.1
+      Content-Type:
+      - application/json
+      Authorization:
+      - token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server:
+      - GitHub.com
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '112'
+      Status:
+      - 201 Created
+      X-Ratelimit-Limit:
+      - "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining:
+      - "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset:
+      - "<X-Ratelimit-Reset>"
+      Cache-Control:
+      - private, max-age=60, s-maxage=60
+      Etag:
+      - "<Etag>"
+      X-Oauth-Scopes:
+      - gist, repo, user
+      X-Accepted-Oauth-Scopes:
+      - ''
+      Location:
+      - https://api.github.com/repos/blendle/test/labels/needs%20rebase
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      X-Github-Media-Type:
+      - github.v3; format=json
+      X-Xss-Protection:
+      - 1; mode=block
+      X-Frame-Options:
+      - deny
+      Content-Security-Policy:
+      - default-src 'none'
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Expose-Headers:
+      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
+        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
+      Access-Control-Allow-Origin:
+      - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Served-By:
+      - "<X-Served-By>"
+      X-Github-Request-Id:
+      - "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/needs%20rebase","name":"needs
+        rebase","color":"AFAFAF"}'
+    http_version: 
+  recorded_at: Wed, 28 Oct 2015 07:45:56 GMT
+recorded_with: VCR 2.9.3
