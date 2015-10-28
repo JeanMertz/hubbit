@@ -34,11 +34,9 @@ module Hubbit
         begin
           ActionRunner.new(path, request).send(:run!)
         rescue => e
-          Hubbit.logger.error [
-            "[#{File.basename(path, '.rb')}]: error running action:",
-            e.message,
-            e.backtrace
-          ].flatten
+          Hubbit.logger.error "[#{File.basename(path, '.rb')}]: error running action:"
+          Hubbit.logger.error e.message
+          Hubbit.logger.error e.backtrace
         end
       end
 
