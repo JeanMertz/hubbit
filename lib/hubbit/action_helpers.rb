@@ -1,6 +1,7 @@
 require 'json'
 require 'octokit'
 require 'slack-notifier'
+require 'yaml'
 
 module Hubbit
   # ActionHelpers
