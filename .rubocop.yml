@@ -11,3 +11,6 @@ Metrics/LineLength:
 
 Metrics/MethodLength:
   Max: 15
+
+Style/MultilineOperationIndentation:
+  EnforcedStyle: indented
