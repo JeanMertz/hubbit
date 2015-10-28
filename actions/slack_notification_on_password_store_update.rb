@@ -22,8 +22,8 @@ module Action
     "Don't forget to update your local copy. _Happy Hackin'_"
   end
 
-  def pusher_name
-    @pusher_name ||= (
+  def pusher
+    @pusher ||= (
       user = gh.user(payload['pusher']['name'])
       user = user.name || user.login
       user.to_s.downcase.include?('koen') ? user : user.to_s.split.first
