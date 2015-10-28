@@ -17,8 +17,6 @@ module Action
   end
 
   def trigger_if_true
-    return unless repository_name == 'blendle/test'
-
     payload['team']['name'] != services_team_name && default_labels_exist?
   end
 
