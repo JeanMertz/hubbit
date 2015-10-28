@@ -38,7 +38,10 @@ module Hubbit
     private
 
     def run?
-      trigger_if_self_event? && trigger_if_event? && trigger_if_true?
+      trigger_if_self_event? &&
+        trigger_if_event? &&
+        trigger_if_allowed_by_hubbit_yml? &&
+        trigger_if_true?
     end
 
     def trigger_if_event?
@@ -53,8 +56,12 @@ module Hubbit
       trigger_if_self_event || payload['sender']['login'] != ENV['GITHUB_SELF_NAME']
     end
 
+    def trigger_if_allowed_by_hubbit_yml?
+      hubbit_config && !hubbit_config.fetch('exclude', []).include?(action_name)
+    end
+
     def server_log(msg)
-      Hubbit.logger.info "[#{File.basename(action_path, '.rb')}]: #{msg}"
+      Hubbit.logger.info "[#{action_name}]: #{msg}"
     end
   end
 end
