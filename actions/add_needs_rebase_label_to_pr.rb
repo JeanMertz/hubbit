@@ -7,8 +7,6 @@ module Action
   end
 
   def trigger_if_true
-    return unless repository_name == 'blendle/test'
-
     !%w(opened closed).include?(payload['action']) && not_mergeable?
   end
 
