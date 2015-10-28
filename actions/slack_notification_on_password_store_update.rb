@@ -22,7 +22,11 @@ module Action
     "Don't forget to update your local copy. _Happy Hackin'_"
   end
 
-  def pusher
-    payload['pusher']['name']
+  def pusher_name
+    @pusher_name ||= (
+      user = gh.user(payload['pusher']['name'])
+      user = user.name || user.login
+      user.to_s.downcase.include?('koen') ? user : user.to_s.split.first
+    )
   end
 end
