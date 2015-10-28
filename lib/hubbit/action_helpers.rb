@@ -48,10 +48,9 @@ module Hubbit
 
     def hubbit_config
       @config ||= (
-        return unless (content = gh.contents(repository_name, path: '.hubbit.yml'))
-
+        content = gh.contents(repository_name, path: '.hubbit.yml')
         content = Base64.decode64(content.content)
-        YAML.load(content) || nil
+        YAML.load(content) || {}
       )
     rescue Octokit::NotFound
       nil
