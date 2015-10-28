@@ -5,6 +5,14 @@ Given(/^I am testing the "([^"]*)" action$/) do |action|
   Hubbit::EventsResource.any_instance.expects(:action_paths).returns(["actions/#{action}.rb"])
 end
 
+Given(/^the Hubbit config file( does not)? exists?$/) do |negate|
+  hubbit_content(negate ? nil : {})
+end
+
+Given(/^the Hubbit config file contains:$/) do |content|
+  hubbit_content(YAML.load(content))
+end
+
 Then(/^the action "([^"]*)" should( not)? have fired$/) do |event, negate|
   string = negate ? 'skipped' : 'RUNNING'
 
@@ -31,4 +39,8 @@ end
 
 Then(/^non\-Ruby files are not allowed as actions$/) do
   Dir['actions/*'].all? { |p| RubyVM::InstructionSequence.compile(File.read(p)) }
+end
+
+def hubbit_content(content)
+  Hubbit::ActionRunner.any_instance.stubs(:hubbit_config).returns(content)
 end

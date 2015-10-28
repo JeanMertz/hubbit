@@ -20,6 +20,10 @@ module Hubbit
       'services'
     end
 
+    def action_name
+      File.basename(action_path, '.rb')
+    end
+
     def payload
       JSON.parse(request.body.to_s)
     end
@@ -39,6 +43,15 @@ module Hubbit
       when 17..23 then 'evening'
       else 'night'
       end
+    end
+
+    def hubbit_config
+      @config ||= (
+        return unless (content = gh.contents(repository_name, path: '.hubbit.yml'))
+
+        content = Base64.decode64(content.content)
+        YAML.load(content)
+      )
     end
   end
 end

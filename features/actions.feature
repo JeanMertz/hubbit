@@ -1,5 +1,86 @@
-Feature: every action should be committed in a correct way
+Feature: actions are processed as expected
   Scenario: test action correctness
     Then for each action, a feature file exists
     And actions are named in snake_case
     And non-Ruby files are not allowed as actions
+
+  Scenario: actions are skipped if no ".hubbit.yml" file is found
+    Given I am testing the "add_lgtm_label_to_pr" action
+    And the Hubbit config file does not exist
+    And The event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": "lgtm"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should not have fired
+    And the status code should be "204"
+
+  Scenario: actions are skipped if ".hubbit.yml" file explicitly excludes the action
+    Given I am testing the "add_lgtm_label_to_pr" action
+    And the Hubbit config file contains:
+      """yml
+      exclude:
+        - add_lgtm_label_to_pr
+      """
+    And The event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": "lgtm"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should not have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: actions are executed if ".hubbit.yml" file does not exclude the action
+    Given I am testing the "add_lgtm_label_to_pr" action
+    And the Hubbit config file contains:
+      """yml
+      exclude:
+        - add_size_label_to_pr
+      """
+    And The event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": "lgtm"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should have fired
+    And the status code should be "204"
