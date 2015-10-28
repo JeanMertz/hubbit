@@ -33,10 +33,11 @@ module Hubbit
       action_paths.each do |path|
         begin
           ActionRunner.new(path, request).send(:run!)
-        rescue => e
+        rescue => exception
           Hubbit.logger.error "[#{File.basename(path, '.rb')}]: error running action:"
-          Hubbit.logger.error e.message
-          Hubbit.logger.error e.backtrace
+          Hubbit.logger.error "Event: #{request.headers['X-Github-Event']}"
+          Hubbit.logger.error "Payload: #{request.body}"
+          Hubbit.logger.error exception
         end
       end
 
