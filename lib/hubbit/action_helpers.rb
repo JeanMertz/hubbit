@@ -50,8 +50,10 @@ module Hubbit
         return unless (content = gh.contents(repository_name, path: '.hubbit.yml'))
 
         content = Base64.decode64(content.content)
-        YAML.load(content)
+        YAML.load(content) || nil
       )
+    rescue Octokit::NotFound
+      nil
     end
   end
 end
