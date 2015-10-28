@@ -1,7 +1,7 @@
 ENV['WEBHOOK_SECRET_TOKEN'] = 'secret'
 ENV['GITHUB_SELF_NAME']     = 'blendle-hubbit-test'
 ENV['SLACK_WEBHOOK_URL']    = 'http://localhost'
-ENV['OCTOKIT_ACCESS_TOKEN'] ||= `pass show services/hubbit/octokit-access-token`.strip
+ENV['OCTOKIT_ACCESS_TOKEN'] ||= `pass show services/hubbit/blendle-hubbit-test/access-token`.strip
 
 # When running "action" features, and the feature is named after the action,
 # make sure only that specific action runs during the test.
