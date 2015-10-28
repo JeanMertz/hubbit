@@ -1,3 +1,10 @@
+Given(/^I load every action$/) do
+end
+
+Given(/^I am testing the "([^"]*)" action$/) do |action|
+  Hubbit::EventsResource.any_instance.expects(:action_paths).returns(["actions/#{action}.rb"])
+end
+
 Then(/^the action "([^"]*)" should( not)? have fired$/) do |event, negate|
   string = negate ? 'skipped' : 'RUNNING'
 
@@ -5,6 +12,23 @@ Then(/^the action "([^"]*)" should( not)? have fired$/) do |event, negate|
   assert TESTLOG.any? { |line| line.match(/#{event}.*?#{string}/) }
 end
 
-Given(/^I am testing the "([^"]*)" action$/) do |action|
-  Hubbit::EventsResource.any_instance.expects(:action_paths).returns(["actions/#{action}.rb"])
+Then(/^for each action, a feature file exists$/) do
+  actions = Dir['actions/*.rb']
+    .map { |p| File.basename(p, '.rb') }
+    .reject { |p| p == '_example_action' }
+
+  features = Dir['features/actions/*.feature']
+    .map { |p| File.basename(p, '.feature') }
+
+  assert_equal actions.sort, features.sort
+end
+
+Then(/^actions are named in snake_case$/) do
+  Dir['actions/*.rb']
+    .map { |p| File.basename(p, '.rb') }
+    .all? { |p| p =~ /[a-z0-9_]/ }
+end
+
+Then(/^non\-Ruby files are not allowed as actions$/) do
+  Dir['actions/*'].all? { |p| RubyVM::InstructionSequence.compile(File.read(p)) }
 end
