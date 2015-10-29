@@ -17,8 +17,8 @@ module Hubbit
       @action_path = action_path
       @request     = request
 
-      load File.expand_path(action_path)
-      class << self; prepend(Action) end
+      singleton_class.send(:load, File.expand_path(action_path))
+      singleton_class.send(:prepend, Action)
     end
 
     def action
