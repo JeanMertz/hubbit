@@ -93,3 +93,60 @@ Feature: add_lgtm_label_to_pr
       """
     Then the action "add_lgtm_label_to_pr" should not have fired
     And the status code should be "204"
+
+  @vcr
+  Scenario: Trigger action when lgtm comment is made, and matches required lgtm count
+    Given the Hubbit config file contains:
+      """yml
+      add_lgtm_label_to_pr:
+        count: 3
+      """
+    And The event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": "lgtm"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Trigger action when lgtm comment is made, and matches custom lgtm type
+    Given the Hubbit config file contains:
+      """yml
+      add_lgtm_label_to_pr:
+        types:
+          - ':-1:'
+      """
+    And The event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": ":-1:"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should have fired
+    And the status code should be "204"
