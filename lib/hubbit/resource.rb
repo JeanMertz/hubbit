@@ -32,12 +32,15 @@ module Hubbit
     def process_post
       action_paths.each do |path|
         begin
-          ActionRunner.new(path, request).send(:run!)
+          ActionRunner.new(path, request).run!
         rescue => exception
-          Hubbit.logger.error "[#{File.basename(path, '.rb')}]: error running action:"
-          Hubbit.logger.error "Event: #{request.headers['X-Github-Event']}"
-          Hubbit.logger.error "Payload: #{request.body}"
-          Hubbit.logger.error exception
+          tag = "[#{SecureRandom.hex(4)}]"
+
+          error(tag, "[#{File.basename(path, '.rb')}]: error running action:")
+          error(tag, "Event: #{request.headers['X-Github-Event']}")
+          error(tag, "Payload: #{request.body}")
+          error(tag, "Exception: #{exception}")
+          exception.backtrace.each { |line| error(tag, line) }
         end
       end
 
@@ -45,6 +48,10 @@ module Hubbit
     end
 
     private
+
+    def error(tag, message)
+      Hubbit.logger.error("#{tag} #{message}")
+    end
 
     def action_paths
       Dir['actions/*.rb']
