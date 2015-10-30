@@ -4,12 +4,14 @@ def app
   Hubbit::App.adapter
 end
 
-TESTLOG = StringIO.new
-def Hubbit.log_output
-  TESTLOG
-end
+unless ENV['DEBUG']
+  TESTLOG = StringIO.new
+  def Hubbit.log_output
+    TESTLOG
+  end
 
-After { TESTLOG.rewind }
+  After { TESTLOG.rewind }
+end
 
 # NoOpHTTPClient is used by the Slack client during tests to skip the actual
 # sending of messages.

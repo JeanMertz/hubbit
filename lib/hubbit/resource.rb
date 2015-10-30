@@ -32,15 +32,9 @@ module Hubbit
     def process_post
       Hubbit.actions.each do |action|
         begin
-          action.run!(request)
+          action.run!(event: request.headers['X-Github-Event'], payload: request.body.to_s)
         rescue => exception
-          tag = "[#{SecureRandom.hex(4)}]"
-
-          error(tag, "[#{action.action_name}]: error running action:")
-          error(tag, "Event: #{request.headers['X-Github-Event']}")
-          error(tag, "Payload: #{request.body}")
-          error(tag, "Exception: #{exception}")
-          exception.backtrace.each { |line| error(tag, line) }
+          log_error(action, exception)
         end
       end
 
@@ -48,6 +42,16 @@ module Hubbit
     end
 
     private
+
+    def log_error(action, exception)
+      tag = "[#{SecureRandom.hex(4)}]"
+
+      error(tag, "[#{action.action_name}]: error running action:")
+      error(tag, "Event: #{request.headers['X-Github-Event']}")
+      error(tag, "Payload: #{request.body}")
+      error(tag, "Exception: #{exception}")
+      exception.backtrace.each { |line| error(tag, line) }
+    end
 
     def error(tag, message)
       Hubbit.logger.error("#{tag} #{message}")

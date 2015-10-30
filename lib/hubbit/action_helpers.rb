@@ -22,7 +22,7 @@ module Hubbit
     end
 
     def payload
-      JSON.parse(request.body.to_s)
+      JSON.parse(raw_payload)
     end
 
     def slack

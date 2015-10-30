@@ -25,7 +25,7 @@ module Hubbit
   #
   class Action
     class NotImplementedError < StandardError; end
-    attr_reader :action_name, :request
+    attr_reader :action_name, :event_name, :raw_payload
 
     def initialize(name)
       @action_name = name
@@ -35,8 +35,9 @@ module Hubbit
       fail NotImplementedError, 'action called that does not have the `action` method defined'
     end
 
-    def run!(request)
-      @request = request
+    def run!(event:, payload:)
+      @event_name  = event
+      @raw_payload = payload.to_s
 
       unless run?
         server_log 'skipped'

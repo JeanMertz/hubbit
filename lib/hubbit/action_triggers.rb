@@ -9,7 +9,7 @@ module Hubbit
     end
 
     def trigger_if_event
-      request.headers['X-Github-Event']
+      event_name
     end
 
     def trigger_if_self_event
@@ -19,7 +19,7 @@ module Hubbit
     private
 
     def trigger_if_event?
-      [trigger_if_event].flatten.any? { |t| t.to_s == request.headers['X-Github-Event'] }
+      [trigger_if_event].flatten.any? { |t| t.to_s == event_name }
     end
 
     def trigger_if_true?
