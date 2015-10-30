@@ -20,5 +20,5 @@ Given(/^The event "([^"]*)" is triggered:$/) do |event, payload|
 end
 
 Then(/^the status code should be "(\d+)"$/) do |status|
-  assert_equal last_response.status, status.to_i
+  assert_equal status.to_i, last_response.status
 end
