@@ -12,13 +12,15 @@ module Hubbit
       name = File.basename(path, '.rb')
       path = File.expand_path(path)
 
-      Class.new(Action) do
+      klass = Class.new(Action) do
         include ActionHelpers
         include ActionTriggers
 
         binding.eval(File.read(path), path)
-      end.new(name)
-    end
+      end
+
+      [name, klass]
+    end.to_h
   end
 
   # Action represents a single action defined in the `actions/` directory.
@@ -27,7 +29,7 @@ module Hubbit
     class NotImplementedError < StandardError; end
     attr_reader :action_name, :event_name, :raw_payload
 
-    def initialize(name)
+    def initialize(name:)
       @action_name = name
     end
 

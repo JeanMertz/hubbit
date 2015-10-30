@@ -30,9 +30,12 @@ module Hubbit
     end
 
     def process_post
-      Hubbit.actions.each do |action|
+      Hubbit.actions.each do |name, action|
         begin
-          action.run!(event: request.headers['X-Github-Event'], payload: request.body.to_s)
+          action.new(name: name).run!(
+            event: request.headers['X-Github-Event'],
+            payload: request.body.to_s
+          )
         rescue => exception
           log_error(action, exception)
         end
