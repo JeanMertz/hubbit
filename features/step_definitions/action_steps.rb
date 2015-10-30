@@ -7,14 +7,16 @@ Given(/^I am testing the "([^"]*)" action$/) do |action|
 end
 
 Given(/^the Hubbit config file( does not)? exists?$/) do |negate|
-  hubbit_content(negate ? nil : {})
+  hubbit_content(negate ? nil : "\n")
 end
 
 Given(/^the Hubbit config file contains:$/) do |content|
-  hubbit_content(YAML.load(content))
+  hubbit_content(content)
 end
 
 Then(/^the action "([^"]*)" should( not)? have fired$/) do |event, negate|
+  next unless defined?(TESTLOG)
+
   string = negate ? 'skipped' : 'RUNNING'
 
   TESTLOG.rewind
@@ -42,6 +44,34 @@ Then(/^non\-Ruby files are not allowed as actions$/) do
   Dir['actions/*'].all? { |p| RubyVM::InstructionSequence.compile(File.read(p)) }
 end
 
-def hubbit_content(content)
-  Hubbit::Action.any_instance.stubs(:hubbit_config).returns(content)
+def hubbit_content(content) # rubocop:disable Metrics/MethodLength
+  body = {
+    name: '.hubbit.yml',
+    path: '.hubbit.yml',
+    sha: '8b137891791fe96927ad78e64b0aad7bded08bdc',
+    size: 1,
+    url: 'https://api.github.com/repos/blendle/test/contents/.hubbit.yml?ref=master',
+    html_url: 'https://github.com/blendle/test/blob/master/.hubbit.yml',
+    git_url: 'https://api.github.com/repos/blendle/test/git/blobs/8b137891791fe96927ad78e64b0aad7bded08bdc',
+    download_url: 'https://raw.githubusercontent.com/blendle/test/master/.hubbit.yml?token=AOoaf64IlUZCDZ9RUkOY-XmVLKOicjzGks5WM1JfwA%3D%3D',
+    type: 'file',
+    content: Base64.encode64(content.to_s),
+    encoding: 'base64',
+    _links:
+    {
+      self: 'https://api.github.com/repos/blendle/test/contents/.hubbit.yml?ref=master',
+      git: 'https://api.github.com/repos/blendle/test/git/blobs/8b137891791fe96927ad78e64b0aad7bded08bdc',
+      html: 'https://github.com/blendle/test/blob/master/.hubbit.yml'
+    }
+  }
+
+  stub_request(:get, %r{https://api\.github\.com/repos/blendle/.*?/contents/\.hubbit\.yml})
+    .to_return(
+      body: body.to_json,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'X-Github-Media-Type': 'github.v3; format=json'
+      },
+      status: content ? 200 : 404
+    )
 end

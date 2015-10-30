@@ -9,6 +9,8 @@ def Hubbit.log_output
   TESTLOG
 end
 
+After { TESTLOG.rewind }
+
 # NoOpHTTPClient is used by the Slack client during tests to skip the actual
 # sending of messages.
 #
@@ -30,5 +32,3 @@ module Hubbit
     end
   end
 end
-
-After { TESTLOG.rewind }

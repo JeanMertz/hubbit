@@ -12,7 +12,12 @@ module Hubbit
       name = File.basename(path, '.rb')
       path = File.expand_path(path)
 
-      Class.new(Action) { binding.eval(File.read(path), path) }.new(name)
+      Class.new(Action) do
+        include ActionHelpers
+        include ActionTriggers
+
+        binding.eval(File.read(path), path)
+      end.new(name)
     end
   end
 
@@ -20,10 +25,6 @@ module Hubbit
   #
   class Action
     class NotImplementedError < StandardError; end
-
-    include ActionHelpers
-    include ActionTriggers
-
     attr_reader :action_name, :request
 
     def initialize(name)
