@@ -43,7 +43,7 @@ def no_lgtm_label?
 end
 
 def count_matched?
-  count == 1 || lgtm_comment_count == count
+  count == 1 || lgtm_comment_count >= count
 end
 
 def lgtm_label
