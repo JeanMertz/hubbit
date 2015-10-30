@@ -30,9 +30,10 @@ module Hubbit
     end
 
     def process_post
-      Hubbit.actions.each do |name, action|
+      Hubbit.actions.each do |name, klass|
         begin
-          action.new(name: name).run!(
+          action = klass.new(name: name)
+          action.run!(
             event: request.headers['X-Github-Event'],
             payload: request.body.to_s
           )
@@ -55,11 +56,8 @@ module Hubbit
       error(tag, "Event: #{request.headers['X-Github-Event']}")
       error(tag, "action#event_name: #{action.event_name}")
       error(tag, "action#hubbit_config: #{action.hubbit_config}")
-      error(tag, "action#trigger_if_self_event?: #{action.trigger_if_self_event?}")
-      error(tag, "action#trigger_if_event?: #{action.trigger_if_event?}")
-      error(tag, "action#trigger_if_hubbit?: #{action.trigger_if_allowed_by_hubbit_yml?}")
-      error(tag, "action#trigger_if_true?: #{action.trigger_if_true?}")
-      error(tag, "action#trigger_if_self_event: #{action.trigger_if_self_event}")
+      error(tag, "action#trigger_if_event: #{action.method(:trigger_if_event).source_location}")
+      error(tag, "action#trigger_if_true: #{action.method(:trigger_if_true).source_location}")
       return unless exception
 
       error(tag, "Payload: #{request.body}")
