@@ -2,7 +2,7 @@ require 'rack/utils'
 require 'openssl'
 require 'webmachine'
 require 'webmachine/adapters/rack'
-require 'hubbit/action_runner'
+require 'hubbit/action'
 
 # :no-doc:
 module Hubbit
@@ -30,13 +30,13 @@ module Hubbit
     end
 
     def process_post
-      action_paths.each do |path|
+      Hubbit.actions.each do |action|
         begin
-          ActionRunner.new(path, request).run!
+          action.run!(request)
         rescue => exception
           tag = "[#{SecureRandom.hex(4)}]"
 
-          error(tag, "[#{File.basename(path, '.rb')}]: error running action:")
+          error(tag, "[#{action.action_name}]: error running action:")
           error(tag, "Event: #{request.headers['X-Github-Event']}")
           error(tag, "Payload: #{request.body}")
           error(tag, "Exception: #{exception}")
@@ -51,10 +51,6 @@ module Hubbit
 
     def error(tag, message)
       Hubbit.logger.error("#{tag} #{message}")
-    end
-
-    def action_paths
-      Dir['actions/*.rb']
     end
   end
 

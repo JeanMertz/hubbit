@@ -21,10 +21,6 @@ module Hubbit
       'services'
     end
 
-    def action_name
-      File.basename(action_path, '.rb')
-    end
-
     def payload
       JSON.parse(request.body.to_s)
     end

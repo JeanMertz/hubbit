@@ -1,0 +1,62 @@
+require 'hubbit/action_helpers'
+require 'hubbit/action_triggers'
+
+# :no-doc:
+module Hubbit
+  def self.action_paths
+    Dir['actions/*.rb']
+  end
+
+  def self.actions
+    @actions ||= action_paths.map do |path|
+      name = File.basename(path, '.rb')
+      path = File.expand_path(path)
+
+      Class.new(Action) { binding.eval(File.read(path), path) }.new(name)
+    end
+  end
+
+  # Action represents a single action defined in the `actions/` directory.
+  #
+  class Action
+    class NotImplementedError < StandardError; end
+
+    include ActionHelpers
+    include ActionTriggers
+
+    attr_reader :action_name, :request
+
+    def initialize(name)
+      @action_name = name
+    end
+
+    def action
+      fail NotImplementedError, 'action called that does not have the `action` method defined'
+    end
+
+    def run!(request)
+      @request = request
+
+      unless run?
+        server_log 'skipped'
+        return
+      end
+
+      server_log 'RUNNING'
+      action
+    end
+
+    private
+
+    def run?
+      trigger_if_self_event? &&
+        trigger_if_event? &&
+        trigger_if_allowed_by_hubbit_yml? &&
+        trigger_if_true?
+    end
+
+    def server_log(msg)
+      Hubbit.logger.info "[#{action_name}]: #{msg}"
+    end
+  end
+end

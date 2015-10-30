@@ -15,61 +15,59 @@
 #     types:
 #       - ':shipit:'
 #       - ':+1:'
-#
-module Action
-  def default_comment_styles
-    %w(lgtm :+1: :shipit:)
-  end
 
-  def trigger_if_event
-    'issue_comment'
-  end
+def default_comment_styles
+  %w(lgtm :+1: :shipit:)
+end
 
-  def trigger_if_true
-    lgtm_comment? && no_lgtm_label? && count_matched?
-  end
+def trigger_if_event
+  'issue_comment'
+end
 
-  def action
-    gh.add_labels_to_an_issue(repository_name, payload['issue']['number'], [lgtm_label])
-  end
+def trigger_if_true
+  lgtm_comment? && no_lgtm_label? && count_matched?
+end
 
-  private
+def action
+  gh.add_labels_to_an_issue(repository_name, payload['issue']['number'], [lgtm_label])
+end
 
-  def lgtm_comment?
-    lgtm_comment_styles.include?(payload['comment']['body'].strip)
-  end
+private
 
-  def no_lgtm_label?
-    !labels.include?(lgtm_label)
-  end
+def lgtm_comment?
+  lgtm_comment_styles.include?(payload['comment']['body'].strip)
+end
 
-  def count_matched?
-    count == 1 || lgtm_comment_count == count
-  end
+def no_lgtm_label?
+  !labels.include?(lgtm_label)
+end
 
-  def lgtm_label
-    'lgtm'
-  end
+def count_matched?
+  count == 1 || lgtm_comment_count == count
+end
 
-  def lgtm_comment_styles
-    config['types'] || default_comment_styles
-  end
+def lgtm_label
+  'lgtm'
+end
 
-  def lgtm_comment_count
-    1 + gh.issue_comments(repository_name, payload['issue']['number'])
-      .uniq { |c| c[:user][:login] }
-      .count { |c| lgtm_comment_styles.include?(c[:body].strip) }
-  end
+def lgtm_comment_styles
+  config['types'] || default_comment_styles
+end
 
-  def labels
-    payload['issue']['labels'].map { |l| l['name'] }
-  end
+def lgtm_comment_count
+  1 + gh.issue_comments(repository_name, payload['issue']['number'])
+    .uniq { |c| c[:user][:login] }
+    .count { |c| lgtm_comment_styles.include?(c[:body].strip) }
+end
 
-  def count
-    (config['count'] || 1).to_i
-  end
+def labels
+  payload['issue']['labels'].map { |l| l['name'] }
+end
 
-  def config
-    hubbit_config.fetch(action_name, {})
-  end
+def count
+  (config['count'] || 1).to_i
+end
+
+def config
+  hubbit_config.fetch(action_name, {})
 end

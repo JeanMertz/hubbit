@@ -1,4 +1,5 @@
 Feature: slack_notification_on_password_store_update
+  @vcr
   Scenario: Trigger action when repository is "blendle/password-store" and master was updated
     Given The event "push" is triggered:
       """json

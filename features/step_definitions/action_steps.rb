@@ -2,7 +2,8 @@ Given(/^I load every action$/) do
 end
 
 Given(/^I am testing the "([^"]*)" action$/) do |action|
-  Hubbit::EventsResource.any_instance.expects(:action_paths).returns(["actions/#{action}.rb"])
+  Hubbit.send(:remove_instance_variable, :@actions) if Hubbit.instance_variable_get(:@actions)
+  Hubbit.expects(:action_paths).returns(["actions/#{action}.rb"])
 end
 
 Given(/^the Hubbit config file( does not)? exists?$/) do |negate|
@@ -42,5 +43,5 @@ Then(/^non\-Ruby files are not allowed as actions$/) do
 end
 
 def hubbit_content(content)
-  Hubbit::ActionRunner.any_instance.stubs(:hubbit_config).returns(content)
+  Hubbit::Action.any_instance.stubs(:hubbit_config).returns(content)
 end
