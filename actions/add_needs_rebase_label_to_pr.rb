@@ -6,7 +6,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  payload['action'] != 'closed' && !mergeable?
+  payload['action'] != 'closed' && !mergeable? && !needs_rebase_label?
 end
 
 def action
@@ -35,4 +35,12 @@ def retrieve_mergeable_status
   end
 
   true
+end
+
+def needs_rebase_label?
+  labels.include?('needs rebase')
+end
+
+def labels
+  gh.labels_for_issue(repository_name, payload['number']).map(&:name)
 end

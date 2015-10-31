@@ -1,11 +1,11 @@
 ---
 http_interactions:
 - request:
-    method: post
-    uri: https://api.github.com/repos/blendle/test/issues/1/labels
+    method: get
+    uri: https://api.github.com/repos/blendle/test/issues/5/labels
     body:
-      encoding: UTF-8
-      string: '["needs rebase"]'
+      encoding: US-ASCII
+      string: ''
     headers:
       Accept:
       - application/vnd.github.v3+json
@@ -40,6 +40,8 @@ http_interactions:
       - "<X-Ratelimit-Reset>"
       Cache-Control:
       - private, max-age=60, s-maxage=60
+      Last-Modified:
+      - Sat, 31 Oct 2015 21:19:23 GMT
       Etag:
       - "<Etag>"
       X-Oauth-Scopes:
@@ -74,8 +76,8 @@ http_interactions:
       - "<X-Github-Request-Id>"
     body:
       encoding: ASCII-8BIT
-      string: '[{"url":"https://api.github.com/repos/blendle/test/labels/needs%20rebase","name":"needs
-        rebase","color":"ededed"}]'
+      string: '[{"url":"https://api.github.com/repos/blendle/test/labels/lgtm","name":"lgtm","color":"15DE00"},{"url":"https://api.github.com/repos/blendle/test/labels/needs%20rebase","name":"needs
+        rebase","color":"AFAFAF"},{"url":"https://api.github.com/repos/blendle/test/labels/size/XS","name":"size/XS","color":"068D00"}]'
     http_version: 
-  recorded_at: Tue, 27 Oct 2015 21:29:08 GMT
+  recorded_at: Sat, 31 Oct 2015 21:23:25 GMT
 recorded_with: VCR 2.9.3
