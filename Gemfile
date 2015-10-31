@@ -5,6 +5,7 @@ gem 'octokit'
 gem 'rack'
 gem 'slack-notifier'
 gem 'webmachine'
+gem 'sucker_punch'
 
 group :production do
   gem 'puma'

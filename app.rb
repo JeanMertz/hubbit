@@ -7,6 +7,7 @@
 
 require 'logger'
 require 'bundler'
+require 'sucker_punch'
 Bundler.setup
 $LOAD_PATH.unshift(File.join(__dir__, 'lib'))
 $VERBOSE = nil
@@ -28,9 +29,14 @@ module Hubbit
   end
 
   def self.logger
-    @logger ||= Logger.new(log_output).tap do |log|
-      log.progname = 'hubbit'
-      log.formatter = CustomFormater.new
+    @logger ||= begin
+      logger = Logger.new(log_output).tap do |log|
+        log.progname = 'hubbit'
+        log.formatter = CustomFormater.new
+      end
+
+      SuckerPunch.logger = logger
+      logger
     end
   end
 end

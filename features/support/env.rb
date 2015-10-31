@@ -1,3 +1,5 @@
+require 'sucker_punch/testing/inline'
+
 ENV['WEBHOOK_SECRET_TOKEN'] = 'secret'
 ENV['GITHUB_SELF_NAME']     = 'blendle-hubbit-test'
 ENV['SLACK_WEBHOOK_URL']    = 'http://localhost'
