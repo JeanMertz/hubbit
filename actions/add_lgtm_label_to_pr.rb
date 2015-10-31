@@ -55,7 +55,7 @@ def lgtm_comment_styles
 end
 
 def lgtm_comment_count
-  1 + gh.issue_comments(repository_name, payload['issue']['number'])
+  gh.issue_comments(repository_name, payload['issue']['number'])
     .uniq { |c| c[:user][:login] }
     .count { |c| lgtm_comment_styles.include?(c[:body].strip) }
 end

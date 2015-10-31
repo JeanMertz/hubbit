@@ -99,7 +99,7 @@ Feature: add_lgtm_label_to_pr
     Given the Hubbit config file contains:
       """yml
       add_lgtm_label_to_pr:
-        count: 3
+        count: 2
       """
     And The event "issue_comment" is triggered:
       """json
