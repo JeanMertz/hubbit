@@ -4,8 +4,8 @@ gem 'json'
 gem 'octokit'
 gem 'rack'
 gem 'slack-notifier'
-gem 'webmachine'
 gem 'sucker_punch'
+gem 'webmachine'
 
 group :production do
   gem 'puma'

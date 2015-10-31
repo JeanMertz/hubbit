@@ -6,7 +6,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  !%w(opened closed).include?(payload['action']) && not_mergeable?
+  payload['action'] != 'closed' && !mergeable?
 end
 
 def action
@@ -15,6 +15,24 @@ end
 
 private
 
-def not_mergeable?
-  payload['pull_request']['mergeable'] == false
+def mergeable?
+  return payload['pull_request']['mergeable'] unless payload['pull_request']['mergeable'].nil?
+
+  retrieve_mergeable_status
+end
+
+# The value of the mergeable attribute can be true, false, or null. If the value
+# is null, this means that the mergeability hasn't been computed yet, and a
+# background job was started to compute it. Give the job a few moments to
+# complete, and then submit the request again.
+#
+def retrieve_mergeable_status
+  5.times do
+    pr = gh.pull(repository_name, payload['number'])
+
+    return pr.mergeable unless pr.mergeable.nil?
+    sleep 2
+  end
+
+  true
 end

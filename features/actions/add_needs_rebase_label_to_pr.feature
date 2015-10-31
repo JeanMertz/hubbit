@@ -20,11 +20,32 @@ Feature: add_needs_rebase_label_to_pr
     Then the action "add_needs_rebase_label_to_pr" should have fired
     And the status code should be "204"
 
-  Scenario: Skip action when PR is opened
+  @vcr
+  Scenario: Trigger action when original event has no mergable information, but retry does
     Given The event "pull_request" is triggered:
       """json
       {
-        "action": "opened",
+        "action": "synchronize",
+        "number": 5,
+        "pull_request": {
+          "mergeable": null
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_needs_rebase_label_to_pr" should have fired
+    And the status code should be "204"
+
+  Scenario: Skip action when PR is closed
+    Given The event "pull_request" is triggered:
+      """json
+      {
+        "action": "closed",
         "number": 1,
         "pull_request": {
           "mergeable": false
@@ -48,6 +69,27 @@ Feature: add_needs_rebase_label_to_pr
         "number": 1,
         "pull_request": {
           "mergeable": true
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_needs_rebase_label_to_pr" should not have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Skip action when original event has no mergable information, but retry does
+    Given The event "pull_request" is triggered:
+      """json
+      {
+        "action": "synchronize",
+        "number": 6,
+        "pull_request": {
+          "mergeable": null
         },
         "repository": {
           "full_name": "blendle/test"
