@@ -37,16 +37,16 @@ module Hubbit
       fail NotImplementedError, 'action called that does not have the `action` method defined'
     end
 
-    def run!(event:, payload:)
+    def run!(event:, payload:, tag: SecureRandom.hex(4))
       @event_name  = event
       @raw_payload = payload.to_s
 
       unless run?
-        server_log 'skipped'
+        server_log(tag, 'skipped')
         return
       end
 
-      server_log 'RUNNING'
+      server_log(tag, 'RUNNING')
       action
     end
 
@@ -59,8 +59,8 @@ module Hubbit
         trigger_if_true?
     end
 
-    def server_log(msg)
-      Hubbit.logger.info "[#{action_name}]: #{msg}"
+    def server_log(tag, msg)
+      Hubbit.logger.info "[#{tag}] *** [#{action_name}]: #{msg}"
     end
   end
 end

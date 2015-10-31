@@ -12,21 +12,19 @@ module Hubbit
     attr_reader :event, :payload
 
     def perform(action, event, payload)
-      @event = event
-      @payload = payload
-
+      tag    = SecureRandom.hex(4)
       action = Hubbit.actions[action].new(name: action)
-      action.run!(event: event, payload: payload)
 
-      log_action(action)
+      action.run!(event: event, payload: payload, tag: tag)
+      log_action(tag, event, payload, action)
     rescue => exception
-      log_action(action, exception)
+      log_action(tag, event, payload, action, exception)
     end
 
     private
 
-    def log_action(action, exception = nil) # rubocop:disable Metrics/AbcSize
-      tag = "[#{SecureRandom.hex(4)}]"
+    def log_action(tag, event, payload, action, exception = nil)
+      tag = "[#{tag}]"
 
       error(tag, "#{action.action_name} (#{action.repository_name}):")
       error(tag, "Event: #{event}")
