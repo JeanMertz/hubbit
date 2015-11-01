@@ -1,7 +1,7 @@
 require 'json'
 require 'openssl'
 
-Given(/^The event "([^"]*)" is triggered:$/) do |event, payload|
+Given(/^The "github" event "([^"]*)" is triggered:$/) do |event, payload|
   payload = JSON.parse(payload)
 
   if payload.fetch('team', {}).fetch('name', nil) == 'services'
@@ -16,7 +16,7 @@ Given(/^The event "([^"]*)" is triggered:$/) do |event, payload|
   header('content-type', 'application/json')
   header('X-GitHub-Event', event)
   header('X-Hub-Signature', "sha1=#{sha}")
-  send('post', '/events', payload.to_json)
+  send('post', '/events/github', payload.to_json)
 end
 
 Then(/^the status code should be "(\d+)"$/) do |status|

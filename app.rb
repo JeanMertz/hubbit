@@ -41,4 +41,4 @@ module Hubbit
   end
 end
 
-require 'hubbit/resource'
+require 'hubbit/resources/github_events'

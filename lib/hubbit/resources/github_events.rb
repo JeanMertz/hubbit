@@ -10,7 +10,7 @@ module Hubbit
   #
   # WebMachine resource to handle GitHub events
   #
-  class EventsResource < Webmachine::Resource
+  class GithubEventsResource < Webmachine::Resource
     def allowed_methods
       %w(POST)
     end
@@ -44,7 +44,7 @@ module Hubbit
 
   App = Webmachine::Application.new do |app|
     app.routes do
-      add ['events'], EventsResource
+      add %w(events github), GithubEventsResource
     end
 
     app.configure do |config|

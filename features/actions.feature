@@ -7,7 +7,7 @@ Feature: actions are processed as expected
   Scenario: actions are skipped if no ".hubbit.yml" file is found
     Given I am testing the "add_lgtm_label_to_pr" action
     And the Hubbit config file does not exist
-    And The event "issue_comment" is triggered:
+    And The "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -35,7 +35,7 @@ Feature: actions are processed as expected
       exclude:
         - add_lgtm_label_to_pr
       """
-    And The event "issue_comment" is triggered:
+    And The "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -64,7 +64,7 @@ Feature: actions are processed as expected
       exclude:
         - add_size_label_to_pr
       """
-    And The event "issue_comment" is triggered:
+    And The "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
