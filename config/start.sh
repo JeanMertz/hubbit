@@ -12,15 +12,16 @@ fi
 remote_syslog
 
 if [ "$1" = "puma" ]; then
-  touch /var/log/hubbit.log
+  touch /var/log/{hubbit,remote_syslog}.log
 
-  remote_syslog --dest-host=logs3.papertrailapp.com \
+  remote_syslog --debug-log-cfg=/var/log/remote_syslog.log \
+                --dest-host=logs3.papertrailapp.com \
                 --dest-port=42405 \
                 --hostname=hubbit.kubernetes \
                 --tls=true \
                 /var/log/hubbit.log
 
-  exec bundle exec "$@" 2>&1 | tee /var/log/hubbit.log
+  exec stdbuf -o0 bundle exec "$@" 2>&1 | tee /var/log/hubbit.log
 else
   exec bundle exec "$@"
 fi
