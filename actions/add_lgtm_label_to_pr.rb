@@ -35,6 +35,9 @@ end
 private
 
 def lgtm_comment?
+  Hubbit.logger.debug("lgtm_comment: #{payload['comment']['body'].strip}")
+  Hubbit.logger.debug("lgtm_comment_styles: #{lgtm_comment_styles}")
+
   lgtm_comment_styles.include?(payload['comment']['body'].strip)
 end
 
@@ -43,6 +46,9 @@ def no_lgtm_label?
 end
 
 def count_matched?
+  Hubbit.logger.debug("lgtm_count: #{count}")
+  Hubbit.logger.debug("lgtm_comment_count: #{lgtm_comment_count}") if count != 1
+
   count == 1 || lgtm_comment_count >= count
 end
 
@@ -55,9 +61,10 @@ def lgtm_comment_styles
 end
 
 def lgtm_comment_count
-  gh.issue_comments(repository_name, payload['issue']['number'])
-    .uniq { |c| c[:user][:login] }
-    .count { |c| lgtm_comment_styles.include?(c[:body].strip) }
+  @comment_count ||= gh
+    .issue_comments(repository_name, payload['issue']['number'])
+    .uniq { |comment| comment[:user][:login] }
+    .count { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
 end
 
 def labels

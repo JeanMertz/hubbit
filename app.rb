@@ -33,6 +33,7 @@ module Hubbit
       logger = Logger.new(log_output).tap do |log|
         log.progname = 'hubbit'
         log.formatter = CustomFormater.new
+        log.level = Logger::DEBUG
       end
 
       SuckerPunch.logger = logger
