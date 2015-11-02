@@ -46,9 +46,10 @@ method that has an expected outcome.
 There are several triggers you can use to run, or skip your action on an event:
 
 * `trigger_if_event` – this trigger prevents the action from running if the
-  returned string does not match [the name of the event][] sent by GitHub. The
-  return value an optionally be an array of strings, if multiple events should
-  trigger this action.
+  returned string does not match [the name of the event][] sent by GitHub or any
+  other events source. The format is `SOURCE.EVENT` (ex: `github.push`,
+  `trello.update_card`, `cron.daily_at_0900`). The return value an optionally be
+  an array of strings, if multiple events should trigger this action.
 
 * `trigger_if_true` – this trigger prevents the action from running if the
   method returns anything other than `true`. You can use any of the public

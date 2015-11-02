@@ -3,7 +3,7 @@
 #
 
 def trigger_if_event
-  'pull_request'
+  'github.pull_request'
 end
 
 def trigger_if_true

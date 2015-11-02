@@ -2,7 +2,7 @@
 # PR to quickly review, and which to save for later.
 
 def trigger_if_event
-  'pull_request'
+  'github.pull_request'
 end
 
 def trigger_if_true

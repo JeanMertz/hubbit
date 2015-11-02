@@ -2,7 +2,7 @@
 # updated.
 
 def trigger_if_event
-  'push'
+  'github.push'
 end
 
 def trigger_if_true

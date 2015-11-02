@@ -9,7 +9,7 @@
 #
 
 def trigger_if_event
-  'pull_request'
+  'github.pull_request'
 end
 
 # General method to prevent runing the action if the method returns false.
