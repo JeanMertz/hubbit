@@ -7,7 +7,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  payload['action'] == 'opened' && payload['body'].to_s.strip.empty?
+  payload['action'] == 'opened' && payload['pull_request']['body'].to_s.strip.empty?
 end
 
 def action
