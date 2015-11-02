@@ -10,8 +10,10 @@ Feature: add_wip_label_to_pr
       "repository": {
         "full_name": "blendle/test"
       },
-      "user": {
-        "login": "bartsimpson"
+      "pull_request": {
+        "user": {
+          "login": "bartsimpson"
+        }
       },
       "sender": {
         "login": "bartsimpson"
@@ -31,8 +33,10 @@ Feature: add_wip_label_to_pr
       "repository": {
         "full_name": "blendle/test"
       },
-      "user": {
-        "login": "bartsimpson"
+      "pull_request": {
+        "user": {
+          "login": "bartsimpson"
+        }
       },
       "sender": {
         "login": "bartsimpson"
@@ -52,8 +56,10 @@ Feature: add_wip_label_to_pr
       "repository": {
         "full_name": "blendle/test"
       },
-      "user": {
-        "login": "bartsimpson"
+      "pull_request": {
+        "user": {
+          "login": "bartsimpson"
+        }
       },
       "sender": {
         "login": "bartsimpson"

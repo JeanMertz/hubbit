@@ -25,9 +25,13 @@ def mention_pr_owner
   gh.add_comment(repository_name, payload['number'], comment)
 end
 
+def user
+  payload['pull_request']['user']['login']
+end
+
 def comment
   <<-EOF
-Hello @#{payload['user']['login']}, Hubbit here, Your Friendly GitHub Automator.
+Hello @#{user}, Hubbit here, Your Friendly GitHub Automator.
 
 I've marked this PR as "work in progress" due to a missing description. Did you
 know that adding a description saves every developer on average 2 minutes of his
