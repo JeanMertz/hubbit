@@ -28,8 +28,8 @@ http_interactions:
       - "<Date>"
       Content-Type:
       - application/json; charset=utf-8
-      Content-Length:
-      - '2'
+      Transfer-Encoding:
+      - chunked
       Status:
       - 200 OK
       X-Ratelimit-Limit:
@@ -73,10 +73,11 @@ http_interactions:
       X-Github-Request-Id:
       - "<X-Github-Request-Id>"
     body:
-      encoding: UTF-8
-      string: "[]"
+      encoding: ASCII-8BIT
+      string: '[{"url":"https://api.github.com/repos/blendle/test/labels/needs%20rebase","name":"needs
+        rebase","color":"ededed"}]'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:43 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:02 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -155,7 +156,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/XS","name":"size/XS","color":"068D00"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:43 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:02 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -234,7 +235,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/S","name":"size/S","color":"64B400"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:49 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:03 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -313,7 +314,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/M","name":"size/M","color":"EAB000"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:50 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:03 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -392,7 +393,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/L","name":"size/L","color":"EA8800"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:51 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:04 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -471,7 +472,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/XL","name":"size/XL","color":"EA3D00"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:51 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:04 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -550,7 +551,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/size/XXL","name":"size/XXL","color":"EA0000"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:52 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:05 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -629,7 +630,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/lgtm","name":"lgtm","color":"15DE00"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:53 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:05 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -708,7 +709,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P0","name":"priority/P0","color":"DB0119"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:54 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:06 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -787,7 +788,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P1","name":"priority/P1","color":"E64D0A"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:54 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:06 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -866,7 +867,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P2","name":"priority/P2","color":"FAC200"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:55 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:07 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
@@ -945,13 +946,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"url":"https://api.github.com/repos/blendle/test/labels/priority/P3","name":"priority/P3","color":"FEF1B0"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:56 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:07 GMT
 - request:
     method: post
     uri: https://api.github.com/repos/blendle/test/labels
     body:
       encoding: UTF-8
-      string: '{"name":"needs rebase","color":"AFAFAF"}'
+      string: '{"name":"wip","color":"C1C1C1"}'
     headers:
       Accept:
       - application/vnd.github.v3+json
@@ -975,7 +976,7 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '112'
+      - '92'
       Status:
       - 201 Created
       X-Ratelimit-Limit:
@@ -993,7 +994,7 @@ http_interactions:
       X-Accepted-Oauth-Scopes:
       - ''
       Location:
-      - https://api.github.com/repos/blendle/test/labels/needs%20rebase
+      - https://api.github.com/repos/blendle/test/labels/wip
       Vary:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
@@ -1022,8 +1023,7 @@ http_interactions:
       - "<X-Github-Request-Id>"
     body:
       encoding: UTF-8
-      string: '{"url":"https://api.github.com/repos/blendle/test/labels/needs%20rebase","name":"needs
-        rebase","color":"AFAFAF"}'
+      string: '{"url":"https://api.github.com/repos/blendle/test/labels/wip","name":"wip","color":"C1C1C1"}'
     http_version: 
-  recorded_at: Wed, 28 Oct 2015 07:45:56 GMT
+  recorded_at: Mon, 02 Nov 2015 08:58:08 GMT
 recorded_with: VCR 2.9.3

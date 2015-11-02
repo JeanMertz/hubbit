@@ -13,7 +13,8 @@ LABELS = {
   'priority/P1'  => 'E64D0A',
   'priority/P2'  => 'FAC200',
   'priority/P3'  => 'FEF1B0',
-  'needs rebase' => 'AFAFAF'
+  'needs rebase' => 'AFAFAF',
+  'wip'          => 'C1C1C1'
 }.freeze
 
 def trigger_if_event

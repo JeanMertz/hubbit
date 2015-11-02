@@ -1,0 +1,64 @@
+Feature: add_wip_label_to_pr
+  @vcr
+  Scenario: Trigger action when PR is opened without a description
+  Given The "github" event "pull_request" is triggered:
+    """json
+    {
+      "action": "opened",
+      "number": 1,
+      "body": "",
+      "repository": {
+        "full_name": "blendle/test"
+      },
+      "user": {
+        "login": "bartsimpson"
+      },
+      "sender": {
+        "login": "bartsimpson"
+      }
+    }
+    """
+  Then the action "add_wip_label_to_pr" should have fired
+  And the status code should be "204"
+
+  Scenario: Skip action when PR is not opened
+  Given The "github" event "pull_request" is triggered:
+    """json
+    {
+      "action": "synchornized",
+      "number": 1,
+      "body": "",
+      "repository": {
+        "full_name": "blendle/test"
+      },
+      "user": {
+        "login": "bartsimpson"
+      },
+      "sender": {
+        "login": "bartsimpson"
+      }
+    }
+    """
+  Then the action "add_wip_label_to_pr" should not have fired
+  And the status code should be "204"
+
+  Scenario: Skip action when PR is opened with a description
+  Given The "github" event "pull_request" is triggered:
+    """json
+    {
+      "action": "opened",
+      "number": 1,
+      "body": "Hello, world!",
+      "repository": {
+        "full_name": "blendle/test"
+      },
+      "user": {
+        "login": "bartsimpson"
+      },
+      "sender": {
+        "login": "bartsimpson"
+      }
+    }
+    """
+  Then the action "add_wip_label_to_pr" should not have fired
+  And the status code should be "204"
