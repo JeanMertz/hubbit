@@ -6,11 +6,11 @@ Feature: add_wip_label_to_pr
     {
       "action": "opened",
       "number": 1,
-      "body": "",
       "repository": {
         "full_name": "blendle/test"
       },
       "pull_request": {
+        "body": "",
         "user": {
           "login": "bartsimpson"
         }
@@ -29,11 +29,11 @@ Feature: add_wip_label_to_pr
     {
       "action": "synchornized",
       "number": 1,
-      "body": "",
       "repository": {
         "full_name": "blendle/test"
       },
       "pull_request": {
+        "body": "",
         "user": {
           "login": "bartsimpson"
         }
@@ -52,11 +52,11 @@ Feature: add_wip_label_to_pr
     {
       "action": "opened",
       "number": 1,
-      "body": "Hello, world!",
       "repository": {
         "full_name": "blendle/test"
       },
       "pull_request": {
+        "body": "Hello, world!",
         "user": {
           "login": "bartsimpson"
         }
