@@ -12,7 +12,7 @@ LABELS = [
 ].freeze
 
 def trigger_if_event
-  'team_add'
+  'github.team_add'
 end
 
 def trigger_if_true

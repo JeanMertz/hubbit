@@ -21,7 +21,7 @@ def default_comment_styles
 end
 
 def trigger_if_event
-  'issue_comment'
+  'github.issue_comment'
 end
 
 def trigger_if_true

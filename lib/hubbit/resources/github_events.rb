@@ -33,12 +33,18 @@ module Hubbit
       Hubbit.actions.each_key do |name|
         ActionJob.new.async.perform(
           name,
-          request.headers['X-Github-Event'],
+          event_name,
           request.body.to_s
         )
       end
 
       true
+    end
+
+    private
+
+    def event_name
+      "github.#{request.headers['X-Github-Event']}"
     end
   end
 
