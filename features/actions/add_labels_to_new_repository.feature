@@ -1,7 +1,7 @@
 Feature: add_labels_to_new_repository
   @vcr
   Scenario: Trigger action when all labels are missing
-    Given The "github" event "team_add" is triggered:
+    Given the "github" event "team_add" is triggered:
       """json
       {
         "team": {
@@ -20,7 +20,7 @@ Feature: add_labels_to_new_repository
 
     @vcr
     Scenario: Trigger action when partially missing labels
-      Given The "github" event "team_add" is triggered:
+      Given the "github" event "team_add" is triggered:
         """json
         {
           "team": {
@@ -38,7 +38,7 @@ Feature: add_labels_to_new_repository
       And the status code should be "204"
 
   Scenario: Skip action for "services" team
-    Given The "github" event "team_add" is triggered:
+    Given the "github" event "team_add" is triggered:
       """json
       {
         "action": "opened",
@@ -59,7 +59,7 @@ Feature: add_labels_to_new_repository
 
   @vcr
   Scenario: Skip action when labels match
-    Given The "github" event "team_add" is triggered:
+    Given the "github" event "team_add" is triggered:
       """json
       {
         "action": "opened",

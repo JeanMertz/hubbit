@@ -1,7 +1,7 @@
 Feature: slack_notification_on_password_store_update
   @vcr
   Scenario: Trigger action when repository is "blendle/password-store" and master was updated
-    Given The "github" event "push" is triggered:
+    Given the "github" event "push" is triggered:
       """json
       {
         "ref": "refs/heads/master",
@@ -20,7 +20,7 @@ Feature: slack_notification_on_password_store_update
     And the status code should be "204"
 
   Scenario: Skip action when master was not updated
-    Given The "github" event "push" is triggered:
+    Given the "github" event "push" is triggered:
       """json
       {
         "ref": "refs/heads/mybranch",
@@ -39,7 +39,7 @@ Feature: slack_notification_on_password_store_update
     And the status code should be "204"
 
   Scenario: Skip action when a repository other than "blendle/password-store" was updated
-    Given The "github" event "push" is triggered:
+    Given the "github" event "push" is triggered:
       """json
       {
         "ref": "refs/heads/master",

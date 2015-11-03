@@ -1,7 +1,7 @@
 Feature: add_lgtm_label_to_pr
   @vcr
   Scenario: Trigger action when lgtm comment is made, and no lgtm label exists yet
-    Given The "github" event "issue_comment" is triggered:
+    Given the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -26,7 +26,7 @@ Feature: add_lgtm_label_to_pr
 
   @vcr
   Scenario: Trigger action when :+1: comment is made, and no lgtm label exists yet
-    Given The "github" event "issue_comment" is triggered:
+    Given the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -50,7 +50,7 @@ Feature: add_lgtm_label_to_pr
     And the status code should be "204"
 
   Scenario: Skip action when lgtm comment is made, and lgtm label already exists
-    Given The "github" event "issue_comment" is triggered:
+    Given the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -74,7 +74,7 @@ Feature: add_lgtm_label_to_pr
     And the status code should be "204"
 
   Scenario: Skip action when no lgtm comment is made
-    Given The "github" event "issue_comment" is triggered:
+    Given the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -101,7 +101,7 @@ Feature: add_lgtm_label_to_pr
       add_lgtm_label_to_pr:
         count: 2
       """
-    And The "github" event "issue_comment" is triggered:
+    And the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -130,7 +130,7 @@ Feature: add_lgtm_label_to_pr
         types:
           - ':-1:'
       """
-    And The "github" event "issue_comment" is triggered:
+    And the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -158,7 +158,7 @@ Feature: add_lgtm_label_to_pr
       add_lgtm_label_to_pr:
         count: 2
       """
-    And The "github" event "issue_comment" is triggered:
+    And the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {

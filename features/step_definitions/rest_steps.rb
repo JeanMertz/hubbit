@@ -1,11 +1,11 @@
 require 'json'
 require 'openssl'
 
-Given(/^The "([^"]*)" event "([^"]*)" is triggered$/) do |source, event|
-  step %(The "#{source}" event "#{event}" is triggered:), '{}'
+Given(/^the "([^"]*)" event "([^"]*)" is triggered$/) do |source, event|
+  step %(the "#{source}" event "#{event}" is triggered:), '{}'
 end
 
-Given(/^The "([^"]*)" event "([^"]*)" is triggered:$/) do |source, event, payload|
+Given(/^the "([^"]*)" event "([^"]*)" is triggered:$/) do |source, event, payload|
   payload = JSON.parse(payload)
   header('content-type', 'application/json')
 
