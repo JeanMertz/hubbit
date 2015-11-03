@@ -5,12 +5,18 @@
   GITHUB_SELF_NAME
 ).each { |env| fail LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
 
-require 'logger'
-require 'bundler'
-require 'sucker_punch'
-Bundler.setup
 $LOAD_PATH.unshift(File.join(__dir__, 'lib'))
 $VERBOSE = nil
+
+require 'bundler'
+Bundler.setup
+
+require 'logger'
+require 'sucker_punch'
+require 'rack/utils'
+require 'webmachine'
+require 'webmachine/adapters/rack'
+require 'hubbit/resources/events'
 
 # :no-doc:
 class CustomFormater < Logger::Formatter
@@ -40,6 +46,15 @@ module Hubbit
       logger
     end
   end
-end
 
-require 'hubbit/resources/github_events'
+  App = Webmachine::Application.new do |app|
+    app.routes do
+      add %w(events github), GithubEventsResource
+      add %w(events cron), CronEventsResource
+    end
+
+    app.configure do |config|
+      config.adapter = :Rack
+    end
+  end
+end

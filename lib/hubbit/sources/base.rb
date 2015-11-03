@@ -1,0 +1,67 @@
+require 'json'
+
+module Hubbit
+  module Source
+    # Base
+    #
+    # The base source, inherited by specific source classes.
+    #
+    class Base
+      attr_reader :request
+
+      def initialize(payload:, event:)
+        @raw_payload = payload
+        @event_name  = event
+      end
+
+      def event
+        [name, @event_name].join('.')
+      end
+
+      def payload
+        JSON.parse(@raw_payload)
+      rescue JSON::ParserError
+        {}
+      end
+
+      def helpers
+        [BaseActionHelpers]
+      end
+
+      def self_event?
+        false
+      end
+
+      def location
+        nil
+      end
+
+      # BaseActionHelpers
+      #
+      # helper methods available to all actions
+      #
+      module BaseActionHelpers
+        def gh
+          @gh ||= Octokit::Client.new
+        end
+
+        def slack
+          @slack ||= Slack::Notifier.new(
+            ENV['SLACK_WEBHOOK_URL'],
+            username: 'Hubbit',
+            icon_emoji: ':blendle:'
+          )
+        end
+
+        def day_period
+          case Time.now.hour
+          when 6..11 then 'morning'
+          when 12..16 then 'afternoon'
+          when 17..23 then 'evening'
+          else 'night'
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,5 +1,6 @@
 source 'https://rubygems.org'
 
+gem 'excon'
 gem 'json'
 gem 'octokit'
 gem 'rack'
@@ -15,6 +16,7 @@ group :development, :test do
   gem 'cucumber'
   gem 'pry'
   gem 'rubocop'
+  gem 'timecop'
 end
 
 group :test do
