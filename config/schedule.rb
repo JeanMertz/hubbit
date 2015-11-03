@@ -1,0 +1,7 @@
+set :output, '/var/log/cron.log'
+
+job_type :event, '/usr/bin/curl -XPOST -H "X-Cron-Event: :task" -H "Authorization: supersecret" localhost/events/cron'
+
+every :weekday, at: '08:00' do
+  event 'weekday_0800'
+end
