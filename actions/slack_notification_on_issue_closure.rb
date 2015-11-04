@@ -33,5 +33,6 @@ def issue_id
 end
 
 def closed_icon_url
-  "https://cloud.githubusercontent.com/assets/1307291/10924224/9d38e208-8285-11e5-80fd-6dfdb003709e.png"
+  'https://cloud.githubusercontent.com/assets/1307291/10924224/' \
+  '9d38e208-8285-11e5-80fd-6dfdb003709e.png'
 end
