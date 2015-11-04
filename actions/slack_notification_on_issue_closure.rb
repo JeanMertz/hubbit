@@ -19,8 +19,8 @@ def issue_closed?
 end
 
 def message
-  "#{actor_name} just closed issue [#{issue_id}](#{payload['issue']['url']}): " \
-  "_#{payload['issue']['title']}_"
+  "#{actor_name} just closed issue [#{issue_id}]" \
+  "(#{payload['issue']['html_url']}): _#{payload['issue']['title']}_"
 end
 
 def actor_name
@@ -29,7 +29,7 @@ def actor_name
 end
 
 def issue_id
-  "#{repository_name}##{payload['issue']['number']}"
+  "#{payload['repository']['name']}##{payload['issue']['number']}"
 end
 
 def closed_icon_url
