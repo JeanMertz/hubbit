@@ -9,7 +9,7 @@ def trigger_if_true
 end
 
 def action
-  slack.ping(message, channel: '#developers', icon_url: closed_icon_url)
+  slack.ping(message, channel: '#closed-issues', icon_url: closed_icon_url)
 end
 
 private
@@ -28,7 +28,7 @@ def actor_name
 end
 
 def issue_id
-  "#{payload['repository']['id']}##{payload['issue']['number']}"
+  "#{repository_name}##{payload['issue']['number']}"
 end
 
 def closed_icon_url
