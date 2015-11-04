@@ -16,7 +16,8 @@ build:
         code: cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_OUTPUT_DIR/
 
 deploy:
-  registry:
+  box: jeanmertz/whenever
+  image:
     - bundle-install:
         path: vendor/bundle
         jobs: "8"
@@ -55,7 +56,7 @@ deploy:
         cmd: puma -t 4:8 -w 3 --preload -p 80
         ports: "80"
 
-  registry-latest:
+  image-latest:
     - script:
         name: verify authentication
         code: |
@@ -101,6 +102,21 @@ deploy:
         entrypoint: /start
         cmd: puma -t 4:8 -w 3 --preload -p 80
         ports: "80"
+
+  cron-image:
+    - script:
+        name: prepare application environment
+        code: |
+          mv $WERCKER_SOURCE_DIR/config/schedule.rb /schedule.rb
+          mv $WERCKER_SOURCE_DIR/config/start-cron.sh /start
+          rm -r /pipeline
+    - internal/docker-push:
+        username: blendle+wercker
+        password: $QUAY_PASSWORD
+        repository: quay.io/blendle/hubbit-cron
+        registry: https://quay.io
+        tag: $WERCKER_GIT_COMMIT
+        cmd: /start
 
   create-resources:
     - script:
@@ -152,38 +168,22 @@ deploy:
             fail 'X_HUBBIT_ALLOW_ROLLING_UPDATE not set, refusing rolling-update.'
           fi
     - script:
-        name: install jq
+        name: install jq and y2j
         code: |
-          if [ -f "$WERCKER_CACHE_DIR/jq" ]; then
-            cp $WERCKER_CACHE_DIR/jq /usr/local/bin/
+          if [ -f "$WERCKER_CACHE_DIR/jq" ] && [ -f "$WERCKER_CACHE_DIR/y2j" ]; then
+            cp $WERCKER_CACHE_DIR/{jq,y2j} /usr/local/bin/
           else
             curl -Lo /usr/local/bin/jq https://github.com/stedolan/jq/releases/download/jq-1.5/jq-linux64
-            chmod +x /usr/local/bin/jq
-            cp /usr/local/bin/jq $WERCKER_CACHE_DIR/jq
-          fi
-    - script:
-        name: install y2j
-        code: |
-          if [ -f "$WERCKER_CACHE_DIR/y2j" ]; then
-            cp $WERCKER_CACHE_DIR/y2j /usr/local/bin/
-          else
             curl -Lo /usr/local/bin/y2j https://github.com/bronze1man/yaml2json/blob/master/builds/linux_amd64/yaml2json?raw=true
-            chmod +x /usr/local/bin/y2j
-            cp /usr/local/bin/y2j $WERCKER_CACHE_DIR/y2j
+            chmod +x /usr/local/bin/{jq,y2j}
+            cp /usr/local/bin/{jq,y2j} $WERCKER_CACHE_DIR/
           fi
-    - script:
-        name: wait for image to become available
-        code: |
-          i=0
-          until curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit/tag/$WERCKER_GIT_COMMIT/images; do
-            sleep 1
-            [ "$i" -ge "120" ] && exit 1 || i=$(($i + 1))
-          done
     - script:
         name: Kubernetes rolling update
         code: |
           cat "$WERCKER_SOURCE_DIR/config/resources/rc.yml" | y2j | \
             jq ".spec.template.spec.containers[0].image |= \"quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT\"" | \
+            jq ".spec.template.spec.containers[1].image |= \"quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT\"" | \
             curl https://kubernetes-deployer.blendle.io/deploy/production/hubbit -d @- \
               -H "Content-Type: application/json" \
               -H "Authorization: Token $DEPLOY_TOKEN" \

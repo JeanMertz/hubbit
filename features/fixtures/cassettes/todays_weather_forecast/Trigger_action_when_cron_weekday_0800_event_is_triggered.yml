@@ -1,0 +1,71 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.forecast.io/forecast/8f727d7e6b41e8cd5c96f79ec49d48c7/52.086587,5.102502,1448355600?units=si
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - excon/0.45.4
+  response:
+    status:
+      code: 200
+      message: ''
+    headers:
+      Server:
+      - nginx/1.1.19
+      Date:
+      - "<Date>"
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '12179'
+      Connection:
+      - close
+      X-Forecast-Api-Calls:
+      - '9'
+      Cache-Control:
+      - max-age=86400
+      Expires:
+      - Wed, 04 Nov 2015 14:56:53 +0000
+      Etag:
+      - "<Etag>"
+      X-Response-Time:
+      - 48ms
+      X-Hostname:
+      - omen
+    body:
+      encoding: UTF-8
+      string: '{"latitude":52.086587,"longitude":5.102502,"timezone":"Europe/Amsterdam","offset":1,"currently":{"time":1448355600,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":6.14,"temperatureError":3.71,"apparentTemperature":3.07,"dewPoint":4.59,"dewPointError":1.41,"humidity":0.9,"humidityError":0.09,"windSpeed":4.34,"windSpeedError":2.52,"windBearing":200,"windBearingError":30.1,"visibility":11.07,"visibilityError":8.71,"cloudCover":0.73,"cloudCoverError":0.32,"pressure":1014.13,"pressureError":11.75},"hourly":{"summary":"Mostly
+        cloudy throughout the day.","icon":"partly-cloudy-day","data":[{"time":1448319600,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.44,"temperatureError":4.14,"apparentTemperature":2.66,"dewPoint":4.19,"dewPointError":0.98,"humidity":0.92,"humidityError":0.06,"windSpeed":3.57,"windSpeedError":2.26,"windBearing":187,"windBearingError":32.29,"visibility":11.28,"visibilityError":9.45,"cloudCover":0.67,"cloudCoverError":0.38,"pressure":1014.11,"pressureError":11.73},{"time":1448323200,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.33,"temperatureError":4.18,"apparentTemperature":2.41,"dewPoint":4.07,"dewPointError":0.89,"humidity":0.92,"humidityError":0.06,"windSpeed":3.76,"windSpeedError":2.39,"windBearing":186,"windBearingError":32.39,"visibility":10.43,"visibilityError":9.19,"cloudCover":0.67,"cloudCoverError":0.38,"pressure":1014.11,"pressureError":11.73},{"time":1448326800,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.19,"temperatureError":4.18,"apparentTemperature":2.31,"dewPoint":3.95,"dewPointError":0.84,"humidity":0.92,"humidityError":0.05,"windSpeed":3.64,"windSpeedError":2.25,"windBearing":186,"windBearingError":31.79,"visibility":10.44,"visibilityError":8.93,"cloudCover":0.67,"cloudCoverError":0.38,"pressure":1014.11,"pressureError":11.73},{"time":1448330400,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.03,"temperatureError":4.17,"apparentTemperature":2.11,"dewPoint":3.84,"dewPointError":0.81,"humidity":0.92,"humidityError":0.05,"windSpeed":3.64,"windSpeedError":2.26,"windBearing":187,"windBearingError":31.83,"visibility":10.12,"visibilityError":8.71,"cloudCover":0.67,"cloudCoverError":0.38,"pressure":1014.11,"pressureError":11.73},{"time":1448334000,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":4.87,"temperatureError":4.14,"apparentTemperature":1.83,"dewPoint":3.76,"dewPointError":0.82,"humidity":0.93,"humidityError":0.05,"windSpeed":3.77,"windSpeedError":2.41,"windBearing":188,"windBearingError":32.53,"visibility":9.51,"visibilityError":8.53,"cloudCover":0.68,"cloudCoverError":0.38,"pressure":1014.12,"pressureError":11.74},{"time":1448337600,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":4.76,"temperatureError":4.09,"apparentTemperature":1.8,"dewPoint":3.74,"dewPointError":0.85,"humidity":0.93,"humidityError":0.06,"windSpeed":3.61,"windSpeedError":2.29,"windBearing":189,"windBearingError":32.34,"visibility":9.85,"visibilityError":8.4,"cloudCover":0.69,"cloudCoverError":0.37,"pressure":1014.12,"pressureError":11.74},{"time":1448341200,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":4.75,"temperatureError":4.02,"apparentTemperature":1.78,"dewPoint":3.79,"dewPointError":0.91,"humidity":0.93,"humidityError":0.06,"windSpeed":3.63,"windSpeedError":2.3,"windBearing":191,"windBearingError":32.38,"visibility":9.93,"visibilityError":8.32,"cloudCover":0.69,"cloudCoverError":0.36,"pressure":1014.12,"pressureError":11.74},{"time":1448344800,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":4.88,"temperatureError":3.94,"apparentTemperature":1.81,"dewPoint":3.91,"dewPointError":1.01,"humidity":0.93,"humidityError":0.07,"windSpeed":3.84,"windSpeedError":2.46,"windBearing":193,"windBearingError":32.59,"visibility":9.75,"visibilityError":8.32,"cloudCover":0.7,"cloudCoverError":0.35,"pressure":1014.12,"pressureError":11.74},{"time":1448348400,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.18,"temperatureError":3.86,"apparentTemperature":2.18,"dewPoint":4.11,"dewPointError":1.12,"humidity":0.93,"humidityError":0.07,"windSpeed":3.82,"windSpeedError":2.35,"windBearing":195,"windBearingError":31.56,"visibility":10.53,"visibilityError":8.4,"cloudCover":0.71,"cloudCoverError":0.34,"pressure":1014.12,"pressureError":11.75},{"time":1448352000,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":5.61,"temperatureError":3.78,"apparentTemperature":2.61,"dewPoint":4.34,"dewPointError":1.26,"humidity":0.92,"humidityError":0.08,"windSpeed":3.99,"windSpeedError":2.36,"windBearing":197,"windBearingError":30.62,"visibility":10.99,"visibilityError":8.53,"cloudCover":0.72,"cloudCoverError":0.33,"pressure":1014.13,"pressureError":11.75},{"time":1448355600,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":6.14,"temperatureError":3.71,"apparentTemperature":3.07,"dewPoint":4.59,"dewPointError":1.41,"humidity":0.9,"humidityError":0.09,"windSpeed":4.34,"windSpeedError":2.52,"windBearing":200,"windBearingError":30.1,"visibility":11.07,"visibilityError":8.71,"cloudCover":0.73,"cloudCoverError":0.32,"pressure":1014.13,"pressureError":11.75},{"time":1448359200,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":6.68,"temperatureError":3.64,"apparentTemperature":3.73,"dewPoint":4.81,"dewPointError":1.57,"humidity":0.88,"humidityError":0.1,"windSpeed":4.39,"windSpeedError":2.4,"windBearing":202,"windBearingError":28.65,"visibility":11.86,"visibilityError":8.95,"cloudCover":0.73,"cloudCoverError":0.31,"pressure":1014.13,"pressureError":11.75},{"time":1448362800,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":7.17,"temperatureError":3.59,"apparentTemperature":4.26,"dewPoint":4.98,"dewPointError":1.72,"humidity":0.86,"humidityError":0.1,"windSpeed":4.55,"windSpeedError":2.41,"windBearing":203,"windBearingError":27.88,"visibility":12.18,"visibilityError":9.19,"cloudCover":0.74,"cloudCoverError":0.3,"pressure":1014.13,"pressureError":11.76},{"time":1448366400,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":7.53,"temperatureError":3.56,"apparentTemperature":4.59,"dewPoint":5.08,"dewPointError":1.84,"humidity":0.84,"humidityError":0.11,"windSpeed":4.78,"windSpeedError":2.55,"windBearing":204,"windBearingError":28.04,"visibility":12.07,"visibilityError":9.45,"cloudCover":0.74,"cloudCoverError":0.3,"pressure":1014.14,"pressureError":11.76},{"time":1448370000,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":7.7,"temperatureError":3.55,"apparentTemperature":4.87,"dewPoint":5.1,"dewPointError":1.92,"humidity":0.84,"humidityError":0.11,"windSpeed":4.63,"windSpeedError":2.41,"windBearing":205,"windBearingError":27.54,"visibility":12.7,"visibilityError":9.7,"cloudCover":0.73,"cloudCoverError":0.3,"pressure":1014.14,"pressureError":11.76},{"time":1448373600,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":7.67,"temperatureError":3.56,"apparentTemperature":4.88,"dewPoint":5.07,"dewPointError":1.94,"humidity":0.84,"humidityError":0.11,"windSpeed":4.54,"windSpeedError":2.41,"windBearing":205,"windBearingError":27.95,"visibility":12.84,"visibilityError":9.93,"cloudCover":0.73,"cloudCoverError":0.3,"pressure":1014.14,"pressureError":11.76},{"time":1448377200,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-day","precipType":"rain","temperature":7.46,"temperatureError":3.59,"apparentTemperature":4.63,"dewPoint":4.99,"dewPointError":1.92,"humidity":0.84,"humidityError":0.11,"windSpeed":4.51,"windSpeedError":2.53,"windBearing":204,"windBearingError":29.29,"visibility":12.49,"visibilityError":10.11,"cloudCover":0.72,"cloudCoverError":0.3,"pressure":1014.14,"pressureError":11.76},{"time":1448380800,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":7.13,"temperatureError":3.65,"apparentTemperature":4.39,"dewPoint":4.88,"dewPointError":1.84,"humidity":0.86,"humidityError":0.11,"windSpeed":4.15,"windSpeedError":2.38,"windBearing":202,"windBearingError":29.88,"visibility":12.89,"visibilityError":10.24,"cloudCover":0.72,"cloudCoverError":0.31,"pressure":1014.15,"pressureError":11.77},{"time":1448384400,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":6.72,"temperatureError":3.72,"apparentTemperature":4.02,"dewPoint":4.76,"dewPointError":1.73,"humidity":0.87,"humidityError":0.11,"windSpeed":3.93,"windSpeedError":2.36,"windBearing":200,"windBearingError":31.05,"visibility":12.79,"visibilityError":10.3,"cloudCover":0.71,"cloudCoverError":0.32,"pressure":1014.15,"pressureError":11.77},{"time":1448388000,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":6.33,"temperatureError":3.79,"apparentTemperature":3.56,"dewPoint":4.63,"dewPointError":1.6,"humidity":0.89,"humidityError":0.1,"windSpeed":3.88,"windSpeedError":2.48,"windBearing":198,"windBearingError":32.58,"visibility":12.26,"visibilityError":10.3,"cloudCover":0.7,"cloudCoverError":0.33,"pressure":1014.15,"pressureError":11.77},{"time":1448391600,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.98,"temperatureError":3.88,"apparentTemperature":3.31,"dewPoint":4.52,"dewPointError":1.46,"humidity":0.9,"humidityError":0.09,"windSpeed":3.59,"windSpeedError":2.32,"windBearing":195,"windBearingError":32.93,"visibility":12.49,"visibilityError":10.24,"cloudCover":0.69,"cloudCoverError":0.34,"pressure":1014.16,"pressureError":11.77},{"time":1448395200,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.73,"temperatureError":3.96,"apparentTemperature":3.04,"dewPoint":4.41,"dewPointError":1.33,"humidity":0.91,"humidityError":0.08,"windSpeed":3.52,"windSpeedError":2.3,"windBearing":193,"windBearingError":33.22,"visibility":12.3,"visibilityError":10.09,"cloudCover":0.68,"cloudCoverError":0.35,"pressure":1014.16,"pressureError":11.78},{"time":1448398800,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.56,"temperatureError":4.04,"apparentTemperature":2.74,"dewPoint":4.31,"dewPointError":1.19,"humidity":0.92,"humidityError":0.08,"windSpeed":3.65,"windSpeedError":2.42,"windBearing":191,"windBearingError":33.55,"visibility":11.67,"visibilityError":9.91,"cloudCover":0.67,"cloudCoverError":0.36,"pressure":1014.16,"pressureError":11.78},{"time":1448402400,"summary":"Mostly
+        Cloudy","icon":"partly-cloudy-night","precipType":"rain","temperature":5.44,"temperatureError":4.11,"apparentTemperature":2.67,"dewPoint":4.21,"dewPointError":1.08,"humidity":0.92,"humidityError":0.07,"windSpeed":3.54,"windSpeedError":2.28,"windBearing":189,"windBearingError":32.77,"visibility":11.72,"visibilityError":9.69,"cloudCover":0.67,"cloudCoverError":0.37,"pressure":1014.17,"pressureError":11.78}]},"daily":{"data":[{"time":1448319600,"summary":"Mostly
+        cloudy throughout the day.","icon":"partly-cloudy-day","sunriseTime":1448349345,"sunsetTime":1448379573,"moonPhase":0.45,"precipType":"rain","temperatureMin":4.75,"temperatureMinError":4.02,"temperatureMinTime":1448341200,"temperatureMax":7.7,"temperatureMaxError":3.55,"temperatureMaxTime":1448370000,"apparentTemperatureMin":1.78,"apparentTemperatureMinTime":1448341200,"apparentTemperatureMax":4.87,"apparentTemperatureMaxTime":1448370000,"dewPoint":4.42,"dewPointError":1.39,"humidity":0.9,"humidityError":0.09,"windSpeed":3.94,"windSpeedError":2.38,"windBearing":196,"windBearingError":31.12,"visibility":11.43,"visibilityError":9.33,"cloudCover":0.7,"cloudCoverError":0.34,"pressure":1014.13,"pressureError":11.75}]},"flags":{"sources":["isd"],"isd-stations":["062400-99999","062600-99999","062650-99999","063480-99999","063560-99999"],"units":"si"}}'
+    http_version: 
+  recorded_at: Tue, 24 Nov 2015 09:00:00 GMT
+recorded_with: VCR 2.9.3

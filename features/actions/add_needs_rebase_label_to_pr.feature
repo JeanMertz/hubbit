@@ -1,7 +1,7 @@
 Feature: add_needs_rebase_label_to_pr
   @vcr
   Scenario: Trigger action when PR is not closed, and is not mergeable
-    Given The "github" event "pull_request" is triggered:
+    Given the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",
@@ -22,7 +22,7 @@ Feature: add_needs_rebase_label_to_pr
 
   @vcr
   Scenario: Trigger action when original event has no mergable information, but retry does
-    Given The "github" event "pull_request" is triggered:
+    Given the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",
@@ -42,7 +42,7 @@ Feature: add_needs_rebase_label_to_pr
     And the status code should be "204"
 
   Scenario: Skip action when PR is closed
-    Given The "github" event "pull_request" is triggered:
+    Given the "github" event "pull_request" is triggered:
       """json
       {
         "action": "closed",
@@ -62,7 +62,7 @@ Feature: add_needs_rebase_label_to_pr
     And the status code should be "204"
 
   Scenario: Skip action when PR is mergeable
-    Given The "github" event "pull_request" is triggered:
+    Given the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",
@@ -83,7 +83,7 @@ Feature: add_needs_rebase_label_to_pr
 
   @vcr
   Scenario: Skip action when original event has no mergable information, but retry does
-    Given The "github" event "pull_request" is triggered:
+    Given the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",
@@ -104,7 +104,7 @@ Feature: add_needs_rebase_label_to_pr
 
   @vcr
   Scenario: Skip action when PR already has "needs rebase" label
-    Given The "github" event "pull_request" is triggered:
+    Given the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",

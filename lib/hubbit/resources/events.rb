@@ -1,0 +1,42 @@
+require 'rack/utils'
+require 'openssl'
+require 'webmachine'
+require 'webmachine/adapters/rack'
+require 'hubbit/action_job'
+
+# :no-doc:
+module Hubbit
+  # EventsResource
+  #
+  # WebMachine resource to handle events
+  #
+  class EventsResource < Webmachine::Resource
+    def allowed_methods
+      %w(POST)
+    end
+
+    def content_types_provided
+      [['application/json', :to_json]]
+    end
+
+    def process_post
+      Hubbit.actions.each_key do |name|
+        ActionJob.new.async.perform(name, source)
+      end
+
+      true
+    end
+
+    private
+
+    def source
+      source_class.new(
+        payload: request.body.to_s,
+        event: event_name
+      )
+    end
+  end
+end
+
+require 'hubbit/resources/cron_events'
+require 'hubbit/resources/github_events'

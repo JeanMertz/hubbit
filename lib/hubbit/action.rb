@@ -1,4 +1,3 @@
-require 'hubbit/action_helpers'
 require 'hubbit/action_triggers'
 
 # :no-doc:
@@ -13,7 +12,6 @@ module Hubbit
       path = File.expand_path(path)
 
       klass = Class.new(Action) do
-        include ActionHelpers
         include ActionTriggers
 
         binding.eval(File.read(path), path)
@@ -27,7 +25,11 @@ module Hubbit
   #
   class Action
     class NotImplementedError < StandardError; end
-    attr_reader :action_name, :event_name, :raw_payload
+
+    extend Forwardable
+    delegate(payload: :source)
+
+    attr_reader :action_name, :source
 
     def initialize(name:)
       @action_name = name
@@ -37,9 +39,8 @@ module Hubbit
       fail NotImplementedError, 'action called that does not have the `action` method defined'
     end
 
-    def run!(event:, payload:, tag: SecureRandom.hex(4))
-      @event_name  = event
-      @raw_payload = payload.to_s
+    def run!(source:, tag: SecureRandom.hex(4))
+      @source = source
 
       unless run?
         server_log(tag, 'skipped')

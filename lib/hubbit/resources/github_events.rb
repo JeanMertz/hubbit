@@ -1,20 +1,11 @@
-require 'rack/utils'
-require 'openssl'
-require 'webmachine'
-require 'webmachine/adapters/rack'
-require 'hubbit/action_job'
+require 'hubbit/sources/github'
 
-# :no-doc:
 module Hubbit
-  # EventsResource
+  # GithubEventsResource
   #
   # WebMachine resource to handle GitHub events
   #
-  class GithubEventsResource < Webmachine::Resource
-    def allowed_methods
-      %w(POST)
-    end
-
+  class GithubEventsResource < EventsResource
     def is_authorized?(_) # rubocop:disable Style/PredicateName
       hex = OpenSSL::HMAC.hexdigest(
         OpenSSL::Digest.new('sha1'),
@@ -25,36 +16,14 @@ module Hubbit
       Rack::Utils.secure_compare("sha1=#{hex}", request.headers['X-Hub-Signature'])
     end
 
-    def content_types_provided
-      [['application/json', :to_json]]
-    end
-
-    def process_post
-      Hubbit.actions.each_key do |name|
-        ActionJob.new.async.perform(
-          name,
-          event_name,
-          request.body.to_s
-        )
-      end
-
-      true
-    end
-
     private
 
     def event_name
-      "github.#{request.headers['X-Github-Event']}"
-    end
-  end
-
-  App = Webmachine::Application.new do |app|
-    app.routes do
-      add %w(events github), GithubEventsResource
+      request.headers['X-Github-Event']
     end
 
-    app.configure do |config|
-      config.adapter = :Rack
+    def source_class
+      Source::GitHub
     end
   end
 end
