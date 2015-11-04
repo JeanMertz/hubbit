@@ -22,11 +22,11 @@ spec:
           volumeMounts:
             - name: secrets
               mountPath: /etc/secrets
+        - image: quay.io/blendle/hubbit-cron:latest
+          name: cron
           env:
             - name: TZ
               value: CET
-        - image: quay.io/blendle/hubbit-cron:latest
-          name: cron
       volumes:
         - name: secrets
           secret:
