@@ -1,4 +1,5 @@
 require 'json'
+require 'excon'
 
 module Hubbit
   module Source
