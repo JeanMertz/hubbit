@@ -19,7 +19,8 @@ def issue_closed?
 end
 
 def message
-  "#{actor_name} just closed issue [#{issue_id}](#{payload['issue']['url']}): _#{issue_title}_"
+  "#{actor_name} just closed issue [#{issue_id}](#{payload['issue']['url']}): " \
+  "_#{payload['issue']['title']}_"
 end
 
 def actor_name
