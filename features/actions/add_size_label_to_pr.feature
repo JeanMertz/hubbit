@@ -1,7 +1,7 @@
 Feature: add_size_label_to_pr
   @vcr
   Scenario: Trigger action when PR is opened
-    Given the "github" event "pull_request" is triggered:
+    When the "github" event "pull_request" is triggered:
       """json
       {
         "action": "opened",
@@ -23,7 +23,7 @@ Feature: add_size_label_to_pr
 
   @vcr
   Scenario: Skip action when PR is not opened and no size change happened
-    Given the "github" event "pull_request" is triggered:
+    When the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",
@@ -45,7 +45,7 @@ Feature: add_size_label_to_pr
 
   @vcr
   Scenario: Trigger action when PR size has changed
-    Given the "github" event "pull_request" is triggered:
+    When the "github" event "pull_request" is triggered:
       """json
       {
         "action": "synchronize",

@@ -1,7 +1,7 @@
 Feature: slack_notification_on_issue_closure
   @vcr
   Scenario: Trigger action when an issue in any respository is closed
-    Given the "github" event "issues" is triggered:
+    When the "github" event "issues" is triggered:
       """json
       {
         "action": "closed",

@@ -7,7 +7,7 @@ Feature: actions are processed as expected
   Scenario: actions are skipped if no ".hubbit.yml" file is found
     Given I am testing the "add_lgtm_label_to_pr" action
     And the Hubbit config file does not exist
-    And the "github" event "issue_comment" is triggered:
+    When the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -35,7 +35,7 @@ Feature: actions are processed as expected
       exclude:
         - add_lgtm_label_to_pr
       """
-    And the "github" event "issue_comment" is triggered:
+    When the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -64,7 +64,7 @@ Feature: actions are processed as expected
       exclude:
         - add_size_label_to_pr
       """
-    And the "github" event "issue_comment" is triggered:
+    When the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
@@ -84,3 +84,43 @@ Feature: actions are processed as expected
       """
     Then the action "add_lgtm_label_to_pr" should have fired
     And the status code should be "204"
+
+  @vcr
+  Scenario: actions work as expected when multiple actions are loaded
+    Given I am testing these actions:
+      | action                                |
+      | delete_default_labels_from_repository |
+      | add_labels_to_new_repository          |
+    And the Hubbit config file exists
+    When the "github" event "team_add" is triggered:
+      """json
+      {
+        "team": {
+          "name": "ios"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    And the "github" event "team_add" is triggered:
+      """json
+      {
+        "team": {
+          "name": "ios"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then these actions should have fired:
+      | action                                |
+      | delete_default_labels_from_repository |
+      | add_labels_to_new_repository          |

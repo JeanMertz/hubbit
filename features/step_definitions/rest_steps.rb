@@ -1,11 +1,11 @@
 require 'json'
 require 'openssl'
 
-Given(/^the "([^"]*)" event "([^"]*)" is triggered$/) do |source, event|
+Given('the "$source" event "$event" is triggered') do |source, event|
   step %(the "#{source}" event "#{event}" is triggered:), '{}'
 end
 
-Given(/^the "([^"]*)" event "([^"]*)" is triggered:$/) do |source, event, payload|
+Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   payload = JSON.parse(payload)
   header('content-type', 'application/json')
 
@@ -29,6 +29,6 @@ Given(/^the "([^"]*)" event "([^"]*)" is triggered:$/) do |source, event, payloa
   send('post', "/events/#{source}", payload.to_json)
 end
 
-Then(/^the status code should be "(\d+)"$/) do |status|
+Then('the status code should be "$status"') do |status|
   assert_equal status.to_i, last_response.status
 end

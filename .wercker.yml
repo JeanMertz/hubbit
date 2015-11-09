@@ -10,7 +10,7 @@ build:
         code: script -c "bundle exec rubocop" -e /dev/null
     - script:
         name: cucumber
-        code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration
+        code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict
     - script:
         name: prepare artifacts
         code: cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_OUTPUT_DIR/

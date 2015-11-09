@@ -1,7 +1,7 @@
 Feature: delete_default_labels_from_repository
   @vcr
   Scenario: Trigger action when team is added and default labels exist
-    Given the "github" event "team_add" is triggered:
+    When the "github" event "team_add" is triggered:
       """json
       {
         "team": {
@@ -20,7 +20,7 @@ Feature: delete_default_labels_from_repository
 
   @vcr
   Scenario: Skip action when all default labels are removed
-    Given the "github" event "team_add" is triggered:
+    When the "github" event "team_add" is triggered:
       """json
       {
         "team": {
