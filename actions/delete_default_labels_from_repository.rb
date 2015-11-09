@@ -1,17 +1,15 @@
 # This action deletes all default labels from each repository the "services"
 # team is added to.
 
-def labels
-  [
-    'bug',
-    'duplicate',
-    'enhancement',
-    'help wanted',
-    'invalid',
-    'question',
-    'wontfix'
-  ].freeze
-end
+LABELS = [
+  'bug',
+  'duplicate',
+  'enhancement',
+  'help wanted',
+  'invalid',
+  'question',
+  'wontfix'
+].freeze
 
 def trigger_if_event
   'github.team_add'
@@ -22,7 +20,7 @@ def trigger_if_true
 end
 
 def action
-  labels.each { |name| delete_label(name) }
+  LABELS.each { |name| delete_label(name) }
 end
 
 private
@@ -34,7 +32,7 @@ def delete_label(name)
 end
 
 def default_labels_exist?
-  (labels & remote_labels).any?
+  (LABELS & remote_labels).any?
 end
 
 def remote_labels

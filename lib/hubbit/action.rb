@@ -11,10 +11,9 @@ module Hubbit
       name = File.basename(path, '.rb')
       path = File.expand_path(path)
 
-      klass = Class.new(Action) do
-        include ActionTriggers
-
-        binding.eval(File.read(path), path)
+      klass = Class.new(Action).tap do |c|
+        c.class_eval { include ActionTriggers }
+        c.class_eval(File.read(path))
       end
 
       [name, klass]

@@ -6,6 +6,13 @@ Given(/^I am testing the "([^"]*)" action$/) do |action|
   Hubbit.expects(:action_paths).returns(["actions/#{action}.rb"])
 end
 
+Given('I am testing these actions:') do |table|
+  Hubbit.send(:remove_instance_variable, :@actions) if Hubbit.instance_variable_get(:@actions)
+
+  actions = table.hashes.map { |row| "actions/#{row['action']}.rb" }
+  Hubbit.expects(:action_paths).returns(actions)
+end
+
 Given(/^the Hubbit config file( does not)? exists?$/) do |negate|
   hubbit_content(negate ? nil : "\n")
 end
@@ -21,6 +28,15 @@ Then(/^the action "([^"]*)" should( not)? have fired$/) do |event, negate|
 
   TESTLOG.rewind
   assert TESTLOG.any? { |line| line.match(/#{event}.*?#{string}/) }
+end
+
+Then('these actions should have fired:') do |table|
+  next unless defined?(TESTLOG)
+
+  table.hashes.each do |row|
+    TESTLOG.rewind
+    assert TESTLOG.any? { |line| line.match(/#{row['action']}.*?RUNNING/) }
+  end
 end
 
 Then(/^for each action, a feature file exists$/) do
