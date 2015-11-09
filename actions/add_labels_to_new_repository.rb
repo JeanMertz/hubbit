@@ -1,21 +1,23 @@
 # This action adds all global labels to each repository the "services" team is
 # added to. These labels can then be used in the other actions.
 
-LABELS = {
-  'size/XS'      => '068D00',
-  'size/S'       => '64B400',
-  'size/M'       => 'EAB000',
-  'size/L'       => 'EA8800',
-  'size/XL'      => 'EA3D00',
-  'size/XXL'     => 'EA0000',
-  'lgtm'         => '15DE00',
-  'priority/P0'  => 'DB0119',
-  'priority/P1'  => 'E64D0A',
-  'priority/P2'  => 'FAC200',
-  'priority/P3'  => 'FEF1B0',
-  'needs rebase' => 'AFAFAF',
-  'wip'          => 'C1C1C1'
-}.freeze
+def labels
+  {
+    'size/XS'      => '068D00',
+    'size/S'       => '64B400',
+    'size/M'       => 'EAB000',
+    'size/L'       => 'EA8800',
+    'size/XL'      => 'EA3D00',
+    'size/XXL'     => 'EA0000',
+    'lgtm'         => '15DE00',
+    'priority/P0'  => 'DB0119',
+    'priority/P1'  => 'E64D0A',
+    'priority/P2'  => 'FAC200',
+    'priority/P3'  => 'FEF1B0',
+    'needs rebase' => 'AFAFAF',
+    'wip'          => 'C1C1C1'
+  }.freeze
+end
 
 def trigger_if_event
   'github.team_add'
@@ -26,7 +28,7 @@ def trigger_if_true
 end
 
 def action
-  LABELS.each { |name, color| add_label(name, color) }
+  labels.each { |name, color| add_label(name, color) }
 end
 
 private
@@ -38,7 +40,7 @@ def add_label(name, color)
 end
 
 def labels_mismatch?
-  (LABELS.keys - remote_labels).any?
+  (labels.keys - remote_labels).any?
 end
 
 def remote_labels
