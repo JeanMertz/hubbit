@@ -13,11 +13,16 @@ unless ENV['DEBUG']
   After { TESTLOG.rewind }
 end
 
+SLACK_POSTS = {}
+
 # NoOpHTTPClient is used by the Slack client during tests to skip the actual
 # sending of messages.
 #
 class NoOpHTTPClient
-  def self.post(_, _ = {})
+  def self.post(_, body = {})
+    data = JSON.parse(body[:payload])
+
+    SLACK_POSTS[data['channel']] = data['text']
   end
 end
 
