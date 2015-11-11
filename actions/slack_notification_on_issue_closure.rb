@@ -9,7 +9,7 @@ def trigger_if_true
 end
 
 def action
-  slack.ping(message, channel: '#closed-issues', icon_url: closed_icon_url)
+  channels.each { |ch| slack.ping(message, channel: "##{ch}", icon_url: closed_icon_url) }
 end
 
 private
@@ -24,8 +24,10 @@ def message
 end
 
 def actor_name
-  user = gh.user(payload['sender']['login'])
-  user.name || user.login
+  @actor_name ||= begin
+    user = gh.user(payload['sender']['login'])
+    user.name || user.login
+  end
 end
 
 def issue_id
@@ -35,4 +37,12 @@ end
 def closed_icon_url
   'https://cloud.githubusercontent.com/assets/1307291/10924224/' \
   '9d38e208-8285-11e5-80fd-6dfdb003709e.png'
+end
+
+def channels
+  config['channels'] || %w(closed-issues)
+end
+
+def config
+  hubbit_config.fetch(action_name, {})
 end
