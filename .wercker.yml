@@ -17,6 +17,7 @@ build:
 
 deploy:
   box: jeanmertz/whenever
+
   image:
     - bundle-install:
         path: vendor/bundle
