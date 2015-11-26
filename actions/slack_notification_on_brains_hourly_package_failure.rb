@@ -5,7 +5,7 @@ def trigger_if_event
 end
 
 def action
-  slack.ping title, attachments: [attachment], channel: '#inteam'
+  slack.ping('', attachments: [attachment], channel: '#inteam')
 end
 
 private
@@ -13,16 +13,16 @@ private
 def attachment
   {
     fallback: title,
-    title: title,
-    text: output,
-    color: 'danger'
+    pretext: 'Oh no, <!channel> something went terribly wrong!',
+    color: '#ff6255',
+    fields: [{ title: 'Log output', value: output, short: false }]
   }
 end
 
 def title
-  'The Brains hourly test-package failed'
+  'Brains hourly test-package failed'
 end
 
 def output
-  payload['output']
+  "```#{payload['output']}```"
 end

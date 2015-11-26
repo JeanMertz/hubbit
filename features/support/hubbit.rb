@@ -22,10 +22,12 @@ class NoOpHTTPClient
   def self.post(_, body = {})
     data = JSON.parse(body[:payload])
 
-    SLACK_POSTS[data['channel']] = {
-      'text' => data['text'],
-      'attachments' => data['attachments']
-    }
+    text = [data['text']]
+    data['attachments'].to_a.each do |attachment|
+      text << attachment.flatten.flatten.map { |a| a.respond_to?(:to_a) ? a.to_a : a }.flatten.join
+    end
+
+    SLACK_POSTS[data['channel']] = text.join
   end
 end
 
