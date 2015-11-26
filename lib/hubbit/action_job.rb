@@ -25,7 +25,7 @@ module Hubbit
     def log_action(tag, source, action, exception = nil)
       error(tag, "#{action.action_name} (#{source.location}):")
       error(tag, "event: #{source.event}")
-      error(tag, "hubbit_config: #{action.hubbit_config}")
+      error(tag, "hubbit_config: #{action.hubbit_config}") if action.respond_to?(:hubbit_config)
       return unless exception
 
       error(tag, "Payload: #{source.payload}")

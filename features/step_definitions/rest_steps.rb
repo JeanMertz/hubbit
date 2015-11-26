@@ -24,6 +24,9 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   elsif source == 'cron'
     header('X-Cron-Event', event)
     header('Authorization', 'supersecret')
+  else
+    header('X-Event', event)
+    header('Authorization', 'supersecret')
   end
 
   send('post', "/events/#{source}", payload.to_json)

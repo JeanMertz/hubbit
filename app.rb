@@ -53,6 +53,7 @@ module Hubbit
     app.routes do
       add %w(events github), GithubEventsResource
       add %w(events cron), CronEventsResource
+      add %w(events generic), GenericEventsResource
     end
 
     app.configure do |config|

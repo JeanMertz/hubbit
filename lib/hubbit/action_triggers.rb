@@ -31,7 +31,7 @@ module Hubbit
     end
 
     def trigger_if_allowed_by_hubbit_yml?
-      return true unless source.name == 'github'
+      return true unless respond_to?(:hubbit_config)
 
       hubbit_config && !hubbit_config.fetch('exclude', []).include?(action_name)
     end

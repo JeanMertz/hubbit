@@ -40,3 +40,4 @@ end
 
 require 'hubbit/resources/cron_events'
 require 'hubbit/resources/github_events'
+require 'hubbit/resources/generic_events'
