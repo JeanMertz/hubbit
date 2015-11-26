@@ -6,5 +6,8 @@ end
 
 Then('the slack notification containing body "$body" has fired in "$channel"') do |body, channel|
   assert SLACK_POSTS.keys.include?("##{channel}")
-  assert SLACK_POSTS["##{channel}"].include?(body)
+
+  text = [SLACK_POSTS["##{channel}"]['text']]
+  text += SLACK_POSTS["##{channel}"]['attachments'].to_a.map(&:to_a).flatten
+  assert text.join.include?(body)
 end
