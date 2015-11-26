@@ -1,16 +1,14 @@
 require 'octokit'
-require 'slack-notifier'
 require 'yaml'
 
 module Hubbit
   module Source
     # GitHub
     #
-    # This class represents the GitHub source. It returns three objects:
+    # This class represents the GitHub source. It returns two objects:
     #
     # * payload - the payload sent by the source
     # * event - the event name
-    # * helpers - array of modules, to be included in the action
     #
     class GitHub < Base
       def name

@@ -1,5 +1,7 @@
-require 'json'
 require 'excon'
+require 'json'
+require 'octokit'
+require 'slack-notifier'
 
 module Hubbit
   module Source

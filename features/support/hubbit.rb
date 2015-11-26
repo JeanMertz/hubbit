@@ -22,7 +22,10 @@ class NoOpHTTPClient
   def self.post(_, body = {})
     data = JSON.parse(body[:payload])
 
-    SLACK_POSTS[data['channel']] = data['text']
+    SLACK_POSTS[data['channel']] = {
+      'text' => data['text'],
+      'attachments' => data['attachments']
+    }
   end
 end
 
