@@ -13,14 +13,15 @@ private
 def attachment
   {
     fallback: title,
-    pretext: 'Oh no, <!channel> something went terribly wrong!',
+    title: title,
+    text: output,
     color: '#ff6255',
-    fields: [{ title: 'Log output', value: output, short: false }]
+    mrkdwn_in: %w(text)
   }
 end
 
 def title
-  'Brains hourly test-package failed'
+  '<!channel>: Brains hourly test-package failed!'
 end
 
 def output
