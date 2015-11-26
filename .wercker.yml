@@ -185,7 +185,7 @@ deploy:
           i=0
           until curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit/tag/$WERCKER_GIT_COMMIT/images; do
             sleep 1
-            [ "$i" -ge "120" ] && exit 1 || i=$(($i + 1))
+            [ "$i" -ge "300" ] && exit 1 || i=$(($i + 1))
           done
     - script:
         name: Kubernetes rolling update
