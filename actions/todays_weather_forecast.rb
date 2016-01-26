@@ -1,6 +1,9 @@
 # This is an example action, using the `cron` source, to tell the weather at 8
 # in the morning.
 
+require 'json'
+require 'open-uri'
+
 def trigger_if_event
   'cron.weekday_0800'
 end
@@ -10,7 +13,7 @@ def trigger_if_true
 end
 
 def action
-  slack.ping message, channel: '#developers'
+  slack.ping message, channel: '#developers', unfurl_links: false
 end
 
 private
@@ -30,10 +33,26 @@ def forecast_url
 end
 
 def message
-  <<-EOF
+  base = <<-EOF
 Good morning everyone,
 
 it looks like the weather will be #{forecast['hourly']['summary'].downcase}
 Enjoy your day with lots of _happy hackin'_!
 EOF
+  return base unless xkcd_day?
+
+  data = fetch_xkcd
+  base + <<-EOF
+
+#{data['title']} — https://xkcd.com/#{data['num']}
+EOF
+end
+
+def xkcd_day?
+  t = Time.today
+  (t.monday? || t.wednesday? || t.friday?) && fetch_xkcd['day'].to_i == t.day
+end
+
+def fetch_xkcd
+  @xkcd_data ||= JSON.parse(open('https://xkcd.com/info.0.json').read)
 end
