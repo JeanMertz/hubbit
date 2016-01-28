@@ -1,3 +1,5 @@
+# encoding: UTF-8
+
 # This is an example action, using the `cron` source, to tell the weather at 8
 # in the morning.
 

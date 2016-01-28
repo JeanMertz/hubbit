@@ -31,5 +31,3 @@ spec:
         - name: secrets
           secret:
             secretName: hubbit
-      imagePullSecrets:
-        - name: docker-registry

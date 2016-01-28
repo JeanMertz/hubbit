@@ -152,7 +152,7 @@ deploy:
           cat $WERCKER_SOURCE_DIR/config/resources/resources.yml
           cat $WERCKER_SOURCE_DIR/config/resources/rc.yml
     - kubectl:
-        server: https://104.155.23.103
+        server: https://104.155.72.230
         username: admin
         password: $KUBERNETES_PASSWORD
         command: create -f "$WERCKER_SOURCE_DIR/config/resources/"

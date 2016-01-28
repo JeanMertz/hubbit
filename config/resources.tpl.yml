@@ -17,11 +17,3 @@ data:
   octokit-access-token: ${HUBBIT_OCTOKIT_ACCESS_TOKEN_BASE64}
   webhook-secret-token: ${HUBBIT_WEBHOOK_SECRET_TOKEN_BASE64}
   slack-webhook-url: ${HUBBIT_SLACK_WEBHOOK_URL_BASE64}
----
-kind: Secret
-apiVersion: v1
-metadata:
-  name: docker-registry
-data:
-  .dockercfg: ${BLENDLE_DOCKERCFG_BASE64}
-type: kubernetes.io/dockercfg
