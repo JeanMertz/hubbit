@@ -51,9 +51,10 @@ module Hubbit
 
   App = Webmachine::Application.new do |app|
     app.routes do
-      add %w(events github), GithubEventsResource
+      add %w(events container), ContainerEventsResource
       add %w(events cron), CronEventsResource
       add %w(events generic), GenericEventsResource
+      add %w(events github), GithubEventsResource
     end
 
     app.configure do |config|

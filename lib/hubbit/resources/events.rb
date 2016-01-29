@@ -38,6 +38,7 @@ module Hubbit
   end
 end
 
+require 'hubbit/resources/container_events'
 require 'hubbit/resources/cron_events'
-require 'hubbit/resources/github_events'
 require 'hubbit/resources/generic_events'
+require 'hubbit/resources/github_events'
