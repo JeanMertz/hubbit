@@ -24,6 +24,9 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   elsif source == 'cron'
     header('X-Cron-Event', event)
     header('Authorization', 'supersecret')
+  elsif source == 'container'
+    header('X-Container-Event', event)
+    header('Authorization', 'supersecret')
   else
     header('X-Event', event)
     header('Authorization', 'supersecret')

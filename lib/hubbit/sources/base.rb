@@ -10,7 +10,7 @@ module Hubbit
     # The base source, inherited by specific source classes.
     #
     class Base
-      attr_reader :request
+      attr_reader :request, :event_name
 
       def initialize(payload:, event:)
         @raw_payload = payload
