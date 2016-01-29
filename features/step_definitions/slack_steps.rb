@@ -4,7 +4,11 @@ Then('the slack notifications containing body "$body" has fired in:') do |body, 
   end
 end
 
-Then('the slack notification containing body "$body" has fired in "$channel"') do |body, channel|
-  assert SLACK_POSTS.keys.include?("##{channel}")
-  assert SLACK_POSTS["##{channel}"].include?(body)
+Then(/^the slack notification containing body "([^"]*)" has( not)? fired in "([^"]*)"$/) do |body, negate, channel| # rubocop:disable Metrics/LineLength
+  if negate
+    assert !SLACK_POSTS["##{channel}"].include?(body)
+  else
+    assert SLACK_POSTS.keys.include?("##{channel}")
+    assert SLACK_POSTS["##{channel}"].include?(body)
+  end
 end

@@ -1,9 +1,17 @@
 Feature: todays_weather_forecast
-  Background:
-    Given time is frozen at 24/11/2015 09:00
-
   @vcr
   Scenario: Trigger action when "cron.weekday_0800" event is triggered
+    Given time is frozen at 23/11/2015 09:00
     When the "cron" event "weekday_0800" is triggered
-    Then the action "todays_weather_forecast" should have fired
+    Then the slack notification containing body "weather" has fired in "developers"
+    And the slack notification containing body "xkcd" has not fired in "developers"
+    And the action "todays_weather_forecast" should have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Show "xkcd" message on specific days
+    Given time is frozen at 29/01/2016 09:00
+    When the "cron" event "weekday_0800" is triggered
+    Then the slack notification containing body "xkcd" has fired in "developers"
+    And the action "todays_weather_forecast" should have fired
     And the status code should be "204"

@@ -2,7 +2,6 @@
 # in the morning.
 
 require 'json'
-require 'open-uri'
 
 def trigger_if_event
   'cron.weekday_0800'
@@ -13,16 +12,14 @@ def trigger_if_true
 end
 
 def action
-  slack.ping message, channel: '#developers', unfurl_links: false
+  slack.ping(message, channel: '#developers', unfurl_links: false)
+  slack.ping(xkcd_message, channel: '#developers') if xkcd_day?
 end
 
 private
 
 def forecast
-  @forecast ||= (
-    json = Excon.get(forecast_url)
-    JSON.parse(json.body)
-  )
+  @forecast ||= JSON.parse(Excon.get(forecast_url).body)
 rescue Excon::Error
   nil
 end
@@ -33,26 +30,31 @@ def forecast_url
 end
 
 def message
-  base = <<-EOF
+  <<-EOF
 Good morning everyone,
 
 it looks like the weather will be #{forecast['hourly']['summary'].downcase}
 Enjoy your day with lots of _happy hackin'_!
 EOF
-  return base unless xkcd_day?
+end
 
-  data = fetch_xkcd
-  base + <<-EOF
+def xkcd_message
+  <<-EOF
+By the way, today is XKCD day! Enjoy.
 
-#{data['title']} — https://xkcd.com/#{data['num']}
+#{xkcd['img']}
+
+#{xkcd['title']} — https://xkcd.com/#{xkcd['num']}
 EOF
 end
 
 def xkcd_day?
-  t = Time.today
-  (t.monday? || t.wednesday? || t.friday?) && fetch_xkcd['day'].to_i == t.day
+  d = Date.today
+  (d.monday? || d.wednesday? || d.friday?) && xkcd['day'].to_i == d.day
 end
 
-def fetch_xkcd
-  @xkcd_data ||= JSON.parse(open('https://xkcd.com/info.0.json').read)
+def xkcd
+  @xkcd ||= JSON.parse(Excon.get('https://xkcd.com/info.0.json').body)
+rescue Excon::Error
+  {}
 end
