@@ -7,77 +7,54 @@ http_interactions:
       encoding: US-ASCII
       string: ''
     headers:
-      Accept:
-      - application/vnd.github.v3+json
-      User-Agent:
-      - Octokit Ruby Gem 4.1.1
-      Content-Type:
-      - application/json
-      Authorization:
-      - token <OCTOKIT_ACCESS_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
   response:
     status:
       code: 200
       message: OK
     headers:
-      Server:
-      - GitHub.com
-      Date:
-      - "<Date>"
-      Content-Type:
-      - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
-      Status:
-      - 200 OK
-      X-Ratelimit-Limit:
-      - "<X-Ratelimit-Limit>"
-      X-Ratelimit-Remaining:
-      - "<X-Ratelimit-Remaining>"
-      X-Ratelimit-Reset:
-      - "<X-Ratelimit-Reset>"
-      Cache-Control:
-      - private, max-age=60, s-maxage=60
-      Last-Modified:
-      - Sat, 31 Oct 2015 21:19:23 GMT
-      Etag:
-      - "<Etag>"
-      X-Oauth-Scopes:
-      - gist, repo, user
-      X-Accepted-Oauth-Scopes:
-      - ''
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
       Vary:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
-      X-Github-Media-Type:
-      - github.v3; format=json
-      X-Xss-Protection:
-      - 1; mode=block
-      X-Frame-Options:
-      - deny
-      Content-Security-Policy:
-      - default-src 'none'
-      Access-Control-Allow-Credentials:
-      - 'true'
-      Access-Control-Expose-Headers:
-      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
-        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
-      Access-Control-Allow-Origin:
-      - "*"
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubdomains; preload
-      X-Content-Type-Options:
-      - nosniff
-      X-Served-By:
-      - "<X-Served-By>"
-      X-Github-Request-Id:
-      - "<X-Github-Request-Id>"
+      Etag: "<Etag>"
+      Last-Modified: Fri, 08 Apr 2016 10:35:58 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
     body:
-      encoding: ASCII-8BIT
-      string: '[{"url":"https://api.github.com/repos/blendle/test/labels/lgtm","name":"lgtm","color":"15DE00"},{"url":"https://api.github.com/repos/blendle/test/labels/needs%20rebase","name":"needs
-        rebase","color":"AFAFAF"},{"url":"https://api.github.com/repos/blendle/test/labels/size/XS","name":"size/XS","color":"068D00"}]'
+      encoding: UTF-8
+      string: |-
+        [
+          {
+            "url": "https://api.github.com/repos/blendle/test/labels/needs%20rebase",
+            "name": "needs rebase",
+            "color": "AFAFAF"
+          }
+        ]
     http_version: 
-  recorded_at: Sat, 31 Oct 2015 21:23:25 GMT
+  recorded_at: Fri, 08 Apr 2016 10:36:35 GMT
 recorded_with: VCR 2.9.3
