@@ -2,75 +2,519 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.forecast.io/forecast/8f727d7e6b41e8cd5c96f79ec49d48c7/52.086587,5.102502,1454058000?units=si
+    uri: https://api.forecast.io/forecast/8f727d7e6b41e8cd5c96f79ec49d48c7/52.086587,5.102502,1459933200?units=si
     body:
       encoding: US-ASCII
       string: ''
     headers:
-      User-Agent:
-      - excon/0.45.4
+      User-Agent: excon/0.45.4
   response:
     status:
       code: 200
       message: ''
     headers:
-      Server:
-      - nginx/1.4.6 (Ubuntu)
-      Date:
-      - "<Date>"
-      Content-Type:
-      - application/json; charset=utf-8
-      Content-Length:
-      - '8727'
-      Connection:
-      - close
-      X-Forecast-Api-Calls:
-      - '10'
-      Cache-Control:
-      - max-age=86400
-      Expires:
-      - Sat, 30 Jan 2016 23:51:49 +0000
-      X-Content-Type-Options:
-      - nosniff
-      Etag:
-      - "<Etag>"
-      X-Response-Time:
-      - 33.753ms
-      X-Hostname:
-      - 34.api
+      Server: nginx/1.4.6 (Ubuntu)
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '12889'
+      Connection: close
+      X-Forecast-Api-Calls: '4'
+      Cache-Control: max-age=3600
+      Expires: Fri, 08 Apr 2016 11:55:39 +0000
+      X-Content-Type-Options: nosniff
+      Etag: "<Etag>"
+      X-Response-Time: 58.493ms
+      X-Hostname: 8.api
     body:
       encoding: UTF-8
-      string: '{"latitude":52.086587,"longitude":5.102502,"timezone":"Europe/Amsterdam","offset":1,"currently":{"time":1454058000,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0254,"precipProbability":0.01,"precipType":"rain","temperature":7.51,"apparentTemperature":2.74,"dewPoint":4.85,"humidity":0.83,"windSpeed":10.76,"windBearing":222,"cloudCover":1,"pressure":1019.68,"ozone":278.77},"hourly":{"summary":"Mostly
-        cloudy throughout the day and breezy starting overnight.","icon":"wind","data":[{"time":1454022000,"summary":"Mostly
-        Cloudy","icon":"partly-cloudy-night","precipIntensity":0,"precipProbability":0,"temperature":4.17,"apparentTemperature":-0.72,"dewPoint":0.86,"humidity":0.79,"windSpeed":7.48,"windBearing":218,"cloudCover":0.76,"pressure":1023.15,"ozone":309.16},{"time":1454025600,"summary":"Partly
-        Cloudy","icon":"partly-cloudy-night","precipIntensity":0,"precipProbability":0,"temperature":3.26,"apparentTemperature":-2,"dewPoint":0.25,"humidity":0.81,"windSpeed":7.74,"windBearing":216,"cloudCover":0.58,"pressure":1022.85,"ozone":307.38},{"time":1454029200,"summary":"Partly
-        Cloudy","icon":"partly-cloudy-night","precipIntensity":0,"precipProbability":0,"temperature":3.4,"apparentTemperature":-2.09,"dewPoint":0.61,"humidity":0.82,"windSpeed":8.56,"windBearing":218,"cloudCover":0.51,"pressure":1022.3,"ozone":304.34},{"time":1454032800,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0,"precipProbability":0,"temperature":3.74,"apparentTemperature":-1.88,"dewPoint":1.13,"humidity":0.83,"windSpeed":9.31,"windBearing":220,"cloudCover":0.64,"pressure":1021.62,"ozone":300.75},{"time":1454036400,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0,"precipProbability":0,"temperature":4.19,"apparentTemperature":-1.4,"dewPoint":1.74,"humidity":0.84,"windSpeed":9.71,"windBearing":222,"cloudCover":0.71,"pressure":1021.01,"ozone":297.13},{"time":1454040000,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0.0203,"precipProbability":0.01,"precipType":"rain","temperature":4.76,"apparentTemperature":-0.68,"dewPoint":2.43,"humidity":0.85,"windSpeed":9.79,"windBearing":222,"cloudCover":0.73,"pressure":1020.58,"ozone":293.54},{"time":1454043600,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0.0203,"precipProbability":0.01,"precipType":"rain","temperature":5.52,"apparentTemperature":0.39,"dewPoint":3.26,"humidity":0.85,"windSpeed":9.58,"windBearing":222,"cloudCover":0.71,"pressure":1020.25,"ozone":289.91},{"time":1454047200,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0.0203,"precipProbability":0.01,"precipType":"rain","temperature":6.12,"apparentTemperature":1.21,"dewPoint":3.87,"humidity":0.86,"windSpeed":9.46,"windBearing":221,"cloudCover":0.71,"pressure":1019.99,"ozone":286.58},{"time":1454050800,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0.0203,"precipProbability":0.01,"precipType":"rain","temperature":6.61,"apparentTemperature":1.76,"dewPoint":4.27,"humidity":0.85,"windSpeed":9.82,"windBearing":221,"cloudCover":0.79,"pressure":1019.85,"ozone":283.78},{"time":1454054400,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0.0229,"precipProbability":0.01,"precipType":"rain","temperature":7.06,"apparentTemperature":2.24,"dewPoint":4.56,"humidity":0.84,"windSpeed":10.32,"windBearing":221,"cloudCover":0.91,"pressure":1019.78,"ozone":281.28},{"time":1454058000,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0254,"precipProbability":0.01,"precipType":"rain","temperature":7.51,"apparentTemperature":2.74,"dewPoint":4.85,"humidity":0.83,"windSpeed":10.76,"windBearing":222,"cloudCover":1,"pressure":1019.68,"ozone":278.77},{"time":1454061600,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0279,"precipProbability":0.02,"precipType":"rain","temperature":8.03,"apparentTemperature":3.39,"dewPoint":5.27,"humidity":0.83,"windSpeed":10.91,"windBearing":221,"cloudCover":1,"pressure":1019.46,"ozone":275.63},{"time":1454065200,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0305,"precipProbability":0.02,"precipType":"rain","temperature":8.55,"apparentTemperature":4.11,"dewPoint":5.72,"humidity":0.82,"windSpeed":10.81,"windBearing":221,"cloudCover":1,"pressure":1019.14,"ozone":272.47},{"time":1454068800,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.033,"precipProbability":0.02,"precipType":"rain","temperature":8.98,"apparentTemperature":4.69,"dewPoint":6.09,"humidity":0.82,"windSpeed":10.79,"windBearing":221,"cloudCover":1,"pressure":1018.78,"ozone":270.78},{"time":1454072400,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0381,"precipProbability":0.03,"precipType":"rain","temperature":9.33,"apparentTemperature":5.11,"dewPoint":6.36,"humidity":0.82,"windSpeed":10.99,"windBearing":222,"cloudCover":1,"pressure":1018.37,"ozone":271.65},{"time":1454076000,"summary":"Windy
-        and Overcast","icon":"wind","precipIntensity":0.0483,"precipProbability":0.05,"precipType":"rain","temperature":9.62,"apparentTemperature":5.46,"dewPoint":6.49,"humidity":0.81,"windSpeed":11.2,"windBearing":222,"cloudCover":1,"pressure":1017.96,"ozone":274},{"time":1454079600,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.061,"precipProbability":0.07,"precipType":"rain","temperature":9.77,"apparentTemperature":5.67,"dewPoint":6.57,"humidity":0.8,"windSpeed":11.14,"windBearing":223,"cloudCover":1,"pressure":1017.69,"ozone":276.06},{"time":1454083200,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0711,"precipProbability":0.09,"precipType":"rain","temperature":9.74,"apparentTemperature":5.7,"dewPoint":6.67,"humidity":0.81,"windSpeed":10.79,"windBearing":224,"cloudCover":1,"pressure":1017.75,"ozone":277.56},{"time":1454086800,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0813,"precipProbability":0.11,"precipType":"rain","temperature":9.57,"apparentTemperature":5.58,"dewPoint":6.73,"humidity":0.82,"windSpeed":10.29,"windBearing":225,"cloudCover":1,"pressure":1017.98,"ozone":278.76},{"time":1454090400,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.0914,"precipProbability":0.13,"precipType":"rain","temperature":9.37,"apparentTemperature":5.43,"dewPoint":6.69,"humidity":0.83,"windSpeed":9.74,"windBearing":226,"cloudCover":1,"pressure":1018,"ozone":278.74},{"time":1454094000,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.1041,"precipProbability":0.16,"precipType":"rain","temperature":9.3,"apparentTemperature":5.22,"dewPoint":6.64,"humidity":0.83,"windSpeed":10.27,"windBearing":225,"cloudCover":1,"pressure":1017.64,"ozone":276.44},{"time":1454097600,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.1118,"precipProbability":0.18,"precipType":"rain","temperature":9.14,"apparentTemperature":4.96,"dewPoint":6.46,"humidity":0.83,"windSpeed":10.56,"windBearing":223,"cloudCover":1,"pressure":1017.07,"ozone":272.91},{"time":1454101200,"summary":"Breezy
-        and Overcast","icon":"wind","precipIntensity":0.1067,"precipProbability":0.17,"precipType":"rain","temperature":8.95,"apparentTemperature":4.66,"dewPoint":6.26,"humidity":0.83,"windSpeed":10.73,"windBearing":221,"cloudCover":0.99,"pressure":1016.36,"ozone":270.38},{"time":1454104800,"summary":"Breezy
-        and Mostly Cloudy","icon":"wind","precipIntensity":0.0864,"precipProbability":0.12,"precipType":"rain","temperature":8.72,"apparentTemperature":4.33,"dewPoint":6.07,"humidity":0.83,"windSpeed":10.88,"windBearing":219,"cloudCover":0.87,"pressure":1015.51,"ozone":269.75}]},"daily":{"data":[{"time":1454022000,"summary":"Breezy
-        and mostly cloudy throughout the day.","icon":"wind","sunriseTime":1454052401,"sunsetTime":1454084455,"moonPhase":0.67,"precipIntensity":0.0457,"precipIntensityMax":0.1118,"precipIntensityMaxTime":1454097600,"precipProbability":0.18,"precipType":"rain","temperatureMin":3.26,"temperatureMinTime":1454025600,"temperatureMax":9.77,"temperatureMaxTime":1454079600,"apparentTemperatureMin":-2.09,"apparentTemperatureMinTime":1454029200,"apparentTemperatureMax":5.67,"apparentTemperatureMaxTime":1454079600,"dewPoint":4.58,"humidity":0.83,"windSpeed":10.06,"windBearing":222,"cloudCover":0.87,"pressure":1019.28,"ozone":283.24}]},"flags":{"sources":["gfs","cmc","fnmoc","metno_ne","metno_ce","isd","madis"],"metno-license":"Based
-        on data from the Norwegian Meteorological Institute. (http://api.met.no/)","isd-stations":["062400-99999","062600-99999","062650-99999","063480-99999","063560-99999"],"madis-stations":["AS998","AU992","C9273","C9433","D0875","D5777","D6366","D8003","D8622","D9280","E0842","E5029","E5857","E6566","E8275","EHAM"],"units":"si"}}'
+      string: |-
+        {
+          "latitude": 52.086587,
+          "longitude": 5.102502,
+          "timezone": "Europe/Amsterdam",
+          "offset": 2,
+          "currently": {
+            "time": 1459933200,
+            "summary": "Partly Cloudy",
+            "icon": "partly-cloudy-day",
+            "precipIntensity": 0.0279,
+            "precipProbability": 0.02,
+            "precipType": "rain",
+            "temperature": 10.07,
+            "apparentTemperature": 10.07,
+            "dewPoint": 4.82,
+            "humidity": 0.7,
+            "windSpeed": 8.07,
+            "windBearing": 220,
+            "cloudCover": 0.4,
+            "pressure": 1008.42,
+            "ozone": 383.1
+          },
+          "hourly": {
+            "summary": "Light rain starting in the afternoon and breezy in the evening.",
+            "icon": "rain",
+            "data": [
+              {
+                "time": 1459893600,
+                "summary": "Clear",
+                "icon": "clear-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 6.81,
+                "apparentTemperature": 4.04,
+                "dewPoint": 4.51,
+                "humidity": 0.85,
+                "windSpeed": 4.09,
+                "windBearing": 234,
+                "cloudCover": 0.18,
+                "pressure": 1009.58,
+                "ozone": 408.03
+              },
+              {
+                "time": 1459897200,
+                "summary": "Partly Cloudy",
+                "icon": "partly-cloudy-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 6.31,
+                "apparentTemperature": 3.37,
+                "dewPoint": 4.52,
+                "humidity": 0.88,
+                "windSpeed": 4.19,
+                "windBearing": 235,
+                "cloudCover": 0.36,
+                "pressure": 1009.8,
+                "ozone": 406.37
+              },
+              {
+                "time": 1459900800,
+                "summary": "Mostly Cloudy",
+                "icon": "partly-cloudy-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 5.8,
+                "apparentTemperature": 2.65,
+                "dewPoint": 4.5,
+                "humidity": 0.91,
+                "windSpeed": 4.35,
+                "windBearing": 236,
+                "cloudCover": 0.78,
+                "pressure": 1010.04,
+                "ozone": 404.7
+              },
+              {
+                "time": 1459904400,
+                "summary": "Partly Cloudy",
+                "icon": "partly-cloudy-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 5.5,
+                "apparentTemperature": 2.23,
+                "dewPoint": 4.42,
+                "humidity": 0.93,
+                "windSpeed": 4.44,
+                "windBearing": 231,
+                "cloudCover": 0.39,
+                "pressure": 1009.96,
+                "ozone": 399.78
+              },
+              {
+                "time": 1459908000,
+                "summary": "Clear",
+                "icon": "clear-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 5.32,
+                "apparentTemperature": 1.94,
+                "dewPoint": 4.36,
+                "humidity": 0.94,
+                "windSpeed": 4.58,
+                "windBearing": 226,
+                "cloudCover": 0.13,
+                "pressure": 1009.76,
+                "ozone": 393.66
+              },
+              {
+                "time": 1459911600,
+                "summary": "Clear",
+                "icon": "clear-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 5.34,
+                "apparentTemperature": 1.84,
+                "dewPoint": 4.44,
+                "humidity": 0.94,
+                "windSpeed": 4.83,
+                "windBearing": 222,
+                "cloudCover": 0.01,
+                "pressure": 1009.59,
+                "ozone": 388.9
+              },
+              {
+                "time": 1459915200,
+                "summary": "Clear",
+                "icon": "clear-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 5.53,
+                "apparentTemperature": 1.97,
+                "dewPoint": 4.73,
+                "humidity": 0.95,
+                "windSpeed": 5.07,
+                "windBearing": 219,
+                "cloudCover": 0.17,
+                "pressure": 1009.56,
+                "ozone": 386.78
+              },
+              {
+                "time": 1459918800,
+                "summary": "Partly Cloudy",
+                "icon": "partly-cloudy-night",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 5.81,
+                "apparentTemperature": 2.12,
+                "dewPoint": 5.03,
+                "humidity": 0.95,
+                "windSpeed": 5.52,
+                "windBearing": 218,
+                "cloudCover": 0.47,
+                "pressure": 1009.58,
+                "ozone": 386.02
+              },
+              {
+                "time": 1459922400,
+                "summary": "Mostly Cloudy",
+                "icon": "partly-cloudy-day",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 6.17,
+                "apparentTemperature": 2.4,
+                "dewPoint": 5.07,
+                "humidity": 0.93,
+                "windSpeed": 5.96,
+                "windBearing": 218,
+                "cloudCover": 0.67,
+                "pressure": 1009.49,
+                "ozone": 385.4
+              },
+              {
+                "time": 1459926000,
+                "summary": "Mostly Cloudy",
+                "icon": "partly-cloudy-day",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 7.21,
+                "apparentTemperature": 3.49,
+                "dewPoint": 4.96,
+                "humidity": 0.86,
+                "windSpeed": 6.58,
+                "windBearing": 218,
+                "cloudCover": 0.62,
+                "pressure": 1009.21,
+                "ozone": 385.08
+              },
+              {
+                "time": 1459929600,
+                "summary": "Partly Cloudy",
+                "icon": "partly-cloudy-day",
+                "precipIntensity": 0,
+                "precipProbability": 0,
+                "temperature": 8.7,
+                "apparentTemperature": 5.15,
+                "dewPoint": 4.75,
+                "humidity": 0.76,
+                "windSpeed": 7.4,
+                "windBearing": 219,
+                "cloudCover": 0.48,
+                "pressure": 1008.82,
+                "ozone": 384.9
+              },
+              {
+                "time": 1459933200,
+                "summary": "Partly Cloudy",
+                "icon": "partly-cloudy-day",
+                "precipIntensity": 0.0279,
+                "precipProbability": 0.02,
+                "precipType": "rain",
+                "temperature": 10.07,
+                "apparentTemperature": 10.07,
+                "dewPoint": 4.82,
+                "humidity": 0.7,
+                "windSpeed": 8.07,
+                "windBearing": 220,
+                "cloudCover": 0.4,
+                "pressure": 1008.42,
+                "ozone": 383.1
+              },
+              {
+                "time": 1459936800,
+                "summary": "Breezy and Partly Cloudy",
+                "icon": "wind",
+                "precipIntensity": 0.0432,
+                "precipProbability": 0.04,
+                "precipType": "rain",
+                "temperature": 11.03,
+                "apparentTemperature": 11.03,
+                "dewPoint": 5.62,
+                "humidity": 0.69,
+                "windSpeed": 8.62,
+                "windBearing": 221,
+                "cloudCover": 0.46,
+                "pressure": 1008.09,
+                "ozone": 378.13
+              },
+              {
+                "time": 1459940400,
+                "summary": "Breezy and Partly Cloudy",
+                "icon": "wind",
+                "precipIntensity": 0.061,
+                "precipProbability": 0.07,
+                "precipType": "rain",
+                "temperature": 11.92,
+                "apparentTemperature": 11.92,
+                "dewPoint": 7.02,
+                "humidity": 0.72,
+                "windSpeed": 9.02,
+                "windBearing": 220,
+                "cloudCover": 0.59,
+                "pressure": 1007.75,
+                "ozone": 371.54
+              },
+              {
+                "time": 1459944000,
+                "summary": "Mostly Cloudy",
+                "icon": "partly-cloudy-day",
+                "precipIntensity": 0.0864,
+                "precipProbability": 0.12,
+                "precipType": "rain",
+                "temperature": 12.41,
+                "apparentTemperature": 12.41,
+                "dewPoint": 8.06,
+                "humidity": 0.75,
+                "windSpeed": 9.34,
+                "windBearing": 221,
+                "cloudCover": 0.71,
+                "pressure": 1007.26,
+                "ozone": 366.3
+              },
+              {
+                "time": 1459947600,
+                "summary": "Breezy and Mostly Cloudy",
+                "icon": "wind",
+                "precipIntensity": 0.1219,
+                "precipProbability": 0.2,
+                "precipType": "rain",
+                "temperature": 12.41,
+                "apparentTemperature": 12.41,
+                "dewPoint": 8.47,
+                "humidity": 0.77,
+                "windSpeed": 9.36,
+                "windBearing": 219,
+                "cloudCover": 0.82,
+                "pressure": 1006.44,
+                "ozone": 363.43
+              },
+              {
+                "time": 1459951200,
+                "summary": "Drizzle",
+                "icon": "rain",
+                "precipIntensity": 0.1651,
+                "precipProbability": 0.3,
+                "precipType": "rain",
+                "temperature": 12.07,
+                "apparentTemperature": 12.07,
+                "dewPoint": 8.57,
+                "humidity": 0.79,
+                "windSpeed": 9.28,
+                "windBearing": 218,
+                "cloudCover": 0.93,
+                "pressure": 1005.48,
+                "ozone": 361.91
+              },
+              {
+                "time": 1459954800,
+                "summary": "Drizzle and Breezy",
+                "icon": "rain",
+                "precipIntensity": 0.2057,
+                "precipProbability": 0.41,
+                "precipType": "rain",
+                "temperature": 11.63,
+                "apparentTemperature": 11.63,
+                "dewPoint": 8.43,
+                "humidity": 0.81,
+                "windSpeed": 9.61,
+                "windBearing": 221,
+                "cloudCover": 1,
+                "pressure": 1004.72,
+                "ozone": 361.6
+              },
+              {
+                "time": 1459958400,
+                "summary": "Drizzle and Breezy",
+                "icon": "rain",
+                "precipIntensity": 0.221,
+                "precipProbability": 0.45,
+                "precipType": "rain",
+                "temperature": 11.26,
+                "apparentTemperature": 11.26,
+                "dewPoint": 8.12,
+                "humidity": 0.81,
+                "windSpeed": 9.42,
+                "windBearing": 225,
+                "cloudCover": 1,
+                "pressure": 1004.27,
+                "ozone": 362.89
+              },
+              {
+                "time": 1459962000,
+                "summary": "Light Rain and Breezy",
+                "icon": "rain",
+                "precipIntensity": 0.2337,
+                "precipProbability": 0.48,
+                "precipType": "rain",
+                "temperature": 10.76,
+                "apparentTemperature": 10.76,
+                "dewPoint": 7.53,
+                "humidity": 0.8,
+                "windSpeed": 8.91,
+                "windBearing": 232,
+                "cloudCover": 1,
+                "pressure": 1003.97,
+                "ozone": 365.38
+              },
+              {
+                "time": 1459965600,
+                "summary": "Light Rain",
+                "icon": "rain",
+                "precipIntensity": 0.2896,
+                "precipProbability": 0.51,
+                "precipType": "rain",
+                "temperature": 10.16,
+                "apparentTemperature": 10.16,
+                "dewPoint": 6.82,
+                "humidity": 0.8,
+                "windSpeed": 8.66,
+                "windBearing": 237,
+                "cloudCover": 1,
+                "pressure": 1003.89,
+                "ozone": 367.8
+              },
+              {
+                "time": 1459969200,
+                "summary": "Light Rain and Breezy",
+                "icon": "rain",
+                "precipIntensity": 0.4547,
+                "precipProbability": 0.57,
+                "precipType": "rain",
+                "temperature": 9.3,
+                "apparentTemperature": 5.67,
+                "dewPoint": 5.82,
+                "humidity": 0.79,
+                "windSpeed": 8.36,
+                "windBearing": 240,
+                "cloudCover": 1,
+                "pressure": 1004.09,
+                "ozone": 369.69
+              },
+              {
+                "time": 1459972800,
+                "summary": "Light Rain",
+                "icon": "rain",
+                "precipIntensity": 0.6731,
+                "precipProbability": 0.62,
+                "precipType": "rain",
+                "temperature": 8.26,
+                "apparentTemperature": 4.42,
+                "dewPoint": 4.63,
+                "humidity": 0.78,
+                "windSpeed": 7.96,
+                "windBearing": 242,
+                "cloudCover": 1,
+                "pressure": 1004.47,
+                "ozone": 371.5
+              },
+              {
+                "time": 1459976400,
+                "summary": "Light Rain",
+                "icon": "rain",
+                "precipIntensity": 0.7645,
+                "precipProbability": 0.64,
+                "precipType": "rain",
+                "temperature": 7.21,
+                "apparentTemperature": 3.23,
+                "dewPoint": 3.61,
+                "humidity": 0.78,
+                "windSpeed": 7.39,
+                "windBearing": 242,
+                "cloudCover": 1,
+                "pressure": 1004.77,
+                "ozone": 373.3
+              }
+            ]
+          },
+          "daily": {
+            "data": [
+              {
+                "time": 1459893600,
+                "summary": "Light rain starting in the afternoon and breezy in the evening.",
+                "icon": "rain",
+                "sunriseTime": 1459918993,
+                "sunsetTime": 1459966966,
+                "moonPhase": 0.96,
+                "precipIntensity": 0.1397,
+                "precipIntensityMax": 0.7645,
+                "precipIntensityMaxTime": 1459976400,
+                "precipProbability": 0.64,
+                "precipType": "rain",
+                "temperatureMin": 5.32,
+                "temperatureMinTime": 1459908000,
+                "temperatureMax": 12.41,
+                "temperatureMaxTime": 1459944000,
+                "apparentTemperatureMin": 1.84,
+                "apparentTemperatureMinTime": 1459911600,
+                "apparentTemperatureMax": 12.41,
+                "apparentTemperatureMaxTime": 1459944000,
+                "dewPoint": 5.78,
+                "humidity": 0.83,
+                "windSpeed": 7.05,
+                "windBearing": 226,
+                "cloudCover": 0.64,
+                "pressure": 1007.46,
+                "ozone": 380.26
+              }
+            ]
+          },
+          "flags": {
+            "sources": [
+              "gfs",
+              "cmc",
+              "fnmoc",
+              "metno_ne",
+              "metno_ce",
+              "isd",
+              "madis"
+            ],
+            "metno-license": "Based on data from the Norwegian Meteorological Institute. (http://api.met.no/)",
+            "isd-stations": [
+              "062100-99999",
+              "062400-99999",
+              "062600-99999",
+              "063480-99999",
+              "063560-99999"
+            ],
+            "madis-stations": [
+              "EHAM",
+              "EHDL",
+              "EHGR",
+              "EHRD",
+              "EHVK"
+            ],
+            "units": "si"
+          }
+        }
     http_version: 
-  recorded_at: Fri, 29 Jan 2016 09:00:00 GMT
+  recorded_at: Wed, 06 Apr 2016 09:00:00 GMT
 - request:
     method: get
     uri: https://xkcd.com/info.0.json
@@ -78,53 +522,44 @@ http_interactions:
       encoding: US-ASCII
       string: ''
     headers:
-      User-Agent:
-      - excon/0.45.4
+      User-Agent: excon/0.45.4
   response:
     status:
       code: 200
       message: ''
     headers:
-      Cache-Control:
-      - public, max-age=300
-      Expires:
-      - Fri, 29 Jan 2016 05:05:15 GMT
-      Content-Type:
-      - application/json; charset=utf-8
-      Etag:
-      - "<Etag>"
-      Last-Modified:
-      - Fri, 29 Jan 2016 05:00:04 GMT
-      Server:
-      - lighttpd/1.4.28
-      Content-Length:
-      - '444'
-      Accept-Ranges:
-      - bytes
-      Date:
-      - "<Date>"
-      Via:
-      - 1.1 varnish
-      Age:
-      - '28'
-      Connection:
-      - keep-alive
-      X-Served-By:
-      - "<X-Served-By>"
-      X-Cache:
-      - HIT
-      X-Cache-Hits:
-      - '1'
-      X-Timer:
-      - S1454111510.153361,VS0,VE0
+      Cache-Control: public, max-age=300
+      Expires: Fri, 08 Apr 2016 04:05:11 GMT
+      Content-Type: application/json; charset=utf-8
+      Etag: "<Etag>"
+      Last-Modified: Fri, 08 Apr 2016 04:00:04 GMT
+      Server: lighttpd/1.4.28
+      Content-Length: '392'
+      Accept-Ranges: bytes
+      Date: "<Date>"
+      Via: 1.1 varnish
+      Age: '50'
+      Connection: keep-alive
+      X-Served-By: "<X-Served-By>"
+      X-Cache: HIT
+      X-Cache-Hits: '2'
+      X-Timer: S1460112944.824982,VS0,VE0
     body:
       encoding: UTF-8
-      string: '{"month": "1", "num": 1636, "link": "", "year": "2016", "news": "",
-        "safe_title": "XKCD Stack", "transcript": "", "alt": "This site requires Sun
-        Java 6.0.0.1 (32-bit) or higher. You have Macromedia Java 7.3.8.1\u00c2\u00be
-        (48-bit). Click here [link to java.com main page] to download an installer
-        which will run fine but not really change anything.", "img": "http:\/\/imgs.xkcd.com\/comics\/xkcd_stack.png",
-        "title": "XKCD Stack", "day": "29"}'
+      string: |-
+        {
+          "month": "4",
+          "num": 1664,
+          "link": "",
+          "year": "2016",
+          "news": "",
+          "safe_title": "Mycology",
+          "transcript": "",
+          "alt": "Conspiracy theory: There's no such thing as corn. Those fields you see are just the stalks of a fungus that's controlling our brains to make us want to spread it.",
+          "img": "http://imgs.xkcd.com/comics/mycology.png",
+          "title": "Mycology",
+          "day": "6"
+        }
     http_version: 
-  recorded_at: Fri, 29 Jan 2016 09:00:00 GMT
+  recorded_at: Wed, 06 Apr 2016 09:00:00 GMT
 recorded_with: VCR 2.9.3
