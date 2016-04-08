@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+require 'webmock'
 require 'vcr'
 
 VCR.configure do |c|
@@ -21,6 +23,55 @@ VCR.configure do |c|
      Etag).each do |header|
        c.filter_sensitive_data("<#{header}>") { |i| i.response.headers[header].to_a.first }
      end
+
+  bin2ascii = lambda do |value|
+    value.force_encoding('us-ascii') if value.encoding.name == 'ASCII-8BIT'
+
+    value
+  end
+
+  normalize_headers = lambda do |headers|
+    headers.dup.each do |key, value|
+      if key.encoding.name == 'ASCII-8BIT'
+        old_key = key
+        key = bin2ascii.call(key.dup)
+        headers.delete(old_key)
+        headers[key] = value
+      end
+
+      Array(value).each { |v| bin2ascii.call(v) }
+      headers[key] = value[0] if value.respond_to?(:size) && value.size < 2
+    end
+  end
+
+  c.before_record do |i|
+    if Array(i.response.headers['Content-Encoding']).first == 'gzip'
+      body = StringIO.new(i.response.body)
+      i.response.body = Zlib::GzipReader.new(body, encoding: 'ASCII-8BIT').read
+      i.response.update_content_length_header
+      i.response.headers.delete 'Content-Encoding'
+    end
+
+    type, charset = Array(i.response.headers['Content-Type']).join(',').split(';')
+
+    i.response.body.force_encoding(Regexp.last_match(1)) if charset =~ /charset=(\S+)/
+
+    bin2ascii.call(i.response.status.message)
+
+    if type =~ %r{[/+]json$} || 'text/javascript' == type
+      begin
+        data = JSON.parse i.response.body
+      rescue
+        warn "VCR: JSON parse error for Content-type #{type}"
+      else
+        i.response.body = JSON.pretty_generate data
+        i.response.update_content_length_header
+      end
+    end
+
+    normalize_headers.call(i.request.headers)
+    normalize_headers.call(i.response.headers)
+  end
 end
 
 VCR.cucumber_tags do |t|

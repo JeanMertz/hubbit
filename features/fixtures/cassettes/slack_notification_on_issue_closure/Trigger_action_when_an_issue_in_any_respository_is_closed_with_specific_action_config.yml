@@ -7,76 +7,79 @@ http_interactions:
       encoding: US-ASCII
       string: ''
     headers:
-      Accept:
-      - application/vnd.github.v3+json
-      User-Agent:
-      - Octokit Ruby Gem 4.1.1
-      Content-Type:
-      - application/json
-      Authorization:
-      - token <OCTOKIT_ACCESS_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
   response:
     status:
       code: 200
       message: OK
     headers:
-      Server:
-      - GitHub.com
-      Date:
-      - "<Date>"
-      Content-Type:
-      - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
-      Status:
-      - 200 OK
-      X-Ratelimit-Limit:
-      - "<X-Ratelimit-Limit>"
-      X-Ratelimit-Remaining:
-      - "<X-Ratelimit-Remaining>"
-      X-Ratelimit-Reset:
-      - "<X-Ratelimit-Reset>"
-      Cache-Control:
-      - private, max-age=60, s-maxage=60
-      Last-Modified:
-      - Thu, 09 Apr 2015 15:20:13 GMT
-      Etag:
-      - "<Etag>"
-      X-Oauth-Scopes:
-      - gist, repo, user
-      X-Accepted-Oauth-Scopes:
-      - user
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
       Vary:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
-      X-Github-Media-Type:
-      - github.v3; format=json
-      X-Xss-Protection:
-      - 1; mode=block
-      X-Frame-Options:
-      - deny
-      Content-Security-Policy:
-      - default-src 'none'
-      Access-Control-Allow-Credentials:
-      - 'true'
-      Access-Control-Expose-Headers:
-      - ETag, Link, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset,
-        X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval
-      Access-Control-Allow-Origin:
-      - "*"
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubdomains; preload
-      X-Content-Type-Options:
-      - nosniff
-      X-Served-By:
-      - "<X-Served-By>"
-      X-Github-Request-Id:
-      - "<X-Github-Request-Id>"
+      Etag: "<Etag>"
+      Last-Modified: Sat, 27 Feb 2016 07:55:46 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: user
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
     body:
-      encoding: ASCII-8BIT
-      string: '{"login":"BartSimpson","id":4171000,"avatar_url":"https://avatars.githubusercontent.com/u/4171000?v=3","gravatar_id":"","url":"https://api.github.com/users/BartSimpson","html_url":"https://github.com/BartSimpson","followers_url":"https://api.github.com/users/BartSimpson/followers","following_url":"https://api.github.com/users/BartSimpson/following{/other_user}","gists_url":"https://api.github.com/users/BartSimpson/gists{/gist_id}","starred_url":"https://api.github.com/users/BartSimpson/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/BartSimpson/subscriptions","organizations_url":"https://api.github.com/users/BartSimpson/orgs","repos_url":"https://api.github.com/users/BartSimpson/repos","events_url":"https://api.github.com/users/BartSimpson/events{/privacy}","received_events_url":"https://api.github.com/users/BartSimpson/received_events","type":"User","site_admin":false,"name":null,"company":null,"blog":null,"location":null,"email":null,"hireable":null,"bio":null,"public_repos":3,"public_gists":0,"followers":0,"following":0,"created_at":"2013-04-16T12:43:07Z","updated_at":"2015-04-09T15:20:13Z"}'
+      encoding: UTF-8
+      string: |-
+        {
+          "login": "BartSimpson",
+          "id": 4171000,
+          "avatar_url": "https://avatars.githubusercontent.com/u/4171000?v=3",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/BartSimpson",
+          "html_url": "https://github.com/BartSimpson",
+          "followers_url": "https://api.github.com/users/BartSimpson/followers",
+          "following_url": "https://api.github.com/users/BartSimpson/following{/other_user}",
+          "gists_url": "https://api.github.com/users/BartSimpson/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/BartSimpson/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/BartSimpson/subscriptions",
+          "organizations_url": "https://api.github.com/users/BartSimpson/orgs",
+          "repos_url": "https://api.github.com/users/BartSimpson/repos",
+          "events_url": "https://api.github.com/users/BartSimpson/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/BartSimpson/received_events",
+          "type": "User",
+          "site_admin": false,
+          "name": null,
+          "company": null,
+          "blog": null,
+          "location": null,
+          "email": null,
+          "hireable": null,
+          "bio": null,
+          "public_repos": 3,
+          "public_gists": 0,
+          "followers": 0,
+          "following": 0,
+          "created_at": "2013-04-16T12:43:07Z",
+          "updated_at": "2016-02-27T07:55:46Z"
+        }
     http_version: 
-  recorded_at: Wed, 11 Nov 2015 20:51:30 GMT
+  recorded_at: Fri, 08 Apr 2016 10:51:29 GMT
 recorded_with: VCR 2.9.3

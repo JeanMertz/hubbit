@@ -14,7 +14,7 @@ unless ENV['DEBUG']
   After { TESTLOG.rewind }
 end
 
-SLACK_POSTS = {}.freeze
+SLACK_POSTS = {} # rubocop:disable Style/MutableConstant
 
 # NoOpHTTPClient is used by the Slack client during tests to skip the actual
 # sending of messages.
