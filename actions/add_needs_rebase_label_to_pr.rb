@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # This action adds a "needs rebase" label to an unmergable PR, helping
 # developers to spot PRs that could use a rebase.
 

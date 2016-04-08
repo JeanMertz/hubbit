@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 ENV['TZ'] = 'UTC'
 
 %w(
@@ -5,7 +6,7 @@ ENV['TZ'] = 'UTC'
   WEBHOOK_SECRET_TOKEN
   SLACK_WEBHOOK_URL
   GITHUB_SELF_NAME
-).each { |env| fail LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
+).each { |env| raise LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
 
 $LOAD_PATH.unshift(File.join(__dir__, 'lib'))
 $VERBOSE = nil

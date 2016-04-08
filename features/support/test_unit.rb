@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'rack/test'
 require 'test/unit/assertions'
 require 'mocha/test_unit'

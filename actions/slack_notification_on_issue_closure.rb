@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # Send a notification to #closed-issues channel on Slack when an issue is closed
 
 def trigger_if_event

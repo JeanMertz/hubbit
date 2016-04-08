@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # Notify #developers Slack channel whenever the password-store master branch is
 # updated.
 

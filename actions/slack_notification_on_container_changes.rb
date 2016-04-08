@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # Send a notification to #inteam channel on Slack when a container event occurs
 
 def trigger_if_event

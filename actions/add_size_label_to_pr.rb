@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # This action adds a "size" label to each PR, to make it easier to decide which
 # PR to quickly review, and which to save for later.
 

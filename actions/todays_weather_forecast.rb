@@ -1,4 +1,5 @@
 # encoding: UTF-8
+# frozen_string_literal: true
 
 # This is an example action, using the `cron` source, to tell the weather at 8
 # in the morning.

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'hubbit/sources/container'
 
 module Hubbit
