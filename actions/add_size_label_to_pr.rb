@@ -11,29 +11,14 @@ def trigger_if_true
 end
 
 def action
-  if !pr_opened? && current_size_label
-    gh.remove_label(repository_name, payload['number'], current_size_label)
-  end
-
-  gh.add_labels_to_an_issue(repository_name, payload['number'], [issue_size_label])
+  create_missing_label
+  remove_existing_size_label
+  add_size_label
 end
 
 private
 
-def pr
-  payload['pull_request']
-end
-
-def issue_size_label
-  case pr['additions'] + pr['deletions']
-  when 0..10     then 'size/XS'
-  when 11..50    then 'size/S'
-  when 51..200   then 'size/M'
-  when 201..500  then 'size/L'
-  when 501..2000 then 'size/XL'
-  else 'size/XXL'
-  end
-end
+# trigger_if_true
 
 def pr_opened?
   payload['action'] == 'opened'
@@ -44,13 +29,49 @@ def pr_synchronized_and_size_changed?
 end
 
 def size_changed?
-  current_size_label != issue_size_label
+  current_size_label&.name != issue_size_label['name']
+end
+
+# action
+
+def create_missing_label
+  create_or_update_label(name: issue_size_label['name'], color: issue_size_label['color'])
+end
+
+def remove_existing_size_label
+  return if pr_opened? || !current_size_label
+
+  gh.remove_label(repository_name, payload['number'], current_size_label.name)
+end
+
+def add_size_label
+  gh.add_labels_to_an_issue(repository_name, payload['number'], [issue_size_label['name']])
+end
+
+# helpers
+
+def issue_size_label
+  configured_size_labels.find do |label|
+    pr_size >= label['min'] && (label['max'] ? pr_size <= label['max'] : true)
+  end
+end
+
+def pr_size
+  payload['pull_request']['additions'] + payload['pull_request']['deletions']
 end
 
 def current_size_label
-  @size_label ||= labels.find { |label| label.include?('size/') }
+  issue_labels.find { |label| configured_size_labels.map { |l| l['name'] }.include?(label.name) }
 end
 
-def labels
-  gh.labels_for_issue(repository_name, payload['number']).map(&:name)
+def issue_labels
+  @issue_labels ||= gh.labels_for_issue(repository_name, payload['number'])
+end
+
+def configured_size_labels
+  hubbit_config.dig('github', 'prs', 'size_labels') || default_size_labels
+end
+
+def default_size_labels
+  hubbit_default_config.dig('github', 'prs', 'size_labels')
 end

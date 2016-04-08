@@ -48,7 +48,19 @@ module Hubbit
             YAML.load(content) || {}
           )
         rescue Octokit::NotFound
-          nil
+          {}
+        end
+
+        def repository_labels
+          @repository_labels ||= gh.labels(repository_name)
+        end
+
+        def create_or_update_label(name:, color:)
+          if (label = repository_labels.find { |l| l.name == name })
+            gh.update_label(repository_name, name, color: color) if label.color != color
+          else
+            gh.add_label(repository_name, name, color)
+          end
         end
       end
     end
