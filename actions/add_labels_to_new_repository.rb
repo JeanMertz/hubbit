@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # This action adds all global labels to each repository the "services" team is
 # added to. These labels can then be used in the other actions.
 

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 Given('I am testing the "$action" action') do |action|
   Hubbit.send(:remove_instance_variable, :@actions) if Hubbit.instance_variable_get(:@actions)
   Hubbit.expects(:action_paths).returns(["actions/#{action}.rb"])
@@ -39,11 +40,11 @@ end
 
 Then('for each action, a feature file exists') do
   actions = Dir['actions/*.rb']
-    .map { |p| File.basename(p, '.rb') }
-    .reject { |p| p == '_example_action' }
+            .map { |p| File.basename(p, '.rb') }
+            .reject { |p| p == '_example_action' }
 
   features = Dir['features/actions/*.feature']
-    .map { |p| File.basename(p, '.feature') }
+             .map { |p| File.basename(p, '.feature') }
 
   assert_equal actions.sort, features.sort
 end

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'hubbit/action_triggers'
 
 # :no-doc:
@@ -35,7 +36,7 @@ module Hubbit
     end
 
     def action
-      fail NotImplementedError, 'action called that does not have the `action` method defined'
+      raise NotImplementedError, 'action called that does not have the `action` method defined'
     end
 
     def run!(source:, tag: SecureRandom.hex(4))

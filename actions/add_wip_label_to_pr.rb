@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # This action adds a "wip" label to each new PR that has no description added to
 # it. A comment is also added, to explain the reason of the label.
 #

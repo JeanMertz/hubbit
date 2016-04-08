@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # This action adds a "lgtm" label to each PR, as soon as the PR is marked as
 # "looks good to merge".
 #

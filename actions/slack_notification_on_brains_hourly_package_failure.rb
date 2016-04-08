@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # Send a message to Slack whenever the Brains hourly test package failed
 
 def trigger_if_event

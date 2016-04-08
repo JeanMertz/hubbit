@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require_relative '../../app'
 
 def app
@@ -13,7 +14,7 @@ unless ENV['DEBUG']
   After { TESTLOG.rewind }
 end
 
-SLACK_POSTS = {}
+SLACK_POSTS = {}.freeze
 
 # NoOpHTTPClient is used by the Slack client during tests to skip the actual
 # sending of messages.
