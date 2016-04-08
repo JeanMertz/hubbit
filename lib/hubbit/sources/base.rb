@@ -65,6 +65,12 @@ module Hubbit
           else 'night'
           end
         end
+
+        def hubbit_default_config
+          @default_config ||= YAML.load_file(File.expand_path('../config.yml', __dir__))
+        rescue SyntaxError
+          {}
+        end
       end
     end
   end

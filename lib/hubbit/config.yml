@@ -1,0 +1,26 @@
+github:
+  prs:
+    size_labels:
+    - name: size/XS
+      color: 068D00
+      min: 0
+      max: 10
+    - name: size/S
+      color: 64B400
+      min: 11
+      max: 50
+    - name: size/M
+      color: EAB000
+      min: 51
+      max: 200
+    - name: size/L
+      color: EA8800
+      min: 201
+      max: 500
+    - name: size/XL
+      color: EA3D00
+      min: 501
+      max: 2000
+    - name: size/XXL
+      color: EA0000
+      min: 2001
