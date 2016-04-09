@@ -33,6 +33,8 @@ module Hubbit
       # helpers specific to GitHub source events.
       #
       module ActionHelpers
+        attr_reader :hubbit_config_present
+
         def repository_name
           payload['repository']['full_name']
         end
@@ -41,13 +43,19 @@ module Hubbit
           'services'
         end
 
+        def hubbit_enabled?
+          hubbit_config && hubbit_config_present
+        end
+
         def hubbit_config
           @config ||= (
+            @hubbit_config_present = true
             content = gh.contents(repository_name, path: '.hubbit.yml')
             content = Base64.decode64(content.content)
             YAML.load(content) || {}
           )
         rescue Octokit::NotFound
+          @hubbit_config_present = false
           {}
         end
 

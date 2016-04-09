@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # This action closes a PR if the size is too large, as configured in the
 # repository. It also provides helpful feedback to the PR author on how to
 # create smaller PRs. The PR can still be re-opened without consequence.

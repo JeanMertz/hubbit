@@ -32,9 +32,9 @@ module Hubbit
     end
 
     def trigger_if_allowed_by_hubbit_yml?
-      return true unless respond_to?(:hubbit_config)
+      return false unless hubbit_enabled?
 
-      hubbit_config && !hubbit_config.fetch('exclude', []).include?(action_name)
+      !hubbit_config.fetch('exclude', []).include?(action_name)
     end
   end
 end
