@@ -2,7 +2,6 @@
 source 'https://rubygems.org'
 
 gem 'excon'
-gem 'json'
 gem 'octokit'
 gem 'rack'
 gem 'slack-notifier'
