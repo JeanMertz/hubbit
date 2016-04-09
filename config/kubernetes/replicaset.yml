@@ -1,0 +1,36 @@
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: hubbit
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: hubbit
+    spec:
+      containers:
+      - name: hubbit
+        image: quay.io/blendle/hubbit:latest
+        imagePullPolicy: Always
+        env:
+        - name: GITHUB_SELF_NAME
+          value: blendle-hubbit
+        - name: TZ
+          value: CET
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: secrets
+          mountPath: /etc/secrets
+      - name: hubbit-cron
+        image: quay.io/blendle/hubbit-cron:latest
+        imagePullPolicy: Always
+        env:
+        - name: TZ
+          value: CET
+      volumes:
+      - name: secrets
+        secret:
+          secretName: hubbit
