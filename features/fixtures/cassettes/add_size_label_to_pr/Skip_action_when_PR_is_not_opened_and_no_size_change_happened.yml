@@ -30,7 +30,7 @@ http_interactions:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
       Etag: "<Etag>"
-      Last-Modified: Fri, 08 Apr 2016 10:39:32 GMT
+      Last-Modified: Fri, 08 Apr 2016 11:05:30 GMT
       X-Oauth-Scopes: gist, repo, user
       X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; format=json
@@ -56,5 +56,5 @@ http_interactions:
           }
         ]
     http_version: 
-  recorded_at: Fri, 08 Apr 2016 10:39:43 GMT
+  recorded_at: Fri, 08 Apr 2016 11:05:37 GMT
 recorded_with: VCR 2.9.3
