@@ -1,6 +1,6 @@
 box: ruby:2.3
 
-build:
+test:
   steps:
     - bundle-install:
         jobs: "8"
@@ -15,10 +15,10 @@ build:
         name: prepare artifacts
         code: cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_OUTPUT_DIR/
 
-deploy:
+quay-push-image:
   box: jeanmertz/whenever
 
-  image:
+  steps:
     - bundle-install:
         path: vendor/bundle
         jobs: "8"
@@ -57,7 +57,8 @@ deploy:
         cmd: puma -t 4:8 -w 3 --preload -p 80
         ports: "80"
 
-  image-latest:
+quay-push-image-latest:
+  steps:
     - script:
         name: verify authentication
         code: |
@@ -104,7 +105,8 @@ deploy:
         cmd: puma -t 4:8 -w 3 --preload -p 80
         ports: "80"
 
-  cron-image:
+quay-push-cron-image:
+  steps:
     - script:
         name: prepare application environment
         code: |
@@ -119,7 +121,8 @@ deploy:
         tag: $WERCKER_GIT_COMMIT
         cmd: /start
 
-  create-resources:
+k8s-create-resources:
+  steps:
     - script:
         name: verify authentication
         code: |
@@ -158,7 +161,8 @@ deploy:
         command: create -f "$WERCKER_SOURCE_DIR/config/resources/"
         raw-global-args: --namespace=production --client-certificate=/admin.pem --client-key=/admin.key --certificate-authority=/ca.pem
 
-  rolling-update:
+k8s-rolling-update:
+  steps:
     - script:
         name: verify authentication
         code: |
