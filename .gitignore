@@ -1,4 +1,2 @@
 .wercker/
 vendor/
-
-config/resources/resources.yml

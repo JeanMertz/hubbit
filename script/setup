@@ -1,0 +1,28 @@
+#!/bin/sh
+
+# script/setup: Set up application for the first time after cloning, or set it
+#               back to the initial first unused state.
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+# point to the correct Docker daemon
+if command -v docker-machine >/dev/null; then
+  eval `docker-machine env default --shell bash`
+fi
+
+script/bootstrap
+
+# clean up temporary directories
+rm -rf .wercker
+rm -rf vendor
+
+# remove any related docker images
+docker images | grep "quay.io/blendle/hubbit " | awk '{print $2}' | xargs -I tag docker rmi -f quay.io/blendle/hubbit:tag
+docker images | grep quay.io/blendle/hubbit-cron | awk '{print $2}' | xargs -I tag docker rmi -f quay.io/blendle/hubbit-cron:tag
+
+# reinstall required dependencies
+script/update
+
+echo "All done. Happy Hackin'!"

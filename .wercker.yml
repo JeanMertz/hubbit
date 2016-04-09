@@ -8,22 +8,31 @@ setup:
   - bundle-package
   - script:
     name: prepare artifacts
-    code: cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,vendor,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_OUTPUT_DIR/
+    code: |
+      mkdir -p $WERCKER_CACHE_DIR/app
+      rm -r $WERCKER_CACHE_DIR/app/*
+      cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,vendor,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_CACHE_DIR/app/
 
 test:
   steps:
+  - script:
+    name: prepare build environment
+    code: rm -rf $WERCKER_SOURCE_DIR/vendor && cp -r $WERCKER_CACHE_DIR/app/vendor $WERCKER_SOURCE_DIR/
   - bundle-install:
     jobs: "8"
     local: true
   - script:
     name: cucumber
-    code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict "$CUCUMBER_EXTRA_ARGS"
+    code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict $CUCUMBER_EXTRA_ARGS
   - script:
     name: rubocop
     code: bundle exec rubocop --color --display-cop-names --extra-details --display-style-guide
 
 build:
   steps:
+  - script:
+    name: prepare build environment
+    code: rm -r $WERCKER_SOURCE_DIR/* && cp -r $WERCKER_CACHE_DIR/app/* $WERCKER_SOURCE_DIR
   - bundle-install:
     path: vendor/bundle
     jobs: "8"
@@ -92,13 +101,10 @@ deploy:
       export kubectlGlobalArgs
   - script:
     name: deploy secrets
-    code: |
-      eval echo "\"$(cat config/kubernetes/secrets.tpl.yml)\"" | kubectl $kubectlGlobalArgs apply -f- --record --validate
+    code: eval echo "\"$(cat config/kubernetes/secrets.tpl.yml)\"" | kubectl $kubectlGlobalArgs apply -f- --record --validate
   - script:
     name: deploy service
-    code: |
-      kubectl $kubectlGlobalArgs apply -f config/kubernetes/service.yml --record --validate
+    code: kubectl $kubectlGlobalArgs apply -f config/kubernetes/service.yml --record --validate
   - script:
     name: deploy replicaset
-    code: |
-      cat config/kubernetes/replicaset.yml | sed "s/\(quay.io\/blendle\/hubbit[^:]\):.*\$/\1:$WERCKER_GIT_COMMIT/" | kubectl $kubectlGlobalArgs apply -f- --record --validate
+    code: cat config/kubernetes/replicaset.yml | sed "s/\(quay.io\/blendle\/[^:]*\):.*\$/\1:$WERCKER_GIT_COMMIT/" | kubectl $kubectlGlobalArgs apply -f- --record --validate
