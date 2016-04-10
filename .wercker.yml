@@ -10,7 +10,7 @@ setup:
     name: prepare artifacts
     code: |
       mkdir -p $WERCKER_CACHE_DIR/app
-      rm -r $WERCKER_CACHE_DIR/app/*
+      rm -rf $WERCKER_CACHE_DIR/app/*
       cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,vendor,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_CACHE_DIR/app/
 
 test:
