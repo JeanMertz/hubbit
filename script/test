@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# script/test: Run test suite for application. Optionally pass in a path to an
+#              individual test file to run a single test.
+
+set -e
+
+bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict "$@"
+bundle exec rubocop -DSE

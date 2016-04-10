@@ -41,7 +41,6 @@ GEM
     gherkin3 (3.1.2)
     hitimes (1.2.3)
     i18n (0.7.0)
-    json (1.8.3)
     metaclass (0.0.4)
     method_source (0.8.2)
     mocha (1.1.0)
@@ -100,7 +99,6 @@ PLATFORMS
 DEPENDENCIES
   cucumber
   excon
-  json
   mocha
   octokit
   pry

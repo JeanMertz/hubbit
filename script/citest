@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# script/test: Run test suite for application. Optionally pass in a path to an
+#              individual test file to run a single test.
+
+set -e
+
+# Requires the correct environment
+if command -v docker-machine >/dev/null; then
+  eval `docker-machine env default --shell bash`
+fi
+
+source .environment.sh
+export X_CUCUMBER_EXTRA_ARGS="$@"
+wercker build --pipeline setup
+wercker build --pipeline test

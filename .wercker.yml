@@ -1,203 +1,110 @@
 box: ruby:2.3
 
+setup:
+  steps:
+  - bundle-install:
+    jobs: "8"
+    frozen: "true"
+  - bundle-package
+  - script:
+    name: prepare artifacts
+    code: |
+      mkdir -p $WERCKER_CACHE_DIR/app
+      rm -rf $WERCKER_CACHE_DIR/app/*
+      cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,vendor,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_CACHE_DIR/app/
+
 test:
   steps:
-    - bundle-install:
-        jobs: "8"
-        without: production
-    - script:
-        name: rubocop
-        code: script -c "bundle exec rubocop" -e /dev/null
-    - script:
-        name: cucumber
-        code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict
-    - script:
-        name: prepare artifacts
-        code: cp -r $WERCKER_SOURCE_DIR/{actions,config,lib,app.rb,config.ru,Gemfile,Gemfile.lock} $WERCKER_OUTPUT_DIR/
+  - script:
+    name: prepare build environment
+    code: rm -rf $WERCKER_SOURCE_DIR/vendor && cp -r $WERCKER_CACHE_DIR/app/vendor $WERCKER_SOURCE_DIR/
+  - bundle-install:
+    jobs: "8"
+    local: true
+  - script:
+    name: cucumber
+    code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict $CUCUMBER_EXTRA_ARGS
+  - script:
+    name: rubocop
+    code: bundle exec rubocop --color --display-cop-names --extra-details --display-style-guide
 
-quay-push-image:
-  box: jeanmertz/whenever
-
+build:
   steps:
-    - bundle-install:
-        path: vendor/bundle
-        jobs: "8"
-        deployment: true
-        without: test,development
-        frozen: true
-        clean: true
-    - script:
-        name: install remote_syslog
-        code: |
-          if [ -f "$WERCKER_CACHE_DIR/remote_syslog" ]; then
-            cp $WERCKER_CACHE_DIR/remote_syslog /usr/local/bin/
-          else
-            curl -L https://github.com/papertrail/remote_syslog2/releases/download/v0.14/remote_syslog_linux_amd64.tar.gz | tar xzf -
-            cd remote_syslog
-            cp remote_syslog /usr/local/bin
-            cd .. && rm -r remote_syslog*
-            chmod +x /usr/local/bin/remote_syslog
-            cp /usr/local/bin/remote_syslog $WERCKER_CACHE_DIR/remote_syslog
-          fi
-    - script:
-        name: prepare application environment
-        code: |
-          mkdir /app
-          mv $WERCKER_SOURCE_DIR/config/start.sh /start
-          mv $WERCKER_SOURCE_DIR/* /app/
-          rm -r /pipeline
-    - internal/docker-push:
-        username: blendle+wercker
-        password: $QUAY_PASSWORD
-        repository: quay.io/blendle/hubbit
-        registry: https://quay.io
-        working-dir: /app
-        tag: $WERCKER_GIT_COMMIT
-        entrypoint: /start
-        cmd: puma -t 4:8 -w 3 --preload -p 80
-        ports: "80"
+  - script:
+    name: prepare build environment
+    code: rm -r $WERCKER_SOURCE_DIR/* && cp -r $WERCKER_CACHE_DIR/app/* $WERCKER_SOURCE_DIR
+  - bundle-install:
+    path: vendor/bundle
+    jobs: "8"
+    deployment: true
+    without: test development
+    frozen: true
+    clean: true
+    local: true
+  - script:
+    name: install remote_syslog
+    code: |
+      test -f $WERCKER_CACHE_DIR/remote_syslog.deb || curl -Lo $WERCKER_CACHE_DIR/remote_syslog.deb https://github.com/papertrail/remote_syslog2/releases/download/v0.17-beta-pkgs/remote-syslog2_0.17_amd64.deb
+      dpkg -i $WERCKER_CACHE_DIR/remote_syslog.deb
+  - script:
+    name: prepare application environment
+    code: |
+      mkdir /app
+      mv $WERCKER_SOURCE_DIR/config/entrypoint.sh /entrypoint
+      mv $WERCKER_SOURCE_DIR/* /app/
+      rm -r /pipeline
+  - internal/docker-push:
+    username: blendle+wercker
+    password: $QUAY_PASSWORD
+    repository: quay.io/blendle/hubbit
+    registry: https://quay.io
+    working-dir: /app
+    tag: $WERCKER_GIT_COMMIT
+    entrypoint: /entrypoint
+    cmd: puma -t 4:8 -w 3 --preload -p 80
+    ports: "80"
+  - internal/docker-push:
+    username: blendle+wercker
+    password: $QUAY_PASSWORD
+    repository: quay.io/blendle/hubbit-cron
+    registry: https://quay.io
+    working-dir: /app
+    tag: $WERCKER_GIT_COMMIT
+    cmd: ./config/start-cron.sh
 
-quay-push-image-latest:
+deploy:
   steps:
-    - script:
-        name: verify authentication
-        code: |
-          if [ -z "$HUBBIT_ALLOW_LATEST_PUSH" ]; then
-            warn '"latest" tag can only be pushed by the continuous integration server.'
-            warn 'If you MUST push locally, you first have to set the "X_HUBBIT_ALLOW_LATEST_PUSH" environment variable.'
+  - script:
+    name: verify quay.io tags
+    code: |
+      curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit/tag/$WERCKER_GIT_COMMIT/images || fail "missing image: quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT"
+      curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit-cron/tag/$WERCKER_GIT_COMMIT/images || fail "missing image: quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT"
+  - script:
+    name: prepare kubectl
+    code: |
+      test -f $WERCKER_CACHE_DIR/kubectl || curl -Lo $WERCKER_CACHE_DIR/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.2.1/bin/linux/amd64/kubectl
+      cp $WERCKER_CACHE_DIR/kubectl /usr/local/bin/kubectl
+      chmod +x /usr/local/bin/kubectl
 
-            fail 'X_HUBBIT_ALLOW_LATEST_PUSH not set, refusing pushing "latest" tag.'
-          fi
-    - bundle-install:
-        path: vendor/bundle
-        jobs: "8"
-        deployment: true
-        without: test,development
-        frozen: true
-        clean: true
-    - script:
-        name: install remote_syslog
-        code: |
-          if [ -f "$WERCKER_CACHE_DIR/remote_syslog" ]; then
-            cp $WERCKER_CACHE_DIR/remote_syslog /usr/local/bin/
-          else
-            curl -L https://github.com/papertrail/remote_syslog2/releases/download/v0.14/remote_syslog_linux_amd64.tar.gz | tar xzf -
-            cd remote_syslog
-            cp remote_syslog /usr/local/bin
-            cd .. && rm -r remote_syslog*
-            chmod +x /usr/local/bin/remote_syslog
-            cp /usr/local/bin/remote_syslog $WERCKER_CACHE_DIR/remote_syslog
-          fi    - script:
-        name: prepare application environment
-        code: |
-          mkdir /app
-          mv $WERCKER_SOURCE_DIR/config/start.sh /start
-          mv $WERCKER_SOURCE_DIR/* /app/
-          rm -r /pipeline
-    - internal/docker-push:
-        username: blendle+wercker
-        password: $QUAY_PASSWORD
-        repository: quay.io/blendle/hubbit
-        registry: https://quay.io
-        working-dir: /app
-        tag: latest
-        entrypoint: /start
-        cmd: puma -t 4:8 -w 3 --preload -p 80
-        ports: "80"
+      echo -e "$KUBERNETES_CA_CERT" > /ca.pem
+      echo -e "$KUBERNETES_CLIENT_CERT" > /admin.pem
+      echo -e "$KUBERNETES_CLIENT_KEY" > /admin.key
 
-quay-push-cron-image:
-  steps:
-    - script:
-        name: prepare application environment
-        code: |
-          mv $WERCKER_SOURCE_DIR/config/schedule.rb /schedule.rb
-          mv $WERCKER_SOURCE_DIR/config/start-cron.sh /start
-          rm -r /pipeline
-    - internal/docker-push:
-        username: blendle+wercker
-        password: $QUAY_PASSWORD
-        repository: quay.io/blendle/hubbit-cron
-        registry: https://quay.io
-        tag: $WERCKER_GIT_COMMIT
-        cmd: /start
-
-k8s-create-resources:
-  steps:
-    - script:
-        name: verify authentication
-        code: |
-          if [ -z "$HUBBIT_ALLOW_CREATE_RESOURCES" ]; then
-            warn 'This deploy target can only be run locally, using `script/create-infrastructure`.'
-
-            fail 'X_HUBBIT_ALLOW_CREATE_RESOURCES not set, refusing create-resources.'
-          fi
-    - script:
-        name: install expenv
-        code: |
-          if [ -f "$WERCKER_CACHE_DIR/expenv" ]; then
-            cp $WERCKER_CACHE_DIR/expenv /usr/local/bin/
-          else
-            curl -Lo /usr/local/bin/expenv https://github.com/blang/expenv/releases/download/v1.0.0/expenv
-            chmod +x /usr/local/bin/expenv
-            cp /usr/local/bin/expenv $WERCKER_CACHE_DIR/expenv
-          fi
-    - script:
-        name: prepare kubernetes authentication
-        code: |
-          echo -e "$KUBERNETES_CA_CERT" > /ca.pem
-          echo -e "$KUBERNETES_CLIENT_CERT" > /admin.pem
-          echo -e "$KUBERNETES_CLIENT_KEY" > /admin.key
-    - script:
-        name: prepare kubernetes resources
-        code: |
-          expenv < $WERCKER_SOURCE_DIR/config/resources.tpl.yml > $WERCKER_SOURCE_DIR/config/resources/resources.yml
-
-          cat $WERCKER_SOURCE_DIR/config/resources/resources.yml
-          cat $WERCKER_SOURCE_DIR/config/resources/rc.yml
-    - kubectl:
-        server: https://104.155.72.230
-        username: admin
-        password: $KUBERNETES_PASSWORD
-        command: create -f "$WERCKER_SOURCE_DIR/config/resources/"
-        raw-global-args: --namespace=production --client-certificate=/admin.pem --client-key=/admin.key --certificate-authority=/ca.pem
-
-k8s-rolling-update:
-  steps:
-    - script:
-        name: verify authentication
-        code: |
-          if [ -z "$HUBBIT_ALLOW_ROLLING_UPDATE" ]; then
-            warn 'updates can only be performed by the continuous integration server.'
-            warn 'If you MUST update locally, you first have to set the "X_HUBBIT_ALLOW_ROLLING_UPDATE" environment variable.'
-
-            fail 'X_HUBBIT_ALLOW_ROLLING_UPDATE not set, refusing rolling-update.'
-          fi
-    - script:
-        name: install jq and y2j
-        code: |
-          if [ -f "$WERCKER_CACHE_DIR/jq" ] && [ -f "$WERCKER_CACHE_DIR/y2j" ]; then
-            cp $WERCKER_CACHE_DIR/{jq,y2j} /usr/local/bin/
-          else
-            curl -Lo /usr/local/bin/jq https://github.com/stedolan/jq/releases/download/jq-1.5/jq-linux64
-            curl -Lo /usr/local/bin/y2j https://github.com/bronze1man/yaml2json/blob/master/builds/linux_amd64/yaml2json?raw=true
-            chmod +x /usr/local/bin/{jq,y2j}
-            cp /usr/local/bin/{jq,y2j} $WERCKER_CACHE_DIR/
-          fi
-    - script:
-        name: wait for image to become available
-        code: |
-          i=0
-          until curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit/tag/$WERCKER_GIT_COMMIT/images; do
-            sleep 1
-            [ "$i" -ge "300" ] && exit 1 || i=$(($i + 1))
-          done
-    - script:
-        name: Kubernetes rolling update
-        code: |
-          cat "$WERCKER_SOURCE_DIR/config/resources/rc.yml" | y2j | \
-            jq ".spec.template.spec.containers[0].image |= \"quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT\"" | \
-            jq ".spec.template.spec.containers[1].image |= \"quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT\"" | \
-            curl https://kubernetes-deployer.blendle.io/deploy/production/hubbit -d @- \
-              -H "Content-Type: application/json" \
-              -H "Authorization: Token $DEPLOY_TOKEN" \
-              -fv
+      kubectlGlobalArgs=""
+      kubectlGlobalArgs="$kubectlGlobalArgs --server=$KUBERNETES_ADDRESS"
+      kubectlGlobalArgs="$kubectlGlobalArgs --namespace=production"
+      kubectlGlobalArgs="$kubectlGlobalArgs --username=admin"
+      kubectlGlobalArgs="$kubectlGlobalArgs --password=$KUBERNETES_PASSWORD"
+      kubectlGlobalArgs="$kubectlGlobalArgs --client-certificate=/admin.pem"
+      kubectlGlobalArgs="$kubectlGlobalArgs --client-key=/admin.key"
+      kubectlGlobalArgs="$kubectlGlobalArgs --certificate-authority=/ca.pem"
+      export kubectlGlobalArgs
+  - script:
+    name: deploy secrets
+    code: eval echo "\"$(cat config/kubernetes/secrets.tpl.yml)\"" | kubectl $kubectlGlobalArgs apply -f- --record --validate
+  - script:
+    name: deploy service
+    code: kubectl $kubectlGlobalArgs apply -f config/kubernetes/service.yml --record --validate
+  - script:
+    name: deploy replicaset
+    code: cat config/kubernetes/replicaset.yml | sed "s/\(quay.io\/blendle\/[^:]*\):.*\$/\1:$WERCKER_GIT_COMMIT/" | kubectl $kubectlGlobalArgs apply -f- --record --validate
