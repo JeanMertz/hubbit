@@ -49,10 +49,8 @@ build:
   - script:
     name: prepare application environment
     code: |
-      mkdir /app
-      mv $WERCKER_SOURCE_DIR/config/entrypoint.sh /entrypoint
-      mv $WERCKER_SOURCE_DIR/* /app/
-      rm -r /pipeline
+      cp $WERCKER_SOURCE_DIR/config/entrypoint.sh /entrypoint
+      ln -s $WERCKER_SOURCE_DIR/ /app
   - internal/docker-push:
     username: blendle+wercker
     password: $QUAY_PASSWORD

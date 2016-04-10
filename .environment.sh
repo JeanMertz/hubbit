@@ -4,7 +4,7 @@
 export X_OCTOKIT_ACCESS_TOKEN=$(pass show services/hubbit/blendle-hubbit/access-token)
 export X_QUAY_API_TOKEN=$(pass show services/hubbit/quay-api-token)
 export X_QUAY_PASSWORD=$(pass show services/hubbit/quay-password)
-export X_WERCKER_GIT_COMMIT=$(git rev-parse --short HEAD)
+export X_WERCKER_GIT_COMMIT=$(git rev-parse HEAD)
 
 export X_HUBBIT_OCTOKIT_ACCESS_TOKEN_BASE64=$(echo "$X_OCTOKIT_ACCESS_TOKEN" | base64)
 export X_HUBBIT_SLACK_WEBHOOK_URL_BASE64=$(pass show services/hubbit/slack-webhook-url | base64)
