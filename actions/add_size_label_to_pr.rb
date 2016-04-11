@@ -61,10 +61,9 @@ def pr_size
     weights = configured_size_weights.map { |w| OpenStruct.new(w) }
 
     gh.pull_request_files(repository_name, payload['number']).inject(0) do |size, file|
-      weight = weights.find { |w| File.fnmatch(w.pattern, file.filename) }&.weight
+      weight = weights.find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
 
-      diff_size = file.additions + file.deletions
-      size + (weight ? (diff_size * weight).floor : diff_size)
+      size + ((file.additions + file.deletions) * weight).floor
     end
   )
 end
