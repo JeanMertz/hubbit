@@ -1,5 +1,9 @@
 github:
-  prs:
+  pulls:
+    size_weights:
+    - pattern: '*fixtures/*'
+      weight: 0.2
+
     size_labels:
     - name: size/XS
       color: 068D00

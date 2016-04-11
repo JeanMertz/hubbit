@@ -114,7 +114,7 @@ Feature: add_size_label_to_pr
     Given the Hubbit config file contains:
       """yml
       github:
-        prs:
+        pulls:
           size_labels:
           - name: all the sizes!
             color: FEF1B0
@@ -129,6 +129,34 @@ Feature: add_size_label_to_pr
           "additions": 100,
           "deletions": 100
         },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_size_label_to_pr" should have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Trigger action with custom defined size weights
+    Given the Hubbit config file contains:
+      """yml
+      github:
+        pulls:
+          size_weights:
+          - pattern: "*/fixtures/*"
+            weight: 0
+          - pattern: "*.feature"
+            weight: 0.1
+      """
+    When the "github" event "pull_request" is triggered:
+      """json
+      {
+        "action": "synchronize",
+        "number": 10,
         "repository": {
           "full_name": "blendle/test"
         },

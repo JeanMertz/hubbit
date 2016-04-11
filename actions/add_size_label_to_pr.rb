@@ -57,7 +57,15 @@ def issue_size_label
 end
 
 def pr_size
-  payload['pull_request']['additions'] + payload['pull_request']['deletions']
+  @pr_size ||= (
+    weights = configured_size_weights.map { |w| OpenStruct.new(w) }
+
+    gh.pull_request_files(repository_name, payload['number']).inject(0) do |size, file|
+      weight = weights.find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
+
+      size + ((file.additions + file.deletions) * weight).floor
+    end
+  )
 end
 
 def current_size_label
@@ -69,9 +77,17 @@ def issue_labels
 end
 
 def configured_size_labels
-  hubbit_config.dig('github', 'prs', 'size_labels') || default_size_labels
+  hubbit_config.dig('github', 'pulls', 'size_labels') || default_size_labels
 end
 
 def default_size_labels
-  hubbit_default_config.dig('github', 'prs', 'size_labels')
+  hubbit_default_config.dig('github', 'pulls', 'size_labels')
+end
+
+def configured_size_weights
+  hubbit_config.dig('github', 'pulls', 'size_weights') || default_size_weights
+end
+
+def default_size_weights
+  hubbit_default_config.dig('github', 'pulls', 'size_weights')
 end
