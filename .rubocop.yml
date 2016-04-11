@@ -1,11 +1,7 @@
 AllCops:
   TargetRubyVersion: 2.3
   Exclude:
-    - '_builds/**/*'
-    - '_cache/**/*'
-    - '_projects/**/*'
-    - '_steps/**/*'
-    - '_temp/**/*'
+    - '.wercker/**/*'
 
 Metrics/LineLength:
   Max: 100
