@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-ENV['TZ'] = 'UTC'
+ENV['TZ'] ||= 'UTC'
 
 %w(
   OCTOKIT_ACCESS_TOKEN
