@@ -6,10 +6,6 @@ Feature: add_size_label_to_pr
       {
         "action": "opened",
         "number": 1,
-        "pull_request": {
-          "additions": 10,
-          "deletions": 10
-        },
         "repository": {
           "full_name": "blendle/test"
         },
@@ -28,10 +24,6 @@ Feature: add_size_label_to_pr
       {
         "action": "synchronize",
         "number": 1,
-        "pull_request": {
-          "additions": 1,
-          "deletions": 1
-        },
         "repository": {
           "full_name": "blendle/test"
         },
@@ -50,10 +42,6 @@ Feature: add_size_label_to_pr
       {
         "action": "synchronize",
         "number": 1,
-        "pull_request": {
-          "additions": 100,
-          "deletions": 100
-        },
         "repository": {
           "full_name": "blendle/test"
         },
@@ -72,10 +60,6 @@ Feature: add_size_label_to_pr
       {
         "action": "synchronize",
         "number": 1,
-        "pull_request": {
-          "additions": 100,
-          "deletions": 100
-        },
         "repository": {
           "full_name": "blendle/test"
         },
@@ -94,10 +78,6 @@ Feature: add_size_label_to_pr
       {
         "action": "synchronize",
         "number": 1,
-        "pull_request": {
-          "additions": 100,
-          "deletions": 100
-        },
         "repository": {
           "full_name": "blendle/test"
         },
@@ -125,10 +105,6 @@ Feature: add_size_label_to_pr
       {
         "action": "synchronize",
         "number": 1,
-        "pull_request": {
-          "additions": 100,
-          "deletions": 100
-        },
         "repository": {
           "full_name": "blendle/test"
         },
