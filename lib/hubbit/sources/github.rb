@@ -65,11 +65,9 @@ module Hubbit
         end
 
         def create_or_update_label(repo: repository_name, name:, color:)
-          if (label = gh.labels(repo).find { |l| l.name == name })
-            gh.update_label(repo, name, color: color) if label.color != color
-          else
-            gh.add_label(repo, name, color)
-          end
+          gh.add_label(repo, name, color)
+        rescue Octokit::UnprocessableEntity
+          gh.update_label(repo, name, color: color)
         end
       end
     end
