@@ -23,7 +23,7 @@ test:
     local: true
   - script:
     name: cucumber
-    code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict $CUCUMBER_EXTRA_ARGS
+    code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict --tag ~@wip $CUCUMBER_EXTRA_ARGS
   - script:
     name: rubocop
     code: bundle exec rubocop --color --display-cop-names --extra-details --display-style-guide

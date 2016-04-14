@@ -5,5 +5,5 @@
 
 set -e
 
-bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict "$@"
+bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict --tag ~@wip "$@"
 bundle exec rubocop -DSE

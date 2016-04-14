@@ -65,7 +65,7 @@ def unprocessed_stale_pulls
     pulls.map! { |repo| repo.rels[:pulls].get(uri: { state: 'open' }).data }
     pulls.flatten!
     pulls.select! { |pull| pull.updated_at < (Time.now - STALE_PERIOD) }
-    pulls.reject! { |pull| pull_label_names(pull).include?(STALE_PULL_LABEL) }
+    # pulls.reject! { |pull| pull_label_names(pull).include?(STALE_PULL_LABEL) }
 
     pulls
   )
