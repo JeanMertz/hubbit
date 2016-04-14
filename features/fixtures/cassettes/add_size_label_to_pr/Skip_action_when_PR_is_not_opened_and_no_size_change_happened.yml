@@ -30,7 +30,7 @@ http_interactions:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
       Etag: "<Etag>"
-      Last-Modified: Mon, 11 Apr 2016 16:25:39 GMT
+      Last-Modified: Thu, 14 Apr 2016 21:40:42 GMT
       X-Oauth-Scopes: gist, repo, user
       X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; format=json
@@ -56,7 +56,7 @@ http_interactions:
           }
         ]
     http_version: 
-  recorded_at: Mon, 11 Apr 2016 18:28:01 GMT
+  recorded_at: Thu, 14 Apr 2016 21:40:58 GMT
 - request:
     method: get
     uri: https://api.github.com/repos/blendle/test/pulls/1/files
@@ -87,7 +87,7 @@ http_interactions:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
       Etag: "<Etag>"
-      Last-Modified: Mon, 11 Apr 2016 16:25:39 GMT
+      Last-Modified: Thu, 14 Apr 2016 21:40:42 GMT
       X-Oauth-Scopes: gist, repo, user
       X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; format=json
@@ -109,5 +109,5 @@ http_interactions:
 
         ]
     http_version: 
-  recorded_at: Mon, 11 Apr 2016 18:28:02 GMT
+  recorded_at: Thu, 14 Apr 2016 21:40:59 GMT
 recorded_with: VCR 2.9.3

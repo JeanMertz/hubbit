@@ -72,7 +72,7 @@ Feature: add_size_label_to_pr
     And the status code should be "204"
 
   @vcr
-  Scenario: Trigger action when PR size has changed and label color does not match
+  Scenario: Trigger action when PR size has changed and color of new label does not match
     When the "github" event "pull_request" is triggered:
       """json
       {
