@@ -13,7 +13,7 @@ module Hubbit
   #
   class EventsResource < Webmachine::Resource
     def allowed_methods
-      %w(POST)
+      %w(HEAD POST)
     end
 
     def content_types_provided
@@ -32,8 +32,11 @@ module Hubbit
 
     def source
       source_class.new(
-        payload: request.body.to_s,
-        event: event_name
+        event: event_name,
+        request_context: {
+          body: request.body.to_s,
+          uri: request.uri
+        }
       )
     end
   end
@@ -43,3 +46,4 @@ require 'hubbit/resources/container_events'
 require 'hubbit/resources/cron_events'
 require 'hubbit/resources/generic_events'
 require 'hubbit/resources/github_events'
+require 'hubbit/resources/trello_events'

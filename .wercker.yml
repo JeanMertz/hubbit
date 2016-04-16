@@ -20,7 +20,6 @@ test:
     code: rm -rf $WERCKER_SOURCE_DIR/vendor && cp -r $WERCKER_CACHE_DIR/app/vendor $WERCKER_SOURCE_DIR/
   - bundle-install:
     jobs: "8"
-    local: true
   - script:
     name: cucumber
     code: bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict --tag ~@wip $CUCUMBER_EXTRA_ARGS

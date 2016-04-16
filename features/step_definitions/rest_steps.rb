@@ -22,6 +22,14 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
 
     header('X-GitHub-Event', event)
     header('X-Hub-Signature', "sha1=#{sha}")
+  elsif source == 'trello'
+    if payload.dig('action', 'idMemberCreator') == '57102186ef0f14f904c26e6b'
+      payload['action']['idMemberCreator'] = '5710a91e45e087dad3d8cb41'
+      puts 'DEBUG: "action.idMemberCreator" key found in event from user ' \
+           '"hubbit", overriding with value for user "hubbittest"' unless ENV['CI']
+    end
+
+    payload['action']['type'] = event.camelize(:lower)
   elsif source == 'cron'
     header('X-Cron-Event', event)
     header('Authorization', 'supersecret')
