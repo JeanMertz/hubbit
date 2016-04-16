@@ -22,10 +22,10 @@ end
 Then(/^the action "([^"]*)" should( not)? have fired$/) do |event, negate|
   next unless defined?(TESTLOG)
 
-  string = negate ? 'skipped' : 'RUNNING'
+  method = negate ? :empty? : :any?
 
   TESTLOG.rewind
-  assert TESTLOG.any? { |line| line.match(/#{event}.*?#{string}/) }
+  assert TESTLOG.to_a.send(method) { |line| line.match(/#{event}.*?RUNNING/) }
 end
 
 Then(/^these actions should( not)? have fired:$/) do |negate, table|

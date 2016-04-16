@@ -31,37 +31,24 @@ module Hubbit
 
     attr_reader :action_name, :source
 
-    def initialize(name:)
+    def initialize(name:, source:)
       @action_name = name
+      @source = source
     end
 
     def action
       raise NotImplementedError, 'action called that does not have the `action` method defined'
     end
 
-    def run!(source:, tag: SecureRandom.hex(4))
-      @source = source
-
-      unless run?
-        server_log(tag, 'skipped')
-        return
-      end
-
-      server_log(tag, 'RUNNING')
+    def run!
       action
     end
-
-    private
 
     def run?
       trigger_if_self_event? &&
         trigger_if_event? &&
         trigger_if_allowed_by_hubbit_yml? &&
         trigger_if_true?
-    end
-
-    def server_log(tag, msg)
-      Hubbit.logger.info "[#{tag}] *** [#{action_name}]: #{msg}"
     end
   end
 end
