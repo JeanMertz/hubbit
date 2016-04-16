@@ -11,7 +11,7 @@ unless ENV['DEBUG']
     TESTLOG
   end
 
-  After { TESTLOG.rewind }
+  After { TESTLOG.truncate(0) }
 end
 
 SLACK_POSTS = {} # rubocop:disable Style/MutableConstant

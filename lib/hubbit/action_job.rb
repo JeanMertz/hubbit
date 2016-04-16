@@ -12,10 +12,12 @@ module Hubbit
 
     def perform(action, source)
       tag    = SecureRandom.hex(4)
-      action = Hubbit.actions[action].new(name: action)
+      action = Hubbit.actions[action].new(name: action, source: source)
       source.helpers.each { |h| action = action.extend(h) }
+      return unless action.run?
 
-      action.run!(source: source, tag: tag)
+      log("[#{action.action_name}]: RUNNING", tag: tag)
+      action.run!
       log_action(tag, source, action)
     rescue => exception
       log_action(tag, source, action, exception)
@@ -24,18 +26,21 @@ module Hubbit
     private
 
     def log_action(tag, source, action, exception = nil)
-      error(tag, "#{action.action_name} (#{source.location}):")
-      error(tag, "event: #{source.event}")
-      error(tag, "hubbit_config: #{action.hubbit_config}") if action.respond_to?(:hubbit_config)
-      return unless exception
+      log("#{'source:'.rjust(14)} #{source.location}", tag: tag)
+      log("#{'event:'.rjust(14)} #{source.event}", tag: tag)
 
-      error(tag, "Payload: #{source.payload}")
-      error(tag, "Exception: #{exception}")
-      exception.backtrace.each { |line| error(tag, line) }
+      if action.respond_to?(:hubbit_config)
+        log("#{'hubbit_config:'.rjust(14)} #{action.hubbit_config}", tag: tag)
+      end
+
+      return unless exception
+      log("#{'payload:'.rjust(14)} #{source.payload}", tag: tag, level: :error)
+      log("#{'exception:'.rjust(14)} #{exception}", tag: tag, level: :error)
+      exception.backtrace.each { |line| log(line, tag: tag, level: :error) }
     end
 
-    def error(tag, message)
-      Hubbit.logger.error("[#{tag}] #{message}")
+    def log(message, tag: SecureRandom.hex(4), level: :info)
+      Hubbit.logger.send(level, "[#{tag}] #{message}")
     end
   end
 end
