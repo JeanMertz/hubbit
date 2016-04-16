@@ -9,9 +9,8 @@ if [ -d /etc/secrets ]; then
   done
 fi
 
-remote_syslog
-
 if [ "$1" = "puma" ]; then
+  remote_syslog
   touch /var/log/{hubbit,remote_syslog}.log
 
   remote_syslog --debug-log-cfg=/var/log/remote_syslog.log \
