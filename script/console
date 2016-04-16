@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# script/console: Launch a console for the application.
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+eval echo "$(sed 's/X_//g' .environment.sh)"
+
+bundle exec rash
