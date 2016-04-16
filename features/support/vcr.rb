@@ -20,7 +20,10 @@ VCR.configure do |c|
      X-Served-By
      X-Github-Request-Id
      Date
-     Etag).each do |header|
+     Etag
+     X-Trello-Version
+     X-Server-Time
+     X-Iinfo).each do |header|
        c.filter_sensitive_data("<#{header}>") { |i| i.response.headers[header].to_a.first }
      end
 
@@ -54,6 +57,7 @@ VCR.configure do |c|
 
     type, charset = Array(i.response.headers['Content-Type']).join(',').split(';')
 
+    i.response.headers.delete 'Set-Cookie'
     i.response.body.force_encoding(Regexp.last_match(1)) if charset =~ /charset=(\S+)/
 
     bin2ascii.call(i.response.status.message)
