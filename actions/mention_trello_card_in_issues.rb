@@ -14,7 +14,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  gh_link.present? && !github_issue_mentioned?
+  gh_link.present? && !trello_card_mentioned?
 end
 
 def action
@@ -27,7 +27,7 @@ def comment
   <<-EOF
 Heya!
 
-This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](board_link) board.
+This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](#{board_link}) board.
 
 Might be relevant to you, or not...
 
@@ -35,10 +35,8 @@ Might be relevant to you, or not...
 EOF
 end
 
-def github_issue_mentioned?
-  gh.issue_comments(repository_name, issue_id).any? do |comment|
-    comment.body.include?(card_link)
-  end
+def trello_card_mentioned?
+  gh.issue_comments(repository_name, issue_id).any? { |c| c.body.include?(card_link) }
 end
 
 def gh_link

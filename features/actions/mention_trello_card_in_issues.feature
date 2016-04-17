@@ -9,14 +9,11 @@ Feature: mention_trello_card_in_issues
           "data": {
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
-              "name": "hello!",
-              "id": "5713594d2757f757274e3b12"
+              "name": "hello!"
             },
             "text": "see implementation at: https://github.com/blendle/test/issues/9."
           },
@@ -37,14 +34,11 @@ Feature: mention_trello_card_in_issues
           "data": {
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
-              "name": "hello!",
-              "id": "5713594d2757f757274e3b12"
+              "name": "hello!"
             },
             "text": "in case you missed it, here's the link again: https://github.com/blendle/test/issues/9."
           },
@@ -61,18 +55,14 @@ Feature: mention_trello_card_in_issues
       """json
       {
         "action": {
-          "idMemberCreator": "547e24f41d79a45fd2e57cfa",
           "data": {
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
-              "name": "hello!",
-              "id": "5713594d2757f757274e3b12"
+              "name": "hello!"
             },
             "text": "Here's the PR: https://github.com/blendle/test/pull/10"
           },
@@ -91,20 +81,15 @@ Feature: mention_trello_card_in_issues
         "action": {
           "data": {
             "checkItem": {
-              "state": "incomplete",
-              "name": "https://github.com/blendle/test/issues/9",
-              "id": "571359caa1b03cd79142aaba"
+              "name": "https://github.com/blendle/test/issues/9"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
-              "name": "hello!",
-              "id": "5713594d2757f757274e3b12"
+              "name": "hello!"
             },
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             }
           },
           "type": "createCheckItem"
@@ -123,14 +108,11 @@ Feature: mention_trello_card_in_issues
           "data": {
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
               "name": "hello!",
-              "id": "5713594d2757f757274e3b12",
               "desc": "here it is: https://github.com/blendle/test/issues/9."
             },
             "old": {
@@ -153,21 +135,17 @@ Feature: mention_trello_card_in_issues
           "data": {
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
-              "name": "hello!",
-              "id": "5713594d2757f757274e3b12"
+              "name": "hello!"
             },
             "old": {
               "text": "hello"
             },
             "action": {
-              "text": "https://github.com/blendle/test/issues/9\n\nor this one...",
-              "id": "571359746cdf9a1991c9518a"
+              "text": "https://github.com/blendle/test/issues/9\n\nor this one..."
             }
           },
           "type": "updateComment"
@@ -186,25 +164,44 @@ Feature: mention_trello_card_in_issues
           "data": {
             "board": {
               "shortLink": "toTUaPXD",
-              "name": "test",
-              "id": "5710a96c6f3dcbddd31d6ae8"
+              "name": "test"
             },
             "card": {
               "shortLink": "Wl0uuQPS",
-              "idShort": 22,
-              "name": "hello!",
-              "id": "5713594d2757f757274e3b12"
+              "name": "hello!"
             },
             "old": {
               "name": "https://github.com/blendle/test/issues/9"
             },
             "checkItem": {
-              "state": "incomplete",
-              "id": "571359caa1b03cd79142aaba",
               "name": "https://github.com/blendle/test/issues/9 hello!"
             }
           },
           "type": "updateCheckItem"
+        }
+      }
+      """
+    Then the action "mention_trello_card_in_issues" should have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Works when mentioning an issue comment
+    When the "trello" event "comment_card" is triggered:
+      """json
+      {
+        "action": {
+          "data": {
+            "board": {
+              "shortLink": "toTUaPXD",
+              "name": "test"
+            },
+            "card": {
+              "shortLink": "Wl0uuQPS",
+              "name": "hello!"
+            },
+            "text": "Here's the issue comment: https://github.com/blendle/test/issues/9#issuecomment-211006078"
+          },
+          "type": "commentCard"
         }
       }
       """
