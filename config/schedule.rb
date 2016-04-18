@@ -7,3 +7,7 @@ job_type :event, '/usr/bin/curl -sXPOST -H "X-Cron-Event: :task" ' \
 every :weekday, at: '08:00' do
   event 'weekday_0800'
 end
+
+every :hour do
+  event "hourly_#{Time.now.utc.strftime('%H00')}"
+end
