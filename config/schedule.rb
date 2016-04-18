@@ -8,6 +8,6 @@ every :weekday, at: '08:00' do
   event 'weekday_0800'
 end
 
-every :hour do
-  event "hourly_#{Time.now.utc.strftime('%H00')}"
+every :day, at: '02:00' do
+  event 'daily_0200'
 end

@@ -12,14 +12,13 @@
 #
 #   trello:
 #     move_trello_cards_between_lists:
-#       hour_of_day: 4 # UTC
 #       from: Doing
 #       to: Current Sprint
 #
 # When no configuration is found, the action is skipped.
 
-def trigger_if_source
-  'cron'
+def trigger_if_event
+  'cron.daily_0200'
 end
 
 def trigger_if_true
@@ -43,18 +42,11 @@ def unprocessed_lists
     cards.map do |card|
       next unless (config = YAML.load(card.desc.lines.to_a[1..-2].join))
       next unless (config = config.dig('trello', 'move_trello_cards_between_lists'))
-      next unless valid_config?(config)
+      next unless config['from'] && config['to']
 
       from_to_lists(card, config)
     end.compact
   )
-end
-
-def valid_config?(config)
-  return false unless config['hour_of_day'] && config['from'] && config['to']
-  return false unless source.event.include?("#{config['hour_of_day']}00")
-
-  true
 end
 
 def from_to_lists(card, config)
