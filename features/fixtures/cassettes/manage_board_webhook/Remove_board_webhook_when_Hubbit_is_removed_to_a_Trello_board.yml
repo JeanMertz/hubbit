@@ -1,0 +1,310 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?cards_limit=1&idBoards=57121c8985f01b7002a6b3e6&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=7b3fd8a1612343e653168deba1ba25754f00cd036583e449b1593aa9800f05c7; Path=/;
+        Expires=Tue, 19 Apr 2016 15:15:15 GMT; Secure
+      - incap_ses_128_168562=UG07YDrznW9e3i9mYL/GAQJXElcAAAAAQ5QOWuNpdhUUBBpU/TzRGw==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=b03Yxg1lQgSLBsoi0mjnAQJXElcAAAAAQUIPAAAAAACTbCi6+z5NUkXsnn7h9vYH;
+        expires=Sun, 16 Apr 2017 10:42:16 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460819715602'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '198'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      X-Iinfo: 1-14227144-14226828 PNNY RT(1460819714589 35) q(0 0 0 -1) r(1 1) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+
+          ]
+        }
+    http_version: 
+  recorded_at: Sat, 16 Apr 2016 15:15:15 GMT
+- request:
+    method: get
+    uri: https://api.trello.com/1/tokens/076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8&webhooks=true
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=1366b0fd6c1981b94d4f5f07ff98d98a9cfa7169d8d216950264d997cdbc5127; Path=/;
+        Expires=Tue, 19 Apr 2016 15:15:17 GMT; Secure
+      - incap_ses_128_168562=a6A7OX4CrmmB4y9mYL/GAQRXElcAAAAA6wtmUihB7QPGZ76kF8oeWw==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=n/NT9ETCR6SsWgbw+Fx5sgRXElcAAAAAQUIPAAAAAAASl1a6XMxMaRJeQcZscbjn;
+        expires=Sun, 16 Apr 2017 10:42:16 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460819717592'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '776'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      X-Iinfo: 7-36361178-36360445 PNNY RT(1460819716624 36) q(0 0 0 -1) r(1 1) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "5710af8b2c0cc198234fbb51",
+          "identifier": "Ruby Trello",
+          "idMember": "5710a91e45e087dad3d8cb41",
+          "dateCreated": "2016-04-15T09:08:27.942Z",
+          "dateExpires": null,
+          "permissions": [
+            {
+              "idModel": "5710a91e45e087dad3d8cb41",
+              "modelType": "Member",
+              "read": true,
+              "write": true
+            },
+            {
+              "idModel": "*",
+              "modelType": "Board",
+              "read": true,
+              "write": true
+            },
+            {
+              "idModel": "*",
+              "modelType": "Organization",
+              "read": true,
+              "write": true
+            }
+          ],
+          "webhooks": [
+            {
+              "id": "571256f7fd810403d8490b3e",
+              "description": "Hubbit",
+              "idModel": "57121c8985f01b7002a6b3e6",
+              "callbackURL": "http://84.30.122.125:9292/events/trello",
+              "active": true
+            }
+          ]
+        }
+    http_version: 
+  recorded_at: Sat, 16 Apr 2016 15:15:17 GMT
+- request:
+    method: get
+    uri: https://api.trello.com/1/webhooks/571256f7fd810403d8490b3e?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=8b7b666b06a59a665b6c02117d231d7a191cd15955bab31fd6154e8f8992f45d; Path=/;
+        Expires=Tue, 19 Apr 2016 15:15:17 GMT; Secure
+      - incap_ses_128_168562=SoBXbPQzujgL5C9mYL/GAQRXElcAAAAApLMk29D9V374EUED99a9yw==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=5kTRfa4QSJG47EDI1+qitwRXElcAAAAAQUIPAAAAAAAxz2ytURndT6YIjy9xJPAz;
+        expires=Sun, 16 Apr 2017 10:42:16 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460819717779'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '184'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      X-Iinfo: 9-63875639-63866764 PNNY RT(1460819716828 32) q(0 0 0 -1) r(1 1) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "571256f7fd810403d8490b3e",
+          "description": "Hubbit",
+          "idModel": "57121c8985f01b7002a6b3e6",
+          "callbackURL": "http://84.30.122.125:9292/events/trello",
+          "active": true
+        }
+    http_version: 
+  recorded_at: Sat, 16 Apr 2016 15:15:17 GMT
+- request:
+    method: delete
+    uri: https://api.trello.com/1/webhooks/571256f7fd810403d8490b3e?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460819717967'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '20'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Set-Cookie:
+      - incap_ses_128_168562=MFZ+MeB0Pxd25C9mYL/GAQVXElcAAAAAMEjY7OZSz/thZ41bNc5oew==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=ZOycnqw6ReqIojETjBT0ngVXElcAAAAAQUIPAAAAAABxvD96mWFs37XE4stFblZt;
+        expires=Sun, 16 Apr 2017 10:42:16 GMT; path=/; Domain=.trello.com
+      X-Iinfo: 7-36361243-36325920 PNNY RT(1460819717015 31) q(0 0 0 -1) r(1 1) U6
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "_value": null
+        }
+    http_version: 
+  recorded_at: Sat, 16 Apr 2016 15:15:18 GMT
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?cards_limit=1&idBoards=57121c8985f01b7002a6b3e6&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=9838728ccdaeec6dfe2538e22c500c2c64d918ca7e33c0a113f9e45efd51defc; Path=/;
+        Expires=Tue, 19 Apr 2016 15:15:18 GMT; Secure
+      - incap_ses_128_168562=opLtXaRIHkYJ5S9mYL/GAQVXElcAAAAA+Gc1aTeK2RI7JE78tvS4cQ==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=UEIRIz45QMSEgJacRk3ewQVXElcAAAAAQUIPAAAAAADmzazVQjTssHSRhYyIjtxA;
+        expires=Sun, 16 Apr 2017 10:42:16 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460819718177'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '198'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      X-Iinfo: 9-63875712-63872661 PNNY RT(1460819717196 32) q(0 0 0 -1) r(1 1) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+
+          ]
+        }
+    http_version: 
+  recorded_at: Sat, 16 Apr 2016 15:15:18 GMT
+recorded_with: VCR 2.9.3
