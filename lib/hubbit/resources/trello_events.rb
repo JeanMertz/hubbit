@@ -15,6 +15,8 @@ module Hubbit
 
     def event_name
       JSON.parse(request.body.to_s)['action']['type'].underscore
+    rescue JSON::ParserError
+      'INVALID'
     end
 
     def source_class
