@@ -18,7 +18,7 @@
 #       - ':+1:'
 
 def default_comment_styles
-  %w(lgtm :+1: :shipit:)
+  %W(lgtm :+1: :shipit: \u{1F44D})
 end
 
 def trigger_if_event
