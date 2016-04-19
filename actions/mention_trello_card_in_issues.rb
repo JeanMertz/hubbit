@@ -36,7 +36,10 @@ EOF
 end
 
 def trello_card_mentioned?
-  gh.issue_comments(repository_name, issue_id).any? { |c| c.body.include?(card_link) }
+  issue = gh.issue(repository_name, issue_id)
+  return true if issue.body.include?(card_link)
+
+  issue.rels[:comments].get.data.any? { |c| c.body.include?(card_link) }
 end
 
 def gh_link

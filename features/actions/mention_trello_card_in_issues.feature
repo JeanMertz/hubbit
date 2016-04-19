@@ -25,7 +25,7 @@ Feature: mention_trello_card_in_issues
     And the status code should be "204"
 
   @vcr
-  Scenario: Skips when the Github link is already referenced
+  Scenario: Skips when the Github link is already referenced in a comment
     When the "trello" event "comment_card" is triggered:
       """json
       {
@@ -41,6 +41,31 @@ Feature: mention_trello_card_in_issues
               "name": "hello!"
             },
             "text": "in case you missed it, here's the link again: https://github.com/blendle/test/issues/9."
+          },
+          "type": "commentCard"
+        }
+      }
+      """
+    Then the action "mention_trello_card_in_issues" should not have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Skips when the Github link is already referenced in the original issue or PR description
+    When the "trello" event "comment_card" is triggered:
+      """json
+      {
+        "action": {
+          "idMemberCreator": "547e24f41d79a45fd2e57cfa",
+          "data": {
+            "board": {
+              "shortLink": "toTUaPXD",
+              "name": "test"
+            },
+            "card": {
+              "shortLink": "Wl0uuQPS",
+              "name": "hello!"
+            },
+            "text": "in case you missed it, here's the link again: https://github.com/blendle/test/issues/11."
           },
           "type": "commentCard"
         }
