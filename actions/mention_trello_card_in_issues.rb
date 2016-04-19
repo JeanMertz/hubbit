@@ -57,7 +57,7 @@ end
 
 def card_text
   d = payload.dig('action', 'data')
-  d['text'] || d.dig('checkItem', 'name') || d.dig('card', 'desc') || d.dig('action', 'text')
+  d['text'] || d.dig('checkItem', 'name') || d.dig('card', 'desc') || d.dig('action', 'text') || ''
 end
 
 def card_link
