@@ -9,6 +9,10 @@ module Hubbit
       true
     end
 
+    def trigger_if_source
+      source.name
+    end
+
     def trigger_if_event
       source.event
     end
@@ -18,6 +22,10 @@ module Hubbit
     end
 
     private
+
+    def trigger_if_source?
+      [trigger_if_source].flatten.any? { |t| t.to_s == source.name }
+    end
 
     def trigger_if_event?
       [trigger_if_event].flatten.any? { |t| t.to_s == source.event }

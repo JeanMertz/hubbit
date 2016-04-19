@@ -1,0 +1,251 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?cards_limit=1&idBoards=5710a96c6f3dcbddd31d6ae8&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=8dee99b63e42820e5e87a1a843e35d21f04cf4875699da54bd681d3523ac8c27; Path=/;
+        Expires=Wed, 20 Apr 2016 10:47:21 GMT; Secure
+      - incap_ses_128_168562=449rBgOAEDx8OqNoYL/GAblpE1cAAAAAZTv+U4aRikH2w6G3+qwD5w==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=I2G+f549Qzy1BLaqWaBWQLlpE1cAAAAAQUIPAAAAAACdpqVoqxFsYycWA0TZZems;
+        expires=Mon, 17 Apr 2017 10:42:17 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460890041848'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Transfer-Encoding: chunked
+      X-Iinfo: 0-12094493-12092102 PNNY RT(1460890040785 33) q(0 0 0 -1) r(2 2) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+            {
+              "id": "57113c4ef03f3c39483b60ea",
+              "badges": {
+                "votes": 0,
+                "viewingMemberVoted": false,
+                "subscribed": false,
+                "fogbugz": "",
+                "checkItems": 0,
+                "checkItemsChecked": 0,
+                "comments": 0,
+                "attachments": 0,
+                "description": true,
+                "due": null
+              },
+              "checkItemStates": [
+
+              ],
+              "closed": false,
+              "dateLastActivity": "2016-04-16T06:35:47.844Z",
+              "desc": "```yml\n---\ntrello:\n  cards:\n    template:\n      description: |\n        **As a** ...\n        **When** ...\n        **I want to** ...\n      checklists:\n      - title: \"AC\"\n        items:\n        - name: copy updated\n        - name: end-to-end tests\n        - name: tested on production\n      - title: \"PRs\"\n```",
+              "descData": {
+                "emoji": {
+                }
+              },
+              "due": null,
+              "email": "hubbittest+5710a91e45e087dad3d8cb41+57113c4ef03f3c39483b60ea+cda1e87ab74cd21be04c960aeea5da563b6ae642@boards.trello.com",
+              "idBoard": "5710a96c6f3dcbddd31d6ae8",
+              "idChecklists": [
+                "57113d0be02be438fcd15887"
+              ],
+              "idList": "57113c2348a73cf006d8dd2b",
+              "idMembers": [
+
+              ],
+              "idMembersVoted": [
+
+              ],
+              "idShort": 1,
+              "idAttachmentCover": null,
+              "manualCoverAttachment": false,
+              "labels": [
+
+              ],
+              "idLabels": [
+
+              ],
+              "name": ".hubbit.yml",
+              "pos": 65535,
+              "shortLink": "e7CpfMg7",
+              "shortUrl": "https://trello.com/c/e7CpfMg7",
+              "subscribed": false,
+              "url": "https://trello.com/c/e7CpfMg7/1-hubbit-yml"
+            }
+          ]
+        }
+    http_version: 
+  recorded_at: Sun, 17 Apr 2016 10:47:21 GMT
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/issues/9/comments
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '4'
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: repo
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+
+        ]
+    http_version: 
+  recorded_at: Sun, 17 Apr 2016 10:47:22 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/issues/9/comments
+    body:
+      encoding: UTF-8
+      string: '{"body":"Heya!\n\nThis issue was just mentioned in the Trello card
+        \"[hello!](https://trello.com/c/Wl0uuQPS)\" on the [test](board_link) board.\n\nMight
+        be relevant to you, or not...\n\n*Happy Hackin''!*\n"}'
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '1663'
+      Status: 201 Created
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      Location: https://api.github.com/repos/blendle/test/issues/comments/210998730
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "url": "https://api.github.com/repos/blendle/test/issues/comments/210998730",
+          "html_url": "https://github.com/blendle/test/issues/9#issuecomment-210998730",
+          "issue_url": "https://api.github.com/repos/blendle/test/issues/9",
+          "id": 210998730,
+          "user": {
+            "login": "blendle-hubbit-test",
+            "id": 15342207,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15342207?v=3",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/blendle-hubbit-test",
+            "html_url": "https://github.com/blendle-hubbit-test",
+            "followers_url": "https://api.github.com/users/blendle-hubbit-test/followers",
+            "following_url": "https://api.github.com/users/blendle-hubbit-test/following{/other_user}",
+            "gists_url": "https://api.github.com/users/blendle-hubbit-test/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/blendle-hubbit-test/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/blendle-hubbit-test/subscriptions",
+            "organizations_url": "https://api.github.com/users/blendle-hubbit-test/orgs",
+            "repos_url": "https://api.github.com/users/blendle-hubbit-test/repos",
+            "events_url": "https://api.github.com/users/blendle-hubbit-test/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/blendle-hubbit-test/received_events",
+            "type": "User",
+            "site_admin": false
+          },
+          "created_at": "2016-04-17T10:47:22Z",
+          "updated_at": "2016-04-17T10:47:22Z",
+          "body": "Heya!\n\nThis issue was just mentioned in the Trello card \"[hello!](https://trello.com/c/Wl0uuQPS)\" on the [test](board_link) board.\n\nMight be relevant to you, or not...\n\n*Happy Hackin'!*\n"
+        }
+    http_version: 
+  recorded_at: Sun, 17 Apr 2016 10:47:22 GMT
+recorded_with: VCR 2.9.3

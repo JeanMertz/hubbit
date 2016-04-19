@@ -1,0 +1,297 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?card_fields=desc,idBoard&cards_limit=100&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=11a778a9cffcd562175f8fb5fd408d768b4e90b25c2c15b459788997cdd45592; Path=/;
+        Expires=Thu, 21 Apr 2016 08:06:32 GMT; Secure
+      - incap_ses_86_168562=dfsDQJV7k1I0EsNmLokxAYiVFFcAAAAAQld8wywd+fpO7EvuatBIpw==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=g290/NkmTAK8pw9vFzjvb4iVFFcAAAAAQUIPAAAAAADSZivxWoSAwh2SOlDPqogl;
+        expires=Mon, 17 Apr 2017 11:10:13 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460966792379'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Transfer-Encoding: chunked
+      X-Iinfo: 10-66621021-66609749 PNNY RT(1460966791672 141) q(0 0 0 -1) r(4 4)
+        U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+            {
+              "id": "5714881a7ce30327a3cfd466",
+              "desc": "```yml\n---\ntrello:\n  cards:\n    template:\n      description: |\n        **As a** ...\n        **When** ...\n        **I want to** ...\n      checklists:\n      - title: \"AC\"\n        items:\n        - name: copy updated\n        - name: end-to-end tests\n        - name: tested on production\n      - title: \"PRs\"\n```",
+              "idBoard": "57121c8985f01b7002a6b3e6"
+            },
+            {
+              "id": "57113c4ef03f3c39483b60ea",
+              "desc": "```yml\n---\ntrello:\n  cards:\n    template:\n      description: |\n        **As a** ...\n        **When** ...\n        **I want to** ...\n      checklists:\n      - title: \"AC\"\n        items:\n        - name: copy updated\n        - name: end-to-end tests\n        - name: tested on production\n      - title: \"PRs\"\n  move_trello_cards_between_lists:\n    hour_of_day: 2\n    from: Doing\n    to: Current Sprint\n\n```",
+              "idBoard": "5710a96c6f3dcbddd31d6ae8"
+            }
+          ]
+        }
+    http_version: 
+  recorded_at: Mon, 18 Apr 2016 08:06:32 GMT
+- request:
+    method: get
+    uri: https://api.trello.com/1/boards/5710a96c6f3dcbddd31d6ae8?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=8a7244485f413d8fbe93ae62278334d0dc35c6a5d3c5537133ce4d2526b7f4aa; Path=/;
+        Expires=Thu, 21 Apr 2016 08:06:33 GMT; Secure
+      - incap_ses_86_168562=6unCLTZwpQJeE8NmLokxAYiVFFcAAAAAJayvoWT78Ou3Xy8Mw6KlUw==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=Wq2LI7XBR5ummSCw070hiIiVFFcAAAAAQUIPAAAAAADuSHIhL/jH+LjTIf9WZT+z;
+        expires=Mon, 17 Apr 2017 11:09:56 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460966793144'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      X-Trello-Index-Last-Update: '411'
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '964'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      X-Iinfo: 6-26131473-26131483 NNNY CT(81 80 0) RT(1460966792444 251) q(0 0 2
+        -1) r(3 3) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "5710a96c6f3dcbddd31d6ae8",
+          "name": "test",
+          "desc": "",
+          "descData": null,
+          "closed": false,
+          "idOrganization": null,
+          "pinned": false,
+          "url": "https://trello.com/b/toTUaPXD/test",
+          "shortUrl": "https://trello.com/b/toTUaPXD",
+          "prefs": {
+            "permissionLevel": "private",
+            "voting": "disabled",
+            "comments": "members",
+            "invitations": "members",
+            "selfJoin": false,
+            "cardCovers": true,
+            "cardAging": "regular",
+            "calendarFeedEnabled": false,
+            "background": "blue",
+            "backgroundImage": null,
+            "backgroundImageScaled": null,
+            "backgroundTile": false,
+            "backgroundBrightness": "dark",
+            "backgroundColor": "#0079BF",
+            "canBePublic": true,
+            "canBeOrg": true,
+            "canBePrivate": true,
+            "canInvite": true
+          },
+          "labelNames": {
+            "green": "",
+            "yellow": "",
+            "orange": "",
+            "red": "",
+            "purple": "",
+            "blue": "",
+            "sky": "",
+            "lime": "",
+            "pink": "",
+            "black": ""
+          }
+        }
+    http_version: 
+  recorded_at: Mon, 18 Apr 2016 08:06:33 GMT
+- request:
+    method: get
+    uri: https://api.trello.com/1/boards/5710a96c6f3dcbddd31d6ae8/lists?filter=open&key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Set-Cookie:
+      - dsc=4bbea540a1bba9392f77ecd8315de1a17d2d062883a8a1210e78d2e267f35a6d; Path=/;
+        Expires=Thu, 21 Apr 2016 08:06:33 GMT; Secure
+      - incap_ses_86_168562=BjuPUAWTumlRFMNmLokxAYmVFFcAAAAAFk+r2lqFd2FyLdEVwNBSrw==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=+5qEZp1dR9a/6IHRPDr6vomVFFcAAAAAQUIPAAAAAADtXdEfLrPX9GUyV1BGnzKo;
+        expires=Mon, 17 Apr 2017 11:10:13 GMT; path=/; Domain=.trello.com
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460966793802'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '537'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      X-Iinfo: 7-37746044-37742578 PNNY RT(1460966793352 150) q(0 0 0 -1) r(1 1) U2
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+          {
+            "id": "57113c2348a73cf006d8dd2b",
+            "name": "Backlog",
+            "closed": false,
+            "idBoard": "5710a96c6f3dcbddd31d6ae8",
+            "pos": 65535,
+            "subscribed": false
+          },
+          {
+            "id": "5714927ec391f7de29207a34",
+            "name": "Current Sprint",
+            "closed": false,
+            "idBoard": "5710a96c6f3dcbddd31d6ae8",
+            "pos": 131071,
+            "subscribed": false
+          },
+          {
+            "id": "57149280971ea0b00e2cd9e5",
+            "name": "Doing",
+            "closed": false,
+            "idBoard": "5710a96c6f3dcbddd31d6ae8",
+            "pos": 196607,
+            "subscribed": false
+          }
+        ]
+    http_version: 
+  recorded_at: Mon, 18 Apr 2016 08:06:33 GMT
+- request:
+    method: post
+    uri: https://api.trello.com/1/lists/57149280971ea0b00e2cd9e5/moveAllCards?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: UTF-8
+      string: idBoard=5710a96c6f3dcbddd31d6ae8&idList=5714927ec391f7de29207a34
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      Content-Length: '64'
+      Content-Type: application/x-www-form-urlencoded
+      User-Agent: Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: 1.622.0
+      X-Trello-Environment: Production
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      X-Server-Time: '1460966794607'
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '300'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Set-Cookie:
+      - incap_ses_86_168562=krDKb0szAEL3FcNmLokxAYqVFFcAAAAAqlg3C8BK8paVGWRolVTBxA==;
+        path=/; Domain=.trello.com
+      - visid_incap_168562=dKE+rvDBRieBVYTzc/Th14qVFFcAAAAAQUIPAAAAAACM4nSY0OIQMf02Tleg6/p7;
+        expires=Mon, 17 Apr 2017 11:10:13 GMT; path=/; Domain=.trello.com
+      X-Iinfo: 9-57003234-56971564 PNNY RT(1460966793844 291) q(0 0 0 -1) r(3 3) U6
+      X-Cdn: Incapsula
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+          {
+            "id": "57149284c7fad128a3aad8d7",
+            "idBoard": "5710a96c6f3dcbddd31d6ae8",
+            "idList": "5714927ec391f7de29207a34",
+            "pos": 81919
+          },
+          {
+            "id": "57149283bbc2886ae1010d94",
+            "idBoard": "5710a96c6f3dcbddd31d6ae8",
+            "idList": "5714927ec391f7de29207a34",
+            "pos": 98303
+          }
+        ]
+    http_version: 
+  recorded_at: Mon, 18 Apr 2016 08:06:34 GMT
+recorded_with: VCR 2.9.3

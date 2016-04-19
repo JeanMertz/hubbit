@@ -1,11 +1,17 @@
 # frozen_string_literal: true
 require 'sucker_punch/testing/inline'
 
-ENV['TZ']                   = 'CET'
-ENV['WEBHOOK_SECRET_TOKEN'] = 'secret'
-ENV['GITHUB_SELF_NAME']     = 'blendle-hubbit-test'
-ENV['SLACK_WEBHOOK_URL']    = 'http://localhost'
-ENV['OCTOKIT_ACCESS_TOKEN'] ||= `pass show services/hubbit/blendle-hubbit-test/access-token`.strip
+# rubocop:disable Metrics/LineLength
+ENV['TZ']                            = 'CET'
+ENV['WEBHOOK_SECRET_TOKEN']          = 'secret'
+ENV['GITHUB_SELF_NAME']              = 'blendle-hubbit-test'
+ENV['SLACK_WEBHOOK_URL']             = 'http://localhost'
+ENV['OCTOKIT_ACCESS_TOKEN']        ||= `pass show services/hubbit/blendle-hubbit-test/access-token`.strip
+
+ENV['TRELLO_DEVELOPER_PUBLIC_KEY'] ||= `pass show services/hubbit/trello-test/developer-public-key`.strip
+ENV['TRELLO_MEMBER_TOKEN']         ||= `pass show services/hubbit/trello-test/member-token`.strip
+ENV['TRELLO_SELF_ID']                = '5710a91e45e087dad3d8cb41'
+# rubocop:enable Metrics/LineLength
 
 # When running "action" features, and the feature is named after the action,
 # make sure only that specific action runs during the test.

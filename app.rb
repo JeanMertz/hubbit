@@ -6,6 +6,9 @@ ENV['TZ'] ||= 'UTC'
   WEBHOOK_SECRET_TOKEN
   SLACK_WEBHOOK_URL
   GITHUB_SELF_NAME
+  TRELLO_DEVELOPER_PUBLIC_KEY
+  TRELLO_MEMBER_TOKEN
+  TRELLO_SELF_ID
 ).each { |env| raise LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
 
 $LOAD_PATH.unshift(File.join(__dir__, 'lib'))
@@ -14,6 +17,7 @@ $VERBOSE = nil
 require 'bundler'
 Bundler.setup
 
+require 'hubbit/setup'
 require 'logger'
 require 'sucker_punch'
 require 'rack/utils'
@@ -56,6 +60,7 @@ module Hubbit
       add %w(events cron), CronEventsResource
       add %w(events generic), GenericEventsResource
       add %w(events github), GithubEventsResource
+      add %w(events trello), TrelloEventsResource
     end
 
     app.configure do |config|

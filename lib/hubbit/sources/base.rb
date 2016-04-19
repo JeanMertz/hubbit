@@ -3,6 +3,7 @@ require 'excon'
 require 'json'
 require 'octokit'
 require 'slack-notifier'
+require 'trello'
 
 module Hubbit
   module Source
@@ -11,10 +12,11 @@ module Hubbit
     # The base source, inherited by specific source classes.
     #
     class Base
-      attr_reader :request, :event_name
+      attr_reader :request_uri, :event_name
 
-      def initialize(payload:, event:)
-        @raw_payload = payload
+      def initialize(request_context:, event:)
+        @raw_payload = request_context[:body]
+        @request_uri = request_context[:uri]
         @event_name  = event
       end
 
@@ -47,6 +49,10 @@ module Hubbit
       module BaseActionHelpers
         def gh
           @gh ||= Octokit::Client.new
+        end
+
+        def trello
+          ::Trello
         end
 
         def slack

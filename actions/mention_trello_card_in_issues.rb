@@ -1,0 +1,77 @@
+# frozen_string_literal: true
+
+# When a GitHub link to an issue or pull is posted in a Trello card, add a
+# comment on that issue/pull with a link to the relevant card.
+#
+# TODO: support multiple Github links in a single text object
+
+def trigger_if_event
+  %w(trello.comment_card
+     trello.update_comment
+     trello.update_card
+     trello.create_check_item
+     trello.update_check_item)
+end
+
+def trigger_if_true
+  gh_link.present? && !trello_card_mentioned?
+end
+
+def action
+  gh.add_comment(repository_name, issue_id, comment)
+end
+
+private
+
+def comment
+  <<-EOF
+Heya!
+
+This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](#{board_link}) board.
+
+Might be relevant to you, or not...
+
+*Happy Hackin'!*
+EOF
+end
+
+def trello_card_mentioned?
+  gh.issue_comments(repository_name, issue_id).any? { |c| c.body.include?(card_link) }
+end
+
+def gh_link
+  card_text[%r{https://github.com/[^/]+/[^/]+/(?:pull|issues)/\d+}]
+end
+
+def repository_name
+  gh_link[%r{https://github.com/([^/]+/[^/]+)}, 1]
+end
+
+def issue_id
+  gh_link[/(\d+)$/, 1]
+end
+
+def issue_or_pr
+  gh_link[/(pull|issues)/, 1] == 'pull' ? 'PR' : 'issue'
+end
+
+def card_text
+  d = payload.dig('action', 'data')
+  d['text'] || d.dig('checkItem', 'name') || d.dig('card', 'desc') || d.dig('action', 'text')
+end
+
+def card_link
+  'https://trello.com/c/' + payload.dig('action', 'data', 'card', 'shortLink')
+end
+
+def board_link
+  'https://trello.com/b/' + payload.dig('action', 'data', 'board', 'shortLink')
+end
+
+def card_name
+  payload.dig('action', 'data', 'card', 'name')
+end
+
+def board_name
+  payload.dig('action', 'data', 'board', 'name')
+end

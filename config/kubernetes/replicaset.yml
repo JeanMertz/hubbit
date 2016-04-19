@@ -18,6 +18,8 @@ spec:
         env:
         - name: GITHUB_SELF_NAME
           value: blendle-hubbit
+        - name: TRELLO_SELF_ID
+          value: 57102186ef0f14f904c26e6b
         - name: TZ
           value: CET
         ports:
