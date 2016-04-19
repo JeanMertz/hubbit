@@ -21,6 +21,10 @@ module Hubbit
       [['application/json', :to_json]]
     end
 
+    def to_json
+      200
+    end
+
     def process_post
       Hubbit.actions.each_key do |name|
         ActionJob.new.async.perform(name, source)
