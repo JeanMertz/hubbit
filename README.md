@@ -48,6 +48,11 @@ than a Ruby method that has an expected outcome.
 
 There are several triggers you can use to run, or skip your action on an event:
 
+* `trigger_if_source` – this trigger prevents the action from running if the
+  returned string does not match the source of the event. Examples of valid
+  values are `cron`, `github`, `trello`. The return value can optionally be an
+  array of strings, if multiple sources should trigger this action.
+
 * `trigger_if_event` – this trigger prevents the action from running if the
   returned string does not match [the name of the event][] sent by GitHub or any
   other events source. The format is `SOURCE.EVENT` (ex: `github.push`,

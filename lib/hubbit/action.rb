@@ -46,6 +46,7 @@ module Hubbit
 
     def run?
       trigger_if_self_event? &&
+        trigger_if_source? &&
         trigger_if_event? &&
         trigger_if_allowed_by_hubbit_yml? &&
         trigger_if_true?
