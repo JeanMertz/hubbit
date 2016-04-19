@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 require 'rack/utils'
 require 'openssl'
+require 'securerandom'
 require 'webmachine'
 require 'webmachine/adapters/rack'
 require 'hubbit/action_job'
@@ -26,6 +27,12 @@ module Hubbit
       end
 
       true
+    end
+
+    def handle_exception(e)
+      ref = SecureRandom.hex(3)
+      Hubbit.logger.error("[#{ref}] Exception occurred: #{e}")
+      e.backtrace.each { |line| Hubbit.logger.error("[#{ref}] #{line}") }
     end
 
     private
