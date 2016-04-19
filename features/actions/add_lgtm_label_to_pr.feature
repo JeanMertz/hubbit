@@ -178,3 +178,28 @@ Feature: add_lgtm_label_to_pr
       """
     Then the action "add_lgtm_label_to_pr" should have fired
     And the status code should be "204"
+
+  @vcr
+  Scenario: Trigger action when an :+1: emoji comment is made, and no lgtm label exists yet
+    When the "github" event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": [
+            { "name": "needs-rebase", "color": "red" }
+          ]
+        },
+        "comment": {
+          "body": "👍"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should have fired
+    And the status code should be "204"
