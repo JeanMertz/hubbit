@@ -16,7 +16,7 @@ end
 private
 
 def message
-  'Hello'
+  payload['pull_request']['html_url']
 end
 
 def closed_icon_url

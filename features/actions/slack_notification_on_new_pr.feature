@@ -18,6 +18,6 @@ Feature: slack_notification_on_new_pr
         }
       }
       """
-    Then the slack notification containing body "Hello" has fired in "erik-test"
+    Then the slack notification containing body "https://github.com/baxterthehacker/public-repo/pull/1" has fired in "erik-test"
     And the action "slack_notification_on_new_pr" should have fired
     And the status code should be "204"
