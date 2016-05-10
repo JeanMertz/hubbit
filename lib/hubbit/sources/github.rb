@@ -59,6 +59,26 @@ module Hubbit
           {}
         end
 
+        def pr_calculated_size
+          gh.pull_request_files(repository_name, payload['number']).inject(0) do |size, file|
+            weight = configured_pr_size_weights
+                     .map { |w| OpenStruct.new(w) }
+                     .find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
+
+            size + ((file.additions + file.deletions) * weight).floor
+          end
+        end
+
+        def configured_pr_size_labels
+          hubbit_config.dig('github', 'pulls', 'size_labels') ||
+            hubbit_default_config.dig('github', 'pulls', 'size_labels')
+        end
+
+        def configured_pr_size_weights
+          hubbit_config.dig('github', 'pulls', 'size_weights') ||
+            hubbit_default_config.dig('github', 'pulls', 'size_weights')
+        end
+
         def add_label_to_issue(repo, number, name, color)
           create_or_update_label(repo: repo, name: name, color: color)
           gh.add_labels_to_an_issue(repo, number, [name])

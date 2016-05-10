@@ -1,0 +1,67 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/pulls/12/files
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      Last-Modified: Tue, 10 May 2016 11:52:14 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+          {
+            "sha": "569e607a8e03becb1f74fc5a8fa56d9bfab942b7",
+            "filename": "features/test.feature",
+            "status": "added",
+            "additions": 126,
+            "deletions": 0,
+            "changes": 126,
+            "blob_url": "https://github.com/blendle/test/blob/1713a08a5d7ff0ecf881bee78eeb14a4a340665a/features/test.feature",
+            "raw_url": "https://github.com/blendle/test/raw/1713a08a5d7ff0ecf881bee78eeb14a4a340665a/features/test.feature",
+            "contents_url": "https://api.github.com/repos/blendle/test/contents/features/test.feature?ref=1713a08a5d7ff0ecf881bee78eeb14a4a340665a",
+            "patch": "@@ -0,0 +1,126 @@\n+Feature: actions are processed as expected\n+  Scenario: test action correctness\n+    Then for each action, a feature file exists\n+    And actions are named in snake_case\n+    And non-Ruby files are not allowed as actions\n+\n+  Scenario: actions are skipped if no \".hubbit.yml\" file is found\n+    Given I am testing the \"add_lgtm_label_to_pr\" action\n+    And the Hubbit config file does not exist\n+    When the \"github\" event \"issue_comment\" is triggered:\n+      \"\"\"json\n+      {\n+        \"issue\": {\n+          \"number\": 2,\n+          \"labels\": []\n+        },\n+        \"comment\": {\n+          \"body\": \"lgtm\"\n+        },\n+        \"repository\": {\n+          \"full_name\": \"blendle/test\"\n+        },\n+        \"sender\": {\n+          \"login\": \"bartsimpson\"\n+        }\n+      }\n+      \"\"\"\n+    Then the action \"add_lgtm_label_to_pr\" should not have fired\n+    And the status code should be \"204\"\n+\n+  Scenario: actions are skipped if \".hubbit.yml\" file explicitly excludes the action\n+    Given I am testing the \"add_lgtm_label_to_pr\" action\n+    And the Hubbit config file contains:\n+      \"\"\"yml\n+      exclude:\n+        - add_lgtm_label_to_pr\n+      \"\"\"\n+    When the \"github\" event \"issue_comment\" is triggered:\n+      \"\"\"json\n+      {\n+        \"issue\": {\n+          \"number\": 2,\n+          \"labels\": []\n+        },\n+        \"comment\": {\n+          \"body\": \"lgtm\"\n+        },\n+        \"repository\": {\n+          \"full_name\": \"blendle/test\"\n+        },\n+        \"sender\": {\n+          \"login\": \"bartsimpson\"\n+        }\n+      }\n+      \"\"\"\n+    Then the action \"add_lgtm_label_to_pr\" should not have fired\n+    And the status code should be \"204\"\n+\n+  @vcr\n+  Scenario: actions are executed if \".hubbit.yml\" file does not exclude the action\n+    Given I am testing the \"add_lgtm_label_to_pr\" action\n+    And the Hubbit config file contains:\n+      \"\"\"yml\n+      exclude:\n+        - add_size_label_to_pr\n+      \"\"\"\n+    When the \"github\" event \"issue_comment\" is triggered:\n+      \"\"\"json\n+      {\n+        \"issue\": {\n+          \"number\": 2,\n+          \"labels\": []\n+        },\n+        \"comment\": {\n+          \"body\": \"lgtm\"\n+        },\n+        \"repository\": {\n+          \"full_name\": \"blendle/test\"\n+        },\n+        \"sender\": {\n+          \"login\": \"bartsimpson\"\n+        }\n+      }\n+      \"\"\"\n+    Then the action \"add_lgtm_label_to_pr\" should have fired\n+    And the status code should be \"204\"\n+\n+  @vcr\n+  Scenario: actions work as expected when multiple actions are loaded\n+    Given I am testing these actions:\n+      | action                                |\n+      | delete_default_labels_from_repository |\n+      | add_labels_to_new_repository          |\n+    And the Hubbit config file exists\n+    When the \"github\" event \"team_add\" is triggered:\n+      \"\"\"json\n+      {\n+        \"team\": {\n+          \"name\": \"ios\"\n+        },\n+        \"repository\": {\n+          \"full_name\": \"blendle/test\"\n+        },\n+        \"sender\": {\n+          \"login\": \"bartsimpson\"\n+        }\n+      }\n+      \"\"\"\n+    And the \"github\" event \"team_add\" is triggered:\n+      \"\"\"json\n+      {\n+        \"team\": {\n+          \"name\": \"ios\"\n+        },\n+        \"repository\": {\n+          \"full_name\": \"blendle/test\"\n+        },\n+        \"sender\": {\n+          \"login\": \"bartsimpson\"\n+        }\n+      }\n+      \"\"\"\n+    Then these actions should have fired:\n+      | action                                |\n+      | delete_default_labels_from_repository |\n+      | add_labels_to_new_repository          |"
+          }
+        ]
+    http_version: 
+  recorded_at: Tue, 10 May 2016 11:53:25 GMT
+recorded_with: VCR 2.9.3
