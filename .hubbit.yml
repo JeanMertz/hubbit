@@ -1,1 +1,5 @@
-
+github:
+  pulls:
+    size_weights:
+    - pattern: '*fixtures/*'
+      weight: 0.02
