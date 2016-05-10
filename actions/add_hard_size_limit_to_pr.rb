@@ -109,19 +109,10 @@ def pr
   payload['pull_request']
 end
 
-def label_to_size_range(label)
-  case label
-  when 'size/XS' then 0..10
-  when 'size/S'  then 11..50
-  when 'size/M'  then 51..200
-  when 'size/L'  then 201..500
-  when 'size/XL' then 501..2000
-  else 'size/XXL'
-  end
-end
-
 def exceeds_allowed_size?
-  (pr['additions'] + pr['deletions']) > label_to_size_range(max_allowed_size_label).last
+  return false unless label_config
+
+  pr_calculated_size > label_config['max']
 end
 
 def pr_opened?
@@ -132,10 +123,18 @@ def action_enabled?
   hubbit_config.key?(action_name)
 end
 
-def max_allowed_size_label
+def deprecated_max_allowed_size_label
   'size/' + (config['max_allowed_size'] || 'L').upcase
+end
+
+def max_allowed_size_label
+  config['max_allowed_size_label'] || deprecated_max_allowed_size_label
 end
 
 def config
   hubbit_config.fetch(action_name, {})
+end
+
+def label_config
+  configured_pr_size_labels.find { |label| label['name'] == max_allowed_size_label }
 end
