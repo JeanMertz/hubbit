@@ -10,13 +10,8 @@ def trigger_if_true
 end
 
 def action
-  response = Excon.get(
-    pr.patch_url,
-    user: @gh.login,
-    password: @gh.access_token,
-    headers: { 'Accept': 'application/vnd.github.3.patch' }
-  )
-  slack.ping response.body, channel: '#erik-test', icon_url: closed_icon_url
+  diff = gh.pull(repository_name, payload['number'], accept: 'application/vnd.github.v3.patch')
+  slack.ping diff, channel: '#erik-test', icon_url: closed_icon_url
 end
 
 private
