@@ -13,3 +13,9 @@ Then(/^the slack notification containing body "([^"]*)" has( not)? fired in "([^
     assert SLACK_POSTS["##{channel}"].include?(body)
   end
 end
+
+Then(/^the following slack notification has fired in "([^"]*)":$/) do |channel, expected|
+  result = SLACK_POSTS["##{channel}"]
+
+  assert_equal expected.strip, result.strip
+end
