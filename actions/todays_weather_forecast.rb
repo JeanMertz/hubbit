@@ -45,7 +45,7 @@ def xkcd_message
   <<-EOF
 By the way, today is XKCD day! Enjoy.
 
-#{https://xkcd.com/#{xkcd['num']}
+https://xkcd.com/#{xkcd['num']}
 EOF
 end
 
