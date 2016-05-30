@@ -9,6 +9,7 @@ gem 'ruby-trello'
 gem 'slack-notifier'
 gem 'sucker_punch'
 gem 'webmachine'
+gem 'git_diff_parser'
 
 group :production do
   gem 'puma'
