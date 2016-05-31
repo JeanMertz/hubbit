@@ -1,3 +1,5 @@
+require 'git_diff_parser'
+
 # frozen_string_literal: true
 # Send a notification to #closed-issues channel on Slack when an issue is closed
 
@@ -11,7 +13,10 @@ end
 
 def action
   diff = gh.pull(repository_name, payload['number'], accept: 'application/vnd.github.v3.patch')
-  slack.ping diff, channel: '#erik-test', icon_url: closed_icon_url
+  patches = GitDiffParser.parse(diff)
+  pr_has_features = patches.find { |n| n.file.end_with? '.feature' }
+
+  slack.ping pr_url, channel: '#erik-test', icon_url: closed_icon_url if pr_has_features
 end
 
 private
@@ -20,7 +25,7 @@ def pr
   @pr ||= gh.pull(repository_name, payload['pull_request']['html_url'][/\d$/])
 end
 
-def message
+def pr_url
   payload['pull_request']['html_url']
 end
 

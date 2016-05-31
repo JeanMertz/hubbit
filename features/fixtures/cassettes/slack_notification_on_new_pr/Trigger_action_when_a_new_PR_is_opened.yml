@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.github.com/repos/blendle/test/pulls/6
+    uri: https://api.github.com/repos/blendle/test/pulls/13
     body:
       encoding: US-ASCII
       string: ''
@@ -20,7 +20,7 @@ http_interactions:
       Server: GitHub.com
       Date: "<Date>"
       Content-Type: application/vnd.github.v3.patch; charset=utf-8
-      Content-Length: '469'
+      Content-Length: '1093'
       Status: 200 OK
       X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
       X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
@@ -30,7 +30,7 @@ http_interactions:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
       Etag: "<Etag>"
-      Last-Modified: Fri, 06 May 2016 09:59:14 GMT
+      Last-Modified: Mon, 30 May 2016 09:44:00 GMT
       X-Oauth-Scopes: gist, repo, user
       X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; param=patch
@@ -47,13 +47,44 @@ http_interactions:
       X-Github-Request-Id: "<X-Github-Request-Id>"
     body:
       encoding: UTF-8
-      string: "From e9054c66fc6a3ad6680b6dc487a5ec31abd03a0e Mon Sep 17 00:00:00 2001\nFrom:
-        Jean Mertz <jean@mertz.fm>\nDate: Sat, 31 Oct 2015 20:22:04 +0100\nSubject:
-        [PATCH] Update README.md\n\n---\n README.md | 2 +-\n 1 file changed, 1 insertion(+),
-        1 deletion(-)\n\ndiff --git a/README.md b/README.md\nindex 9f7bba6..1298389
-        100644\n--- a/README.md\n+++ b/README.md\n@@ -1,3 +1,3 @@\n # test\n \n-Test
-        repository for whatever you want, go nuts!\n+Test repository for whatever
-        you want, go nuts!!\n"
+      string: |
+        From decb4a48f673036edd1fd13af0e622a1b1082189 Mon Sep 17 00:00:00 2001
+        From: Erik Terpstra <erterpstra@gmail.com>
+        Date: Mon, 30 May 2016 11:43:16 +0200
+        Subject: [PATCH] Adds Cucumber test and Hello world command
+
+        ---
+         bin/hello             |  3 +++
+         features/test.feature | 10 ++++++++++
+         2 files changed, 13 insertions(+)
+         create mode 100755 bin/hello
+         create mode 100644 features/test.feature
+
+        diff --git a/bin/hello b/bin/hello
+        new file mode 100755
+        index 0000000..35a031f
+        --- /dev/null
+        +++ b/bin/hello
+        @@ -0,0 +1,3 @@
+        +#!/usr/bin/env ruby
+        +
+        +puts 'Hello world!'
+        diff --git a/features/test.feature b/features/test.feature
+        new file mode 100644
+        index 0000000..4f0bda1
+        --- /dev/null
+        +++ b/features/test.feature
+        @@ -0,0 +1,10 @@
+        +Feature: Some terse yet descriptive text of what is desired
+        +
+        +  In order to realize a named business value
+        +  As an explicit system actor
+        +  I want to gain some beneficial outcome which furthers the goal
+        +
+        +  Scenario: Some determinable business situation
+        +    Given some precondition
+        +    When some action by the actor
+        +    Then some testable outcome is achieved
     http_version: 
-  recorded_at: Mon, 23 May 2016 12:50:03 GMT
+  recorded_at: Mon, 30 May 2016 10:13:08 GMT
 recorded_with: VCR 2.9.3
