@@ -15,10 +15,10 @@
 #     count: 3
 #     types:
 #       - ':shipit:'
-#       - ':+1:'
+#       - 'hit it!'
 
 def default_comment_styles
-  %W(lgtm :+1: :shipit: \u{1F44D})
+  %W(lgtm :shipit: \u{1F44D})
 end
 
 def trigger_if_event

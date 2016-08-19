@@ -24,31 +24,6 @@ Feature: add_lgtm_label_to_pr
     Then the action "add_lgtm_label_to_pr" should have fired
     And the status code should be "204"
 
-  @vcr
-  Scenario: Trigger action when :+1: comment is made, and no lgtm label exists yet
-    When the "github" event "issue_comment" is triggered:
-      """json
-      {
-        "issue": {
-          "number": 2,
-          "labels": [
-            { "name": "needs-rebase", "color": "red" }
-          ]
-        },
-        "comment": {
-          "body": ":+1:"
-        },
-        "repository": {
-          "full_name": "blendle/test"
-        },
-        "sender": {
-          "login": "bartsimpson"
-        }
-      }
-      """
-    Then the action "add_lgtm_label_to_pr" should have fired
-    And the status code should be "204"
-
   Scenario: Skip action when lgtm comment is made, and lgtm label already exists
     When the "github" event "issue_comment" is triggered:
       """json
@@ -107,7 +82,7 @@ Feature: add_lgtm_label_to_pr
       """yml
       add_lgtm_label_to_pr:
         types:
-          - ':-1:'
+          - nope!
       """
     When the "github" event "issue_comment" is triggered:
       """json
@@ -117,7 +92,7 @@ Feature: add_lgtm_label_to_pr
           "labels": []
         },
         "comment": {
-          "body": ":-1:"
+          "body": "nope!"
         },
         "repository": {
           "full_name": "blendle/test"
@@ -141,11 +116,11 @@ Feature: add_lgtm_label_to_pr
       """json
       {
         "issue": {
-          "number": 6,
+          "number": 2,
           "labels": []
         },
         "comment": {
-          "body": ":+1:"
+          "body": "lgtm"
         },
         "repository": {
           "full_name": "blendle/test"
@@ -165,9 +140,7 @@ Feature: add_lgtm_label_to_pr
       {
         "issue": {
           "number": 2,
-          "labels": [
-            { "name": "needs-rebase", "color": "red" }
-          ]
+          "labels": []
         },
         "comment": {
           "body": "👍"
