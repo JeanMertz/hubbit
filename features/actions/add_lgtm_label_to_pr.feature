@@ -185,12 +185,12 @@ Feature: add_lgtm_label_to_pr
     And the status code should be "204"
 
   @vcr
-  Scenario: Count reactions on issue action
-    When the "github" event "issues" is triggered:
+  Scenario: Count reactions on pull action
+    When the "github" event "pull_request" is triggered:
       """json
       {
         "action": "updated",
-        "issue": {
+        "pull_request": {
           "number": 11,
           "labels": []
         },
