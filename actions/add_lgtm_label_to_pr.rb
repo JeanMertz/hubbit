@@ -22,11 +22,11 @@ def default_comment_styles
 end
 
 def trigger_if_event
-  'github.issue_comment'
+  %w(github.issue_comment github.issues)
 end
 
 def trigger_if_true
-  lgtm_comment? && no_lgtm_label? && count_matched?
+  no_lgtm_label? && count_matched?
 end
 
 def action
@@ -35,16 +35,12 @@ end
 
 private
 
-def lgtm_comment?
-  lgtm_comment_styles.include?(payload['comment']['body'].strip)
-end
-
 def no_lgtm_label?
   !labels.include?(lgtm_label)
 end
 
 def count_matched?
-  count == 1 || lgtm_comment_count >= count
+  reactions_comment_count >= count || (lgtm_comment_count + reactions_comment_count) >= count
 end
 
 def lgtm_label
@@ -56,10 +52,14 @@ def lgtm_comment_styles
 end
 
 def lgtm_comment_count
-  gh.issue_comments(repository_name, payload['issue']['number'])
-    .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
-    .uniq { |comment| comment[:user][:login] }
-    .count
+  @ccount ||= gh.issue_comments(repository_name, payload['issue']['number'])
+                .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
+                .uniq { |comment| comment[:user][:login] }
+                .count
+end
+
+def reactions_comment_count
+  @rcount ||= gh.issue_reactions(repository_name, payload['issue']['number'], content: '+1').count
 end
 
 def labels
