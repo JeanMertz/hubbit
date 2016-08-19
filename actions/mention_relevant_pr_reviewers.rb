@@ -4,6 +4,15 @@
 # before.  This is a rudimentary first step, more improvements are needed for
 # these mentions to become more relevant.
 #
+# Options:
+#
+#   * `max_reviewers` - the maximum number of reviewers that should be mentioned
+#                       (default: 4)
+#
+# Example:
+#
+#   mention_relevant_pr_reviewers:
+#     max_reviewers: 3
 
 def trigger_if_event
   'github.pull_request'
@@ -34,9 +43,9 @@ def comment
 end
 
 def tagged_users_string
-  return contributors.first if contributors.one?
+  return at_contributors.first if contributors.one?
 
-  "#{contributors[0...-1].join(', ')} and #{contributors.last}"
+  "#{at_contributors[0...-1].join(', ')} and #{at_contributors.last}"
 end
 
 def file_names
@@ -53,15 +62,18 @@ end
 def contributors
   @contributors ||= (
     ranking = Hash.new(0)
-    committers.each { |contrubitor| ranking[contrubitor] += 1 }
+    committers.each { |contributor| ranking[contributor] += 1 }
     ranking = ranking.sort_by(&:last).to_h.tap { |r| r.delete(payload['sender']['login']) }
 
     ranking.keys
            .first(20)
            .select { |contributor| gh.organization_member?(organisation, contributor) }
-           .first(4)
-           .map { |contributor| "@#{contributor}" }
+           .first(max_reviewers)
   )
+end
+
+def at_contributors
+  contributors.map { |contributor| "@#{contributor}" }
 end
 
 def organisation
@@ -70,4 +82,12 @@ end
 
 def labels
   @labels ||= gh.labels_for_issue(repository_name, payload['number']).map(&:name)
+end
+
+def max_reviewers
+  (config['max_reviewers'] || 4).to_i
+end
+
+def config
+  hubbit_config.fetch(action_name, {})
 end
