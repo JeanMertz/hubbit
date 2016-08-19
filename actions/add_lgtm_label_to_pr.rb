@@ -40,7 +40,7 @@ def no_lgtm_label?
 end
 
 def count_matched?
-  reactions_comment_count >= count || (lgtm_comment_count + reactions_comment_count) >= count
+  lgtm_reactions_count >= count || (lgtm_comment_count + lgtm_reactions_count) >= count
 end
 
 def lgtm_label
@@ -58,7 +58,7 @@ def lgtm_comment_count
                 .count
 end
 
-def reactions_comment_count
+def lgtm_reactions_count
   @rcount ||= gh.issue_reactions(repository_name, payload['issue']['number'], content: '+1').count
 end
 
