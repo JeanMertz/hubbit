@@ -205,3 +205,61 @@ Feature: add_lgtm_label_to_pr
       """
     Then the action "add_lgtm_label_to_pr" should have fired
     And the status code should be "204"
+
+  @vcr
+  Scenario: Trigger action when required lgtm comment from core-contributor is present
+    Given the Hubbit config file contains:
+      """yml
+      add_lgtm_label_to_pr:
+        core-contributors:
+        - JeanMertz
+      """
+    When the "github" event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": "lgtm"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "JeanMertz"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Skip action when required lgtm comment from core-contributor is missing
+    Given the Hubbit config file contains:
+      """yml
+      add_lgtm_label_to_pr:
+        core-contributors:
+        - BartSimpson
+      """
+    When the "github" event "issue_comment" is triggered:
+      """json
+      {
+        "issue": {
+          "number": 2,
+          "labels": []
+        },
+        "comment": {
+          "body": "lgtm"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "JeanMertz"
+        }
+      }
+      """
+    Then the action "add_lgtm_label_to_pr" should not have fired
+    And the status code should be "204"
