@@ -2,7 +2,7 @@
 source 'https://rubygems.org'
 
 gem 'excon'
-gem 'octokit'
+gem 'octokit', github: 'octokit/octokit.rb', ref: 'f5872'
 gem 'rack'
 gem 'rash-shell'
 gem 'ruby-trello'

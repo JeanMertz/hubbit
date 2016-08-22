@@ -2,13 +2,65 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.github.com/repos/blendle/test/issues/6/comments
+    uri: https://api.github.com/repos/blendle/test/issues/2/reactions?content=%2B1
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.squirrel-girl-preview
+      User-Agent: "<User-Agent>"
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '4'
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: repo
+      X-Github-Media-Type: github.squirrel-girl-preview
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+
+        ]
+    http_version: 
+  recorded_at: Fri, 19 Aug 2016 08:11:42 GMT
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/issues/2/comments
     body:
       encoding: US-ASCII
       string: ''
     headers:
       Accept: application/vnd.github.v3+json
-      User-Agent: Octokit Ruby Gem 4.1.1
+      User-Agent: "<User-Agent>"
       Content-Type: application/json
       Authorization: token <OCTOKIT_ACCESS_TOKEN>
       Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
@@ -31,7 +83,7 @@ http_interactions:
       - Accept-Encoding
       Etag: "<Etag>"
       X-Oauth-Scopes: gist, repo, user
-      X-Accepted-Oauth-Scopes: repo
+      X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; format=json
       Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
         X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
@@ -46,132 +98,70 @@ http_interactions:
       X-Github-Request-Id: "<X-Github-Request-Id>"
     body:
       encoding: UTF-8
-      string: |-
-        [
-          {
-            "url": "https://api.github.com/repos/blendle/test/issues/comments/152821669",
-            "html_url": "https://github.com/blendle/test/pull/6#issuecomment-152821669",
-            "issue_url": "https://api.github.com/repos/blendle/test/issues/6",
-            "id": 152821669,
-            "user": {
-              "login": "jessedijkstra",
-              "id": 226130,
-              "avatar_url": "https://avatars.githubusercontent.com/u/226130?v=3",
-              "gravatar_id": "",
-              "url": "https://api.github.com/users/jessedijkstra",
-              "html_url": "https://github.com/jessedijkstra",
-              "followers_url": "https://api.github.com/users/jessedijkstra/followers",
-              "following_url": "https://api.github.com/users/jessedijkstra/following{/other_user}",
-              "gists_url": "https://api.github.com/users/jessedijkstra/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/jessedijkstra/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/jessedijkstra/subscriptions",
-              "organizations_url": "https://api.github.com/users/jessedijkstra/orgs",
-              "repos_url": "https://api.github.com/users/jessedijkstra/repos",
-              "events_url": "https://api.github.com/users/jessedijkstra/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/jessedijkstra/received_events",
-              "type": "User",
-              "site_admin": false
-            },
-            "created_at": "2015-11-01T11:57:35Z",
-            "updated_at": "2015-11-01T11:57:35Z",
-            "body": "Misschien bij een :-1: een 'needs work' label oid?"
-          },
-          {
-            "url": "https://api.github.com/repos/blendle/test/issues/comments/152880119",
-            "html_url": "https://github.com/blendle/test/pull/6#issuecomment-152880119",
-            "issue_url": "https://api.github.com/repos/blendle/test/issues/6",
-            "id": 152880119,
-            "user": {
-              "login": "JeanMertz",
-              "id": 383250,
-              "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
-              "gravatar_id": "",
-              "url": "https://api.github.com/users/JeanMertz",
-              "html_url": "https://github.com/JeanMertz",
-              "followers_url": "https://api.github.com/users/JeanMertz/followers",
-              "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
-              "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
-              "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
-              "repos_url": "https://api.github.com/users/JeanMertz/repos",
-              "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
-              "type": "User",
-              "site_admin": false
-            },
-            "created_at": "2015-11-02T00:18:37Z",
-            "updated_at": "2015-11-02T00:18:37Z",
-            "body": "test"
-          },
-          {
-            "url": "https://api.github.com/repos/blendle/test/issues/comments/207367329",
-            "html_url": "https://github.com/blendle/test/pull/6#issuecomment-207367329",
-            "issue_url": "https://api.github.com/repos/blendle/test/issues/6",
-            "id": 207367329,
-            "user": {
-              "login": "JeanMertz",
-              "id": 383250,
-              "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
-              "gravatar_id": "",
-              "url": "https://api.github.com/users/JeanMertz",
-              "html_url": "https://github.com/JeanMertz",
-              "followers_url": "https://api.github.com/users/JeanMertz/followers",
-              "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
-              "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
-              "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
-              "repos_url": "https://api.github.com/users/JeanMertz/repos",
-              "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
-              "type": "User",
-              "site_admin": false
-            },
-            "created_at": "2016-04-08T10:32:39Z",
-            "updated_at": "2016-04-08T10:32:39Z",
-            "body": ":+1: "
-          },
-          {
-            "url": "https://api.github.com/repos/blendle/test/issues/comments/207367359",
-            "html_url": "https://github.com/blendle/test/pull/6#issuecomment-207367359",
-            "issue_url": "https://api.github.com/repos/blendle/test/issues/6",
-            "id": 207367359,
-            "user": {
-              "login": "blendle-hubbit",
-              "id": 10548888,
-              "avatar_url": "https://avatars.githubusercontent.com/u/10548888?v=3",
-              "gravatar_id": "",
-              "url": "https://api.github.com/users/blendle-hubbit",
-              "html_url": "https://github.com/blendle-hubbit",
-              "followers_url": "https://api.github.com/users/blendle-hubbit/followers",
-              "following_url": "https://api.github.com/users/blendle-hubbit/following{/other_user}",
-              "gists_url": "https://api.github.com/users/blendle-hubbit/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/blendle-hubbit/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/blendle-hubbit/subscriptions",
-              "organizations_url": "https://api.github.com/users/blendle-hubbit/orgs",
-              "repos_url": "https://api.github.com/users/blendle-hubbit/repos",
-              "events_url": "https://api.github.com/users/blendle-hubbit/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/blendle-hubbit/received_events",
-              "type": "User",
-              "site_admin": false
-            },
-            "created_at": "2016-04-08T10:32:43Z",
-            "updated_at": "2016-04-08T10:32:43Z",
-            "body": ":+1: "
-          }
-        ]
+      string: "[\n  {\n    \"url\": \"https://api.github.com/repos/blendle/test/issues/comments/240945600\",\n
+        \   \"html_url\": \"https://github.com/blendle/test/pull/2#issuecomment-240945600\",\n
+        \   \"issue_url\": \"https://api.github.com/repos/blendle/test/issues/2\",\n
+        \   \"id\": 240945600,\n    \"user\": {\n      \"login\": \"JeanMertz\",\n
+        \     \"id\": 383250,\n      \"avatar_url\": \"https://avatars.githubusercontent.com/u/383250?v=3\",\n
+        \     \"gravatar_id\": \"\",\n      \"url\": \"https://api.github.com/users/JeanMertz\",\n
+        \     \"html_url\": \"https://github.com/JeanMertz\",\n      \"followers_url\":
+        \"https://api.github.com/users/JeanMertz/followers\",\n      \"following_url\":
+        \"https://api.github.com/users/JeanMertz/following{/other_user}\",\n      \"gists_url\":
+        \"https://api.github.com/users/JeanMertz/gists{/gist_id}\",\n      \"starred_url\":
+        \"https://api.github.com/users/JeanMertz/starred{/owner}{/repo}\",\n      \"subscriptions_url\":
+        \"https://api.github.com/users/JeanMertz/subscriptions\",\n      \"organizations_url\":
+        \"https://api.github.com/users/JeanMertz/orgs\",\n      \"repos_url\": \"https://api.github.com/users/JeanMertz/repos\",\n
+        \     \"events_url\": \"https://api.github.com/users/JeanMertz/events{/privacy}\",\n
+        \     \"received_events_url\": \"https://api.github.com/users/JeanMertz/received_events\",\n
+        \     \"type\": \"User\",\n      \"site_admin\": false\n    },\n    \"created_at\":
+        \"2016-08-19T07:14:04Z\",\n    \"updated_at\": \"2016-08-19T07:57:44Z\",\n
+        \   \"body\": \"nope!\"\n  },\n  {\n    \"url\": \"https://api.github.com/repos/blendle/test/issues/comments/240955863\",\n
+        \   \"html_url\": \"https://github.com/blendle/test/pull/2#issuecomment-240955863\",\n
+        \   \"issue_url\": \"https://api.github.com/repos/blendle/test/issues/2\",\n
+        \   \"id\": 240955863,\n    \"user\": {\n      \"login\": \"blendle-hubbit\",\n
+        \     \"id\": 10548888,\n      \"avatar_url\": \"https://avatars.githubusercontent.com/u/10548888?v=3\",\n
+        \     \"gravatar_id\": \"\",\n      \"url\": \"https://api.github.com/users/blendle-hubbit\",\n
+        \     \"html_url\": \"https://github.com/blendle-hubbit\",\n      \"followers_url\":
+        \"https://api.github.com/users/blendle-hubbit/followers\",\n      \"following_url\":
+        \"https://api.github.com/users/blendle-hubbit/following{/other_user}\",\n
+        \     \"gists_url\": \"https://api.github.com/users/blendle-hubbit/gists{/gist_id}\",\n
+        \     \"starred_url\": \"https://api.github.com/users/blendle-hubbit/starred{/owner}{/repo}\",\n
+        \     \"subscriptions_url\": \"https://api.github.com/users/blendle-hubbit/subscriptions\",\n
+        \     \"organizations_url\": \"https://api.github.com/users/blendle-hubbit/orgs\",\n
+        \     \"repos_url\": \"https://api.github.com/users/blendle-hubbit/repos\",\n
+        \     \"events_url\": \"https://api.github.com/users/blendle-hubbit/events{/privacy}\",\n
+        \     \"received_events_url\": \"https://api.github.com/users/blendle-hubbit/received_events\",\n
+        \     \"type\": \"User\",\n      \"site_admin\": false\n    },\n    \"created_at\":
+        \"2016-08-19T08:10:57Z\",\n    \"updated_at\": \"2016-08-19T08:10:57Z\",\n
+        \   \"body\": \"\U0001F44D\"\n  },\n  {\n    \"url\": \"https://api.github.com/repos/blendle/test/issues/comments/240955896\",\n
+        \   \"html_url\": \"https://github.com/blendle/test/pull/2#issuecomment-240955896\",\n
+        \   \"issue_url\": \"https://api.github.com/repos/blendle/test/issues/2\",\n
+        \   \"id\": 240955896,\n    \"user\": {\n      \"login\": \"JeanMertz\",\n
+        \     \"id\": 383250,\n      \"avatar_url\": \"https://avatars.githubusercontent.com/u/383250?v=3\",\n
+        \     \"gravatar_id\": \"\",\n      \"url\": \"https://api.github.com/users/JeanMertz\",\n
+        \     \"html_url\": \"https://github.com/JeanMertz\",\n      \"followers_url\":
+        \"https://api.github.com/users/JeanMertz/followers\",\n      \"following_url\":
+        \"https://api.github.com/users/JeanMertz/following{/other_user}\",\n      \"gists_url\":
+        \"https://api.github.com/users/JeanMertz/gists{/gist_id}\",\n      \"starred_url\":
+        \"https://api.github.com/users/JeanMertz/starred{/owner}{/repo}\",\n      \"subscriptions_url\":
+        \"https://api.github.com/users/JeanMertz/subscriptions\",\n      \"organizations_url\":
+        \"https://api.github.com/users/JeanMertz/orgs\",\n      \"repos_url\": \"https://api.github.com/users/JeanMertz/repos\",\n
+        \     \"events_url\": \"https://api.github.com/users/JeanMertz/events{/privacy}\",\n
+        \     \"received_events_url\": \"https://api.github.com/users/JeanMertz/received_events\",\n
+        \     \"type\": \"User\",\n      \"site_admin\": false\n    },\n    \"created_at\":
+        \"2016-08-19T08:11:07Z\",\n    \"updated_at\": \"2016-08-19T08:11:07Z\",\n
+        \   \"body\": \"lgtm\"\n  }\n]"
     http_version: 
-  recorded_at: Fri, 08 Apr 2016 10:33:17 GMT
+  recorded_at: Fri, 19 Aug 2016 08:11:43 GMT
 - request:
     method: post
-    uri: https://api.github.com/repos/blendle/test/issues/6/labels
+    uri: https://api.github.com/repos/blendle/test/issues/2/labels
     body:
       encoding: UTF-8
       string: '["lgtm"]'
     headers:
       Accept: application/vnd.github.v3+json
-      User-Agent: Octokit Ruby Gem 4.1.1
+      User-Agent: "<User-Agent>"
       Content-Type: application/json
       Authorization: token <OCTOKIT_ACCESS_TOKEN>
       Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
@@ -218,5 +208,5 @@ http_interactions:
           }
         ]
     http_version: 
-  recorded_at: Fri, 08 Apr 2016 10:33:17 GMT
+  recorded_at: Fri, 19 Aug 2016 08:11:43 GMT
 recorded_with: VCR 2.9.3

@@ -15,36 +15,32 @@
 #     count: 3
 #     types:
 #       - ':shipit:'
-#       - ':+1:'
+#       - 'hit it!'
 
 def default_comment_styles
-  %W(lgtm :+1: :shipit: \u{1F44D})
+  %W(lgtm :shipit: \u{1F44D})
 end
 
 def trigger_if_event
-  'github.issue_comment'
+  %w(github.issue_comment github.pull_request github.pull_request_review_comment)
 end
 
 def trigger_if_true
-  lgtm_comment? && no_lgtm_label? && count_matched?
+  no_lgtm_label? && count_matched?
 end
 
 def action
-  gh.add_labels_to_an_issue(repository_name, payload['issue']['number'], [lgtm_label])
+  gh.add_labels_to_an_issue(repository_name, number, [lgtm_label])
 end
 
 private
-
-def lgtm_comment?
-  lgtm_comment_styles.include?(payload['comment']['body'].strip)
-end
 
 def no_lgtm_label?
   !labels.include?(lgtm_label)
 end
 
 def count_matched?
-  count == 1 || lgtm_comment_count >= count
+  lgtm_reactions_count >= count || (lgtm_comment_count + lgtm_reactions_count) >= count
 end
 
 def lgtm_label
@@ -56,14 +52,21 @@ def lgtm_comment_styles
 end
 
 def lgtm_comment_count
-  gh.issue_comments(repository_name, payload['issue']['number'])
-    .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
-    .uniq { |comment| comment[:user][:login] }
-    .count
+  @ccount ||= gh.issue_comments(repository_name, number)
+                .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
+                .uniq { |comment| comment[:user][:login] }
+                .count
+end
+
+def lgtm_reactions_count
+  @rcount ||= gh.issue_reactions(repository_name, number, content: '+1').count
 end
 
 def labels
-  payload['issue']['labels'].map { |l| l['name'] }
+  labels = payload.dig('issue', 'labels')
+  return labels.map { |l| l['name'] } unless labels.nil?
+
+  gh.labels_for_issue(repository_name, number).map(&:name)
 end
 
 def count
@@ -72,4 +75,8 @@ end
 
 def config
   hubbit_config.fetch(action_name, {})
+end
+
+def number
+  payload.dig('issue', 'number') || payload.dig('pull_request', 'number') || payload['number']
 end

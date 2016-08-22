@@ -1,3 +1,11 @@
+GIT
+  remote: git://github.com/octokit/octokit.rb.git
+  revision: f58728da197c6810b9187d4aa87606dd030d65c8
+  ref: f5872
+  specs:
+    octokit (4.3.1.pre1)
+      sawyer (~> 0.7.0, >= 0.5.3)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -10,7 +18,7 @@ GEM
       minitest (~> 5.1)
       thread_safe (~> 0.3, >= 0.3.4)
       tzinfo (~> 1.1)
-    addressable (2.3.8)
+    addressable (2.4.0)
     as-notifications (1.0.1)
     ast (2.2.0)
     builder (3.2.2)
@@ -67,8 +75,6 @@ GEM
     multipart-post (2.0.0)
     netrc (0.11.0)
     oauth (0.4.7)
-    octokit (4.1.1)
-      sawyer (~> 0.6.0, >= 0.5.3)
     parser (2.3.0.7)
       ast (~> 2.2)
     power_assert (0.2.4)
@@ -106,8 +112,8 @@ GEM
       oauth (~> 0.4.5)
       rest-client (~> 1.8.0)
     safe_yaml (1.0.4)
-    sawyer (0.6.0)
-      addressable (~> 2.3.5)
+    sawyer (0.7.0)
+      addressable (>= 2.3.5, < 2.5)
       faraday (~> 0.8, < 0.10)
     slack-notifier (1.4.0)
     slop (3.6.0)
@@ -142,7 +148,7 @@ DEPENDENCIES
   excon
   git_diff_parser
   mocha
-  octokit
+  octokit!
   pry
   puma
   rack
@@ -159,4 +165,4 @@ DEPENDENCIES
   webmock
 
 BUNDLED WITH
-   1.12.3
+   1.12.5

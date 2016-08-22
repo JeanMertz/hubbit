@@ -23,8 +23,10 @@ VCR.configure do |c|
      Etag
      X-Trello-Version
      X-Server-Time
+     User-Agent
      X-Iinfo).each do |header|
        c.filter_sensitive_data("<#{header}>") { |i| i.response.headers[header].to_a.first }
+       c.filter_sensitive_data("<#{header}>") { |i| i.request.headers[header].to_a.first }
      end
 
   bin2ascii = lambda do |value|
