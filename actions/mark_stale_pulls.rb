@@ -24,15 +24,23 @@ private
 
 def add_stale_labels
   unprocessed_stale_pulls.each do |pull|
-    add_label_to_issue(pull.base.repo.full_name, pull.number, STALE_PULL_LABEL, 'AFAFAF')
+    begin
+      add_label_to_issue(pull.base.repo.full_name, pull.number, STALE_PULL_LABEL, 'AFAFAF')
+    rescue Octokit::NotFound
+      true # we have no access to this repository, moving on...
+    end
   end
 end
 
 def mention_pr_owners
   unprocessed_stale_pulls.each do |pull|
-    next if pull_has_stale_comment?(pull)
+    begin
+      next if pull_has_stale_comment?(pull)
 
-    gh.add_comment(pull.base.repo.full_name, pull.number, comment(pull))
+      gh.add_comment(pull.base.repo.full_name, pull.number, comment(pull))
+    rescue Octokit::NotFound
+      true # we have no access to this repository, moving on...
+    end
   end
 end
 

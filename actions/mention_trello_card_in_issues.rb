@@ -40,6 +40,12 @@ def trello_card_mentioned?
   return true if issue.body.include?(card_link)
 
   issue.rels[:comments].get.data.any? { |c| c.body.include?(card_link) }
+rescue Octokit::NotFound
+  # if we're here, it means Hubbit has to access to the GitHub repository
+  # mentioned in the Trello card. Returning `true` here, so that
+  # `trigger_if_true` returns `false.
+  #
+  true
 end
 
 def gh_link
