@@ -43,9 +43,9 @@ def comment
 end
 
 def tagged_users_string
-  return at_contributors.first if contributors.one?
+  return contributors.first if contributors.one?
 
-  "#{at_contributors[0...-1].join(', ')} and #{at_contributors.last}"
+  "#{contributors[0...-1].join(', ')} and #{contributors.last}"
 end
 
 def file_names
