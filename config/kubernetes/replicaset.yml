@@ -16,12 +16,41 @@ spec:
         image: quay.io/blendle/hubbit:latest
         imagePullPolicy: Always
         env:
+        - name: APP_NAME
+          value: hubbit
+        - name: APP_COMPONENT
+          value: bot
         - name: GITHUB_SELF_NAME
           value: blendle-hubbit
         - name: TRELLO_SELF_ID
           value: 57102186ef0f14f904c26e6b
         - name: TZ
           value: CET
+        - name: OCTOKIT_ACCESS_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: octokit-access-token
+        - name: WEBHOOK_SECRET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: webhook-secret-token
+        - name: SLACK_WEBHOOK_URL
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: slack-webhook-url
+        - name: TRELLO_DEVELOPER_PUBLIC_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: trello-developer-public-key
+        - name: TRELLO_MEMBER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: trello-member-token
         ports:
         - containerPort: 80
         volumeMounts:
@@ -31,9 +60,9 @@ spec:
         image: quay.io/blendle/hubbit-cron:latest
         imagePullPolicy: Always
         env:
+        - name: APP_NAME
+          value: hubbit
+        - name: APP_COMPONENT
+          value: cron
         - name: TZ
           value: CET
-      volumes:
-      - name: secrets
-        secret:
-          secretName: hubbit

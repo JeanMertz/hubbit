@@ -47,9 +47,7 @@ build:
       dpkg -i $WERCKER_CACHE_DIR/remote_syslog.deb
   - script:
     name: prepare application environment
-    code: |
-      cp $WERCKER_SOURCE_DIR/config/entrypoint.sh /entrypoint
-      ln -s $WERCKER_SOURCE_DIR/ /app
+    code: ln -s $WERCKER_SOURCE_DIR/ /app
   - internal/docker-push:
     username: blendle+wercker
     password: $QUAY_PASSWORD
@@ -57,8 +55,7 @@ build:
     registry: https://quay.io
     working-dir: /app
     tag: $WERCKER_GIT_COMMIT
-    entrypoint: /entrypoint
-    cmd: puma -t 4:8 -w 3 --preload -p 80
+    cmd: bundle exec puma -t 4:8 -w 3 --preload -p 80
     ports: "80"
   - internal/docker-push:
     username: blendle+wercker
