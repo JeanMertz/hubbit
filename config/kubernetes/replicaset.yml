@@ -53,9 +53,6 @@ spec:
               key: trello-member-token
         ports:
         - containerPort: 80
-        volumeMounts:
-        - name: secrets
-          mountPath: /etc/secrets
       - name: hubbit-cron
         image: quay.io/blendle/hubbit-cron:latest
         imagePullPolicy: Always
