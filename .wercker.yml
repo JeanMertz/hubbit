@@ -41,11 +41,6 @@ build:
     clean: true
     local: true
   - script:
-    name: install remote_syslog
-    code: |
-      test -f $WERCKER_CACHE_DIR/remote_syslog.deb || curl -Lo $WERCKER_CACHE_DIR/remote_syslog.deb https://github.com/papertrail/remote_syslog2/releases/download/v0.17-beta-pkgs/remote-syslog2_0.17_amd64.deb
-      dpkg -i $WERCKER_CACHE_DIR/remote_syslog.deb
-  - script:
     name: prepare application environment
     code: ln -s $WERCKER_SOURCE_DIR/ /app
   - internal/docker-push:
