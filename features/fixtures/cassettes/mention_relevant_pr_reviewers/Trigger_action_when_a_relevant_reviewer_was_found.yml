@@ -1,0 +1,434 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/issues/14/labels
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '4'
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      Last-Modified: Fri, 19 Aug 2016 13:05:28 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: repo
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+
+        ]
+    http_version: 
+  recorded_at: Fri, 19 Aug 2016 13:05:34 GMT
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/pulls/14/files
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      Last-Modified: Fri, 19 Aug 2016 13:05:28 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+          {
+            "sha": "d502583049d40942b804bd94f048fefb5b6d6d5b",
+            "filename": "hello/world.md",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1,
+            "changes": 2,
+            "blob_url": "https://github.com/blendle/test/blob/aba46cfd00b020fb0b4b2300636f8743911d30f2/hello/world.md",
+            "raw_url": "https://github.com/blendle/test/raw/aba46cfd00b020fb0b4b2300636f8743911d30f2/hello/world.md",
+            "contents_url": "https://api.github.com/repos/blendle/test/contents/hello/world.md?ref=aba46cfd00b020fb0b4b2300636f8743911d30f2",
+            "patch": "@@ -1 +1 @@\n-Hello World!\n+Hello Universe!"
+          }
+        ]
+    http_version: 
+  recorded_at: Fri, 19 Aug 2016 13:05:34 GMT
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/commits?path=hello/world.md&sha=aba46cfd00b020fb0b4b2300636f8743911d30f2
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      Last-Modified: Thu, 01 Jan 1970 00:00:00 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+          {
+            "sha": "aba46cfd00b020fb0b4b2300636f8743911d30f2",
+            "commit": {
+              "author": {
+                "name": "Jean Mertz",
+                "email": "jean@mertz.fm",
+                "date": "2016-08-19T12:07:10Z"
+              },
+              "committer": {
+                "name": "GitHub",
+                "email": "noreply@github.com",
+                "date": "2016-08-19T12:07:10Z"
+              },
+              "message": "Update world.md",
+              "tree": {
+                "sha": "cba211c222a255a2b752a91c3a0df1d62305d4c1",
+                "url": "https://api.github.com/repos/blendle/test/git/trees/cba211c222a255a2b752a91c3a0df1d62305d4c1"
+              },
+              "url": "https://api.github.com/repos/blendle/test/git/commits/aba46cfd00b020fb0b4b2300636f8743911d30f2",
+              "comment_count": 0
+            },
+            "url": "https://api.github.com/repos/blendle/test/commits/aba46cfd00b020fb0b4b2300636f8743911d30f2",
+            "html_url": "https://github.com/blendle/test/commit/aba46cfd00b020fb0b4b2300636f8743911d30f2",
+            "comments_url": "https://api.github.com/repos/blendle/test/commits/aba46cfd00b020fb0b4b2300636f8743911d30f2/comments",
+            "author": {
+              "login": "JeanMertz",
+              "id": 383250,
+              "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/JeanMertz",
+              "html_url": "https://github.com/JeanMertz",
+              "followers_url": "https://api.github.com/users/JeanMertz/followers",
+              "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
+              "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
+              "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
+              "repos_url": "https://api.github.com/users/JeanMertz/repos",
+              "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "committer": {
+              "login": "web-flow",
+              "id": 19864447,
+              "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=3",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/web-flow",
+              "html_url": "https://github.com/web-flow",
+              "followers_url": "https://api.github.com/users/web-flow/followers",
+              "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+              "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+              "organizations_url": "https://api.github.com/users/web-flow/orgs",
+              "repos_url": "https://api.github.com/users/web-flow/repos",
+              "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/web-flow/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "parents": [
+              {
+                "sha": "eb1357997d84400da83bce3840ba6bd21d3beeb2",
+                "url": "https://api.github.com/repos/blendle/test/commits/eb1357997d84400da83bce3840ba6bd21d3beeb2",
+                "html_url": "https://github.com/blendle/test/commit/eb1357997d84400da83bce3840ba6bd21d3beeb2"
+              }
+            ]
+          },
+          {
+            "sha": "eb1357997d84400da83bce3840ba6bd21d3beeb2",
+            "commit": {
+              "author": {
+                "name": "Jean Mertz",
+                "email": "jean@mertz.fm",
+                "date": "2016-08-19T12:06:26Z"
+              },
+              "committer": {
+                "name": "GitHub",
+                "email": "noreply@github.com",
+                "date": "2016-08-19T12:06:26Z"
+              },
+              "message": "Create world.md",
+              "tree": {
+                "sha": "8c47709e465add6f9c7275f174c7c42a1391eb23",
+                "url": "https://api.github.com/repos/blendle/test/git/trees/8c47709e465add6f9c7275f174c7c42a1391eb23"
+              },
+              "url": "https://api.github.com/repos/blendle/test/git/commits/eb1357997d84400da83bce3840ba6bd21d3beeb2",
+              "comment_count": 0
+            },
+            "url": "https://api.github.com/repos/blendle/test/commits/eb1357997d84400da83bce3840ba6bd21d3beeb2",
+            "html_url": "https://github.com/blendle/test/commit/eb1357997d84400da83bce3840ba6bd21d3beeb2",
+            "comments_url": "https://api.github.com/repos/blendle/test/commits/eb1357997d84400da83bce3840ba6bd21d3beeb2/comments",
+            "author": {
+              "login": "JeanMertz",
+              "id": 383250,
+              "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/JeanMertz",
+              "html_url": "https://github.com/JeanMertz",
+              "followers_url": "https://api.github.com/users/JeanMertz/followers",
+              "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
+              "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
+              "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
+              "repos_url": "https://api.github.com/users/JeanMertz/repos",
+              "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "committer": {
+              "login": "web-flow",
+              "id": 19864447,
+              "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=3",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/web-flow",
+              "html_url": "https://github.com/web-flow",
+              "followers_url": "https://api.github.com/users/web-flow/followers",
+              "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+              "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+              "organizations_url": "https://api.github.com/users/web-flow/orgs",
+              "repos_url": "https://api.github.com/users/web-flow/repos",
+              "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/web-flow/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "parents": [
+              {
+                "sha": "2c8fea36362d3946fdfd0544e6380ab34d43afc3",
+                "url": "https://api.github.com/repos/blendle/test/commits/2c8fea36362d3946fdfd0544e6380ab34d43afc3",
+                "html_url": "https://github.com/blendle/test/commit/2c8fea36362d3946fdfd0544e6380ab34d43afc3"
+              }
+            ]
+          }
+        ]
+    http_version: 
+  recorded_at: Fri, 19 Aug 2016 13:05:35 GMT
+- request:
+    method: get
+    uri: https://api.github.com/orgs/blendle/members/JeanMertz
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 204
+      message: No Content
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Status: 204 No Content
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: read:org, repo, user
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      Vary: Accept-Encoding
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: ''
+    http_version: 
+  recorded_at: Fri, 19 Aug 2016 13:05:35 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/issues/14/comments
+    body:
+      encoding: UTF-8
+      string: '{"body":"Based on the modified files, and historical file contributions,
+        I am tagging @JeanMertz to review this PR.\n"}'
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: Octokit Ruby Gem 4.1.1
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '1576'
+      Status: 201 Created
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      Location: https://api.github.com/repos/blendle/test/issues/comments/241012960
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "url": "https://api.github.com/repos/blendle/test/issues/comments/241012960",
+          "html_url": "https://github.com/blendle/test/pull/14#issuecomment-241012960",
+          "issue_url": "https://api.github.com/repos/blendle/test/issues/14",
+          "id": 241012960,
+          "user": {
+            "login": "blendle-hubbit-test",
+            "id": 15342207,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15342207?v=3",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/blendle-hubbit-test",
+            "html_url": "https://github.com/blendle-hubbit-test",
+            "followers_url": "https://api.github.com/users/blendle-hubbit-test/followers",
+            "following_url": "https://api.github.com/users/blendle-hubbit-test/following{/other_user}",
+            "gists_url": "https://api.github.com/users/blendle-hubbit-test/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/blendle-hubbit-test/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/blendle-hubbit-test/subscriptions",
+            "organizations_url": "https://api.github.com/users/blendle-hubbit-test/orgs",
+            "repos_url": "https://api.github.com/users/blendle-hubbit-test/repos",
+            "events_url": "https://api.github.com/users/blendle-hubbit-test/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/blendle-hubbit-test/received_events",
+            "type": "User",
+            "site_admin": false
+          },
+          "created_at": "2016-08-19T13:05:36Z",
+          "updated_at": "2016-08-19T13:05:36Z",
+          "body": "Based on the modified files, and historical file contributions, I am tagging @JeanMertz to review this PR.\n"
+        }
+    http_version: 
+  recorded_at: Fri, 19 Aug 2016 13:05:36 GMT
+recorded_with: VCR 2.9.3

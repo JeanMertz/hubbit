@@ -1,0 +1,93 @@
+# frozen_string_literal: true
+#
+# Mention contributors in PRs, based on who modified the changed files most
+# before.  This is a rudimentary first step, more improvements are needed for
+# these mentions to become more relevant.
+#
+# Options:
+#
+#   * `max_reviewers` - the maximum number of reviewers that should be mentioned
+#                       (default: 4)
+#
+# Example:
+#
+#   mention_relevant_pr_reviewers:
+#     max_reviewers: 3
+
+def trigger_if_event
+  'github.pull_request'
+end
+
+def trigger_if_true
+  opened? && !wip? && contributors.any?
+end
+
+def action
+  gh.add_comment(repository_name, payload['number'], comment)
+end
+
+private
+
+def opened?
+  payload['action'] == 'opened'
+end
+
+def wip?
+  labels.include?('wip')
+end
+
+def comment
+  <<~EOF
+  Based on the modified files, and historical file contributions, I am tagging #{tagged_users_string} to review this PR.
+  EOF
+end
+
+def tagged_users_string
+  return contributors.first if contributors.one?
+
+  "#{contributors[0...-1].join(', ')} and #{contributors.last}"
+end
+
+def file_names
+  @file_names ||= gh.pull_request_files(repository_name, payload['number']).map(&:filename)
+end
+
+def committers
+  @committers ||= file_names.each_with_object([]) do |path, array|
+    array << gh.commits(repository_name, payload['pull_request']['head']['sha'], path: path)
+             .map(&:author).map(&:login)
+  end.flatten
+end
+
+def contributors
+  @contributors ||= (
+    ranking = Hash.new(0)
+    committers.each { |contributor| ranking[contributor] += 1 }
+    ranking = ranking.sort_by(&:last).to_h.tap { |r| r.delete(payload['sender']['login']) }
+
+    ranking.keys
+           .first(20)
+           .select { |contributor| gh.organization_member?(organisation, contributor) }
+           .first(max_reviewers)
+  )
+end
+
+def at_contributors
+  contributors.map { |contributor| "@#{contributor}" }
+end
+
+def organisation
+  payload['repository']['owner']['login']
+end
+
+def labels
+  @labels ||= gh.labels_for_issue(repository_name, payload['number']).map(&:name)
+end
+
+def max_reviewers
+  (config['max_reviewers'] || 4).to_i
+end
+
+def config
+  hubbit_config.fetch(action_name, {})
+end
