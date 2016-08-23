@@ -79,7 +79,7 @@ deploy:
   - script:
     name: prepare kubectl
     code: |
-      test -f $WERCKER_CACHE_DIR/kubectl || curl -Lo $WERCKER_CACHE_DIR/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.2.1/bin/linux/amd64/kubectl
+      test -f $WERCKER_CACHE_DIR/kubectl || curl -Lo $WERCKER_CACHE_DIR/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.3.5/bin/linux/amd64/kubectl
       cp $WERCKER_CACHE_DIR/kubectl /usr/local/bin/kubectl
       chmod +x /usr/local/bin/kubectl
 
