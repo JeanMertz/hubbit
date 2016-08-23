@@ -16,6 +16,8 @@
 #     types:
 #       - ':shipit:'
 #       - 'hit it!'
+#     core-contributors:
+#       - bartsimpson
 
 def default_comment_styles
   %W(lgtm :shipit: \u{1F44D})
@@ -26,7 +28,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  no_lgtm_label? && count_matched?
+  no_lgtm_label? && count_matched? && core_contributor_lgtm?
 end
 
 def action
@@ -40,7 +42,11 @@ def no_lgtm_label?
 end
 
 def count_matched?
-  lgtm_reactions_count >= count || (lgtm_comment_count + lgtm_reactions_count) >= count
+  lgtm_reactions.count >= count || (lgtm_comments.count + lgtm_reactions.count) >= count
+end
+
+def core_contributor_lgtm?
+  core_contributors.empty? || (lgtm_users & core_contributors).any?
 end
 
 def lgtm_label
@@ -51,15 +57,19 @@ def lgtm_comment_styles
   config['types'] || default_comment_styles
 end
 
-def lgtm_comment_count
-  @ccount ||= gh.issue_comments(repository_name, number)
-                .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
-                .uniq { |comment| comment[:user][:login] }
-                .count
+def lgtm_users
+  (lgtm_comments.map { |comment| comment[:user][:login] } +
+    lgtm_reactions.map { |reaction| reaction[:user][:login] }).uniq
 end
 
-def lgtm_reactions_count
-  @rcount ||= gh.issue_reactions(repository_name, number, content: '+1').count
+def lgtm_comments
+  @comments ||= gh.issue_comments(repository_name, number)
+                  .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
+                  .uniq { |comment| comment[:user][:login] }
+end
+
+def lgtm_reactions
+  @reactions ||= gh.issue_reactions(repository_name, number, content: '+1')
 end
 
 def labels
@@ -67,6 +77,10 @@ def labels
   return labels.map { |l| l['name'] } unless labels.nil?
 
   gh.labels_for_issue(repository_name, number).map(&:name)
+end
+
+def core_contributors
+  config.fetch('core-contributors', [])
 end
 
 def count
