@@ -1,0 +1,71 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/contents/.hubbit.yml
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: "<User-Agent>"
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      Last-Modified: Fri, 19 Aug 2016 12:06:26 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: ''
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "name": ".hubbit.yml",
+          "path": ".hubbit.yml",
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "size": 1,
+          "url": "https://api.github.com/repos/blendle/test/contents/.hubbit.yml?ref=master",
+          "html_url": "https://github.com/blendle/test/blob/master/.hubbit.yml",
+          "git_url": "https://api.github.com/repos/blendle/test/git/blobs/8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "download_url": "https://raw.githubusercontent.com/blendle/test/master/.hubbit.yml?token=AOoafw_0ChE2AXVNfthWfADre2Ww6eyCks5XvM32wA%3D%3D",
+          "type": "file",
+          "content": "Cg==\n",
+          "encoding": "base64",
+          "_links": {
+            "self": "https://api.github.com/repos/blendle/test/contents/.hubbit.yml?ref=master",
+            "git": "https://api.github.com/repos/blendle/test/git/blobs/8b137891791fe96927ad78e64b0aad7bded08bdc",
+            "html": "https://github.com/blendle/test/blob/master/.hubbit.yml"
+          }
+        }
+    http_version: 
+  recorded_at: Tue, 23 Aug 2016 22:27:05 GMT
+recorded_with: VCR 2.9.3

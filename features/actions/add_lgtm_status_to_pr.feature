@@ -1,4 +1,11 @@
 Feature: add_lgtm_status_to_pr
+  Background: opted-in to action
+    Given the Hubbit config file contains:
+      """yml
+      opt-in:
+      - add_lgtm_status_to_pr
+      """
+
   @vcr
   Scenario: Create pending status when Pull is created
     When the "github" event "pull_request" is triggered:

@@ -5,6 +5,10 @@ module Hubbit
   # Guards to prevent running an action
   #
   module ActionTriggers
+    def trigger_if_not_opted_in
+      true
+    end
+
     def trigger_if_true
       true
     end
@@ -37,6 +41,10 @@ module Hubbit
 
     def trigger_if_self_event?
       trigger_if_self_event || !source.self_event?
+    end
+
+    def trigger_if_not_opted_in?
+      trigger_if_not_opted_in || hubbit_config.fetch('opt-in', []).include?(action_name)
     end
 
     def trigger_if_allowed_by_hubbit_yml?

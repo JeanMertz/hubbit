@@ -71,6 +71,11 @@ There are several triggers you can use to run, or skip your action on an event:
   cases it might be useful to override this trigger (by having it return
   `true`), but in general, the default value of this trigger will work for you.
 
+* `trigger_if_not_opted_in` – trigger marks action as "opt-in" when this returns
+  `false`. The Hubbit configuration file requires an action to be listed in the
+  `opt-in` array for an action that is marked explicitly as opt-in to be
+  triggered. Defaults to `true`, meaning every action is opt-out by default.
+
 All triggers follow the simple rule: if undefined, the action will run _unless_
 it is prevented to by any other defined triggers.
 
