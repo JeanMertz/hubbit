@@ -17,7 +17,7 @@ test:
   steps:
   - script:
     name: prepare build environment
-    code: rm -rf $WERCKER_SOURCE_DIR/vendor && cp -r $WERCKER_CACHE_DIR/app/vendor $WERCKER_SOURCE_DIR/
+    code: rm -rf $WERCKER_SOURCE_DIR/vendor && mkdir -p $WERCKER_CACHE_DIR/app/vendor && cp -r $WERCKER_CACHE_DIR/app/vendor $WERCKER_SOURCE_DIR/
   - bundle-install:
     jobs: "8"
   - script:
