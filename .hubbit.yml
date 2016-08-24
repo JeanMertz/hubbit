@@ -1,3 +1,6 @@
+opt-in:
+- add_lgtm_status_to_pr
+
 github:
   pulls:
     size_weights:
