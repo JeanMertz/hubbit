@@ -55,7 +55,7 @@ end
 def committers
   @committers ||= file_names.each_with_object([]) do |path, array|
     commits    = gh.commits(repository_name, payload['pull_request']['head']['sha'], path: path)
-    committers = commits.map { |c| c.author || c.committer }&.map(&:login)
+    committers = commits.map { |c| c.author || c.committer }.map { |c| c&.login }
 
     array << committers.compact
   end.flatten
