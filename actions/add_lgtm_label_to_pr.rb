@@ -70,6 +70,8 @@ end
 
 def lgtm_reactions
   @reactions ||= gh.issue_reactions(repository_name, number, content: '+1')
+rescue Octokit::NotFound
+  []
 end
 
 def labels
