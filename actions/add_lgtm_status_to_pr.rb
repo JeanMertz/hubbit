@@ -26,7 +26,7 @@ def lgtm_label?
 end
 
 def mark_success!
-  create_status('success', 'PR approved to merge')
+  create_status('success', 'PR approved by reviewers to merge')
 end
 
 def mark_pending!
