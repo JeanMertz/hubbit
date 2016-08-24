@@ -124,3 +124,56 @@ Feature: actions are processed as expected
       | action                                |
       | delete_default_labels_from_repository |
       | add_labels_to_new_repository          |
+
+  @vcr
+  Scenario: actions are skipped if ".hubbit.yml" does not opt-in to specific action
+    Given I am testing the "add_lgtm_status_to_pr" action
+    When the "github" event "pull_request" is triggered:
+      """json
+      {
+        "action": "opened",
+        "number": 8,
+        "pull_request": {
+          "head": {
+            "sha": "9b11ffd2f48b95cf5c51fd720ed95bd74f214f40"
+          }
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_status_to_pr" should not have fired
+    And the status code should be "204"
+
+  @bvr
+  Scenario: exclusive actions are executed on opt-in
+    Given I am testing the "add_lgtm_status_to_pr" action
+    And the Hubbit config file contains:
+      """yml
+      opt-in:
+      - add_lgtm_status_to_pr
+      """
+    When the "github" event "pull_request" is triggered:
+      """json
+      {
+        "action": "opened",
+        "number": 8,
+        "pull_request": {
+          "head": {
+            "sha": "9b11ffd2f48b95cf5c51fd720ed95bd74f214f40"
+          }
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    Then the action "add_lgtm_status_to_pr" should have fired
+    And the status code should be "204"

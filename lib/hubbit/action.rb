@@ -49,6 +49,7 @@ module Hubbit
         trigger_if_source? &&
         trigger_if_event? &&
         trigger_if_allowed_by_hubbit_yml? &&
+        trigger_if_not_opted_in? &&
         trigger_if_true?
     end
   end
