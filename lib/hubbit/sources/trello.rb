@@ -37,7 +37,7 @@ module Hubbit
             options = { idBoards: board_id, cards_limit: 1, modelTypes: 'cards' }
             return {} unless (card = trello::Action.search('.hubbit.yml', options)['cards'].first)
 
-            YAML.load(card.desc.lines.to_a[1..-2].join) || {}
+            YAML.load(card.desc.lines.to_a[1..-2].to_a.join) || {}
           )
         end
       end
