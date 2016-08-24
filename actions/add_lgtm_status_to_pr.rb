@@ -12,7 +12,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  %w(opened labeled unlabeled).include?(payload['action'])
+  %w(opened labeled unlabeled synchronize).include?(payload['action'])
 end
 
 def action
