@@ -36,6 +36,10 @@ module Hubbit
       @source = source
     end
 
+    def debug
+      false
+    end
+
     def action
       raise NotImplementedError, 'action called that does not have the `action` method defined'
     end
@@ -45,7 +49,7 @@ module Hubbit
     end
 
     def run?
-      trigger_if_self_event? &&
+      @run ||= trigger_if_self_event? &&
         trigger_if_source? &&
         trigger_if_event? &&
         trigger_if_allowed_by_hubbit_yml? &&
