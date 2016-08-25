@@ -8,11 +8,14 @@
 #
 #   * `max_reviewers` - the maximum number of reviewers that should be mentioned
 #                       (default: 4)
+#   * `assign_reviewers` - whether reviewers should be "assigned" to a pull
+#                          request (default: false)
 #
 # Example:
 #
 #   mention_relevant_pr_reviewers:
 #     max_reviewers: 3
+#     assign_reviewers: true
 
 def trigger_if_event
   'github.pull_request'
@@ -24,9 +27,14 @@ end
 
 def action
   gh.add_comment(repository_name, payload['number'], comment)
+  assign_contributors if config['assign_reviewers']
 end
 
 private
+
+def assign_contributors
+  gh.update_issue(repository_name, payload['number'], assignees: contributors)
+end
 
 def opened?
   payload['action'] == 'opened'
@@ -43,9 +51,9 @@ def comment
 end
 
 def tagged_users_string
-  return contributors.first if contributors.one?
+  return contributors_with_at_sign.first if contributors.one?
 
-  "#{contributors[0...-1].join(', ')} and #{contributors.last}"
+  "#{contributors_with_at_sign[0...-1].join(', ')} and #{contributors_with_at_sign.last}"
 end
 
 def file_names
@@ -74,7 +82,7 @@ def contributors
   )
 end
 
-def at_contributors
+def contributors_with_at_sign
   contributors.map { |contributor| "@#{contributor}" }
 end
 
