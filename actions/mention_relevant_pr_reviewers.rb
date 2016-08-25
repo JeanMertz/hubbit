@@ -51,9 +51,9 @@ def comment
 end
 
 def tagged_users_string
-  return contributors.first if contributors.one?
+  return contributors_with_at_sign.first if contributors.one?
 
-  "#{contributors[0...-1].join(', ')} and #{contributors.last}"
+  "#{contributors_with_at_sign[0...-1].join(', ')} and #{contributors_with_at_sign.last}"
 end
 
 def file_names
@@ -82,7 +82,7 @@ def contributors
   )
 end
 
-def at_contributors
+def contributors_with_at_sign
   contributors.map { |contributor| "@#{contributor}" }
 end
 
