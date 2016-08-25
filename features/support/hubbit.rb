@@ -53,3 +53,11 @@ module Hubbit
     end
   end
 end
+
+# disable HTTP caching during test-runs to be able to randomly order the tests
+stack = Faraday::RackBuilder.new do |builder|
+  builder.use Octokit::Response::RaiseError
+  builder.adapter Faraday.default_adapter
+end
+
+Octokit.middleware = stack
