@@ -3,6 +3,10 @@
 # "looks good to merge", the status is updated to "success".
 #
 
+def trigger_if_self_event
+  true
+end
+
 def trigger_if_not_opted_in
   false
 end
