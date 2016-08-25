@@ -28,7 +28,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  no_lgtm_label? && count_matched? && core_contributor_lgtm?
+  !unlabeled_event? && no_lgtm_label? && count_matched? && core_contributor_lgtm?
 end
 
 def action
@@ -36,6 +36,14 @@ def action
 end
 
 private
+
+# checks if the current event is "unlabeled", this is to prevent a loop where
+# someone manually removes the "lgtm" label, and Hubbit automatically adds it
+# back.
+#
+def unlabeled_event?
+  payload['action'] == 'unlabeled'
+end
 
 def no_lgtm_label?
   !labels.include?(lgtm_label)
