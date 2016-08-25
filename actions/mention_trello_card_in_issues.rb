@@ -25,13 +25,7 @@ private
 
 def comment
   <<-EOF
-Heya!
-
 This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](#{board_link}) board.
-
-Might be relevant to you, or not...
-
-*Happy Hackin'!*
 EOF
 end
 
