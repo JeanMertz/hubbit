@@ -3,10 +3,6 @@
 # "looks good to merge", the status is updated to "success".
 #
 
-def debug
-  true
-end
-
 def trigger_if_self_event
   true
 end
