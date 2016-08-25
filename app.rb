@@ -17,6 +17,7 @@ $VERBOSE = nil
 require 'bundler'
 Bundler.setup
 
+require 'faraday-http-cache'
 require 'hubbit/setup'
 require 'logger'
 require 'sucker_punch'
