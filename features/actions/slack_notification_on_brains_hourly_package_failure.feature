@@ -6,6 +6,5 @@ Feature: slack_notification_on_brains_hourly_package_failure
         "output": "Hello, world!"
       }
       """
-    Then the slack notification containing body "Hello, world!" has fired in "inteam"
-    And the action "slack_notification_on_brains_hourly_package_failure" should have fired
+    And the action "slack_notification_on_brains_hourly_package_failure" should not have fired
     And the status code should be "204"

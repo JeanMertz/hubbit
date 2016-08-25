@@ -5,6 +5,12 @@ def trigger_if_event
   'generic.brains-hourly-failed'
 end
 
+# DEPRECATED: this action is not used anymore, disabling before removing.
+#
+def trigger_if_true
+  false
+end
+
 def action
   slack.ping('', attachments: [attachment], channel: '#inteam')
 end
