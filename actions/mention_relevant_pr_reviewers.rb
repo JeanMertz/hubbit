@@ -73,7 +73,7 @@ def contributors
   @contributors ||= (
     ranking = Hash.new(0)
     committers.each { |contributor| ranking[contributor] += 1 }
-    ranking = ranking.sort_by(&:last).to_h.tap { |r| r.delete(payload['sender']['login']) }
+    ranking = ranking.sort_by(&:last).reverse.to_h.tap { |r| r.delete(payload['sender']['login']) }
 
     ranking.keys
            .first(20)
