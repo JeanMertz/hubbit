@@ -1,6 +1,12 @@
 opt-in:
 - add_lgtm_status_to_pr
 
+add_lgtm_label_to_pr:
+  count: 1
+  core-contributors:
+  - eterps
+  - JeanMertz
+
 github:
   pulls:
     size_weights:
