@@ -2,6 +2,8 @@
 source 'https://rubygems.org'
 
 gem 'excon'
+gem 'faraday-http-cache'
+gem 'git_diff_parser'
 gem 'octokit', github: 'octokit/octokit.rb', ref: 'f5872'
 gem 'rack'
 gem 'rash-shell'
@@ -9,7 +11,6 @@ gem 'ruby-trello'
 gem 'slack-notifier'
 gem 'sucker_punch'
 gem 'webmachine'
-gem 'git_diff_parser'
 
 group :production do
   gem 'puma'
