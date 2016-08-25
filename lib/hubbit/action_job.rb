@@ -28,21 +28,36 @@ module Hubbit
     private
 
     def log_action(tag, source, action, exception = nil)
+      basic_logs(source, tag)
+      hubbit_config_logs(action, tag) if action.respond_to?(:hubbit_config) && action.run?
+      event_payload_logs(source, tag) if exception || action.debug
+      octokit_logs(exception, tag)    if exception.is_a?(Octokit::Error)
+      exception_logs(exception, tag)  if exception
+    end
+
+    def basic_logs(source, tag)
       log("#{'source:'.rjust(14)} #{source.location}", tag: tag)
-      log("#{'event:'.rjust(14)} #{source.event}", tag: tag)
+    end
 
-      if action.respond_to?(:hubbit_config) && action.run?
-        log("#{'hubbit_config:'.rjust(14)} #{action.hubbit_config}", tag: tag)
-      end
+    def hubbit_config_logs(action, tag)
+      log("#{'hubbit_config:'.rjust(14)} #{action.hubbit_config}", tag: tag)
+    end
 
-      if exception || action.debug
-        log("#{'payload:'.rjust(14)} #{source.payload}", tag: tag, level: :error)
-      end
+    def event_payload_logs(source, tag)
+      log("#{'payload:'.rjust(14)} #{source.payload}", tag: tag, level: :error)
+    end
 
-      if exception
-        log("#{'exception:'.rjust(14)} #{exception}", tag: tag, level: :error)
-        exception.backtrace.each { |line| log(line, tag: tag, level: :error) }
+    def octokit_logs(exception, tag)
+      h = exception.instance_variable_get(:@response).response.headers
+
+      %w(X-Ratelimit-Limit X-Ratelimit-Remaining X-Ratelimit-Reset).each do |name|
+        log("#{"#{name}:".rjust(14)} #{h[name]}", tag: tag, level: :error)
       end
+    end
+
+    def exception_logs(exception, tag)
+      log("#{'exception:'.rjust(14)} #{exception}", tag: tag, level: :error)
+      exception.backtrace.each { |line| log(line, tag: tag, level: :error) }
     end
 
     def log(message, tag: SecureRandom.hex(4), level: :info)
