@@ -32,7 +32,7 @@ def trigger_if_true
 end
 
 def action
-  gh.add_labels_to_an_issue(repository_name, number, [lgtm_label])
+  gh.add_labels_to_an_issue(repository_name, issue_number, [lgtm_label])
 end
 
 private
@@ -71,13 +71,13 @@ def lgtm_users
 end
 
 def lgtm_comments
-  @comments ||= gh.issue_comments(repository_name, number)
+  @comments ||= gh.issue_comments(repository_name, issue_number)
                   .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
                   .uniq { |comment| comment[:user][:login] }
 end
 
 def lgtm_reactions
-  @reactions ||= gh.issue_reactions(repository_name, number, content: '+1')
+  @reactions ||= gh.issue_reactions(repository_name, issue_number, content: '+1')
 rescue Octokit::NotFound
   []
 end
@@ -86,7 +86,7 @@ def labels
   labels = payload.dig('issue', 'labels')
   return labels.map { |l| l['name'] } unless labels.nil?
 
-  gh.labels_for_issue(repository_name, number).map(&:name)
+  gh.labels_for_issue(repository_name, issue_number).map(&:name)
 end
 
 def core_contributors
@@ -99,8 +99,4 @@ end
 
 def config
   hubbit_config.fetch(action_name, {})
-end
-
-def number
-  payload.dig('issue', 'number') || payload.dig('pull_request', 'number') || payload['number']
 end

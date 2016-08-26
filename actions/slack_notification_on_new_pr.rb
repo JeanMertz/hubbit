@@ -12,7 +12,7 @@ def trigger_if_true
 end
 
 def action
-  diff = gh.pull(repository_name, payload['number'], accept: 'application/vnd.github.v3.patch')
+  diff = gh.pull(repository_name, issue_number, accept: 'application/vnd.github.v3.patch')
   patches = GitDiffParser.parse(diff)
   pr_has_features = patches.find { |n| n.file.end_with? '.feature' }
 

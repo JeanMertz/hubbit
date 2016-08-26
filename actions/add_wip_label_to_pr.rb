@@ -19,11 +19,11 @@ end
 private
 
 def add_wip_label
-  gh.add_labels_to_an_issue(repository_name, payload['number'], ['wip'])
+  gh.add_labels_to_an_issue(repository_name, issue_number, ['wip'])
 end
 
 def mention_pr_owner
-  gh.add_comment(repository_name, payload['number'], comment)
+  gh.add_comment(repository_name, issue_number, comment)
 end
 
 def user

@@ -17,11 +17,17 @@ module Hubbit
       end
 
       def location
-        payload.fetch('repository', {})['full_name']
+        repo = payload.dig('repository', 'full_name')
+
+        issue_number ? "#{repo}##{issue_number}" : repo
+      end
+
+      def issue_number
+        payload['number'] || payload.dig('issue', 'number') || payload.dig('pull_request', 'number')
       end
 
       def self_event?
-        payload.fetch('sender', {})['login'] == ENV['GITHUB_SELF_NAME']
+        payload.dig('sender', 'login') == ENV['GITHUB_SELF_NAME']
       end
 
       def helpers
@@ -37,6 +43,12 @@ module Hubbit
 
         def repository_name
           payload['repository']['full_name']
+        end
+
+        def issue_number
+          payload['number'] ||
+            payload.dig('issue', 'number') ||
+            payload.dig('pull_request', 'number')
         end
 
         def services_team_name
@@ -60,7 +72,7 @@ module Hubbit
         end
 
         def pr_calculated_size
-          gh.pull_request_files(repository_name, payload['number']).inject(0) do |size, file|
+          gh.pull_request_files(repository_name, issue_number).inject(0) do |size, file|
             weight = configured_pr_size_weights
                      .map { |w| OpenStruct.new(w) }
                      .find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1

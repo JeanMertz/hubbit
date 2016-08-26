@@ -26,14 +26,14 @@ def trigger_if_true
 end
 
 def action
-  gh.add_comment(repository_name, payload['number'], comment)
+  gh.add_comment(repository_name, issue_number, comment)
   assign_contributors if config['assign_reviewers']
 end
 
 private
 
 def assign_contributors
-  gh.update_issue(repository_name, payload['number'], assignees: contributors)
+  gh.update_issue(repository_name, issue_number, assignees: contributors)
 end
 
 def opened?
@@ -57,7 +57,7 @@ def tagged_users_string
 end
 
 def file_names
-  @file_names ||= gh.pull_request_files(repository_name, payload['number']).map(&:filename)
+  @file_names ||= gh.pull_request_files(repository_name, issue_number).map(&:filename)
 end
 
 def committers
@@ -91,7 +91,7 @@ def organisation
 end
 
 def labels
-  @labels ||= gh.labels_for_issue(repository_name, payload['number']).map(&:name)
+  @labels ||= gh.labels_for_issue(repository_name, issue_number).map(&:name)
 end
 
 def max_reviewers

@@ -27,7 +27,7 @@ end
 # here.
 #
 def action
-  gh.add_labels_to_an_issue(repository_name, payload['number'], [issue_size_label])
+  gh.add_labels_to_an_issue(repository_name, issue_number, [issue_size_label])
 end
 
 #####

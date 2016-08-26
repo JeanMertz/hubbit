@@ -11,7 +11,7 @@ def trigger_if_true
 end
 
 def action
-  gh.add_labels_to_an_issue(repository_name, payload['number'], ['needs rebase'])
+  gh.add_labels_to_an_issue(repository_name, issue_number, ['needs rebase'])
 end
 
 private
@@ -29,7 +29,7 @@ end
 #
 def retrieve_mergeable_status
   5.times do
-    pr = gh.pull(repository_name, payload['number'])
+    pr = gh.pull(repository_name, issue_number)
 
     return pr.mergeable unless pr.mergeable.nil?
     sleep 2
@@ -43,5 +43,5 @@ def needs_rebase_label?
 end
 
 def labels
-  gh.labels_for_issue(repository_name, payload['number']).map(&:name)
+  gh.labels_for_issue(repository_name, issue_number).map(&:name)
 end

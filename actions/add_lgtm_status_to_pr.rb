@@ -52,5 +52,5 @@ def lgtm_label
 end
 
 def labels
-  gh.labels_for_issue(repository_name, payload['number']).map(&:name)
+  gh.labels_for_issue(repository_name, issue_number).map(&:name)
 end

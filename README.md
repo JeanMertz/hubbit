@@ -102,6 +102,8 @@ Several helper methods exist to use in an action:
 * `repository_name` – The GitHub repository name (if available) of the event
   (`blendle/frontend`).
 
+* `issue_number` – The GitHub issue or pull number (if available).
+
 * `services_team_name` – The GitHub team containing the "blendle-hubbit"
   account.
 

@@ -41,11 +41,11 @@ end
 def remove_existing_size_label
   return if pr_opened? || !current_size_label
 
-  gh.remove_label(repository_name, payload['number'], current_size_label.name)
+  gh.remove_label(repository_name, issue_number, current_size_label.name)
 end
 
 def add_size_label
-  gh.add_labels_to_an_issue(repository_name, payload['number'], [issue_size_label['name']])
+  gh.add_labels_to_an_issue(repository_name, issue_number, [issue_size_label['name']])
 end
 
 # helpers
@@ -60,7 +60,7 @@ def pr_size
   @pr_size ||= (
     weights = configured_size_weights.map { |w| OpenStruct.new(w) }
 
-    gh.pull_request_files(repository_name, payload['number']).inject(0) do |size, file|
+    gh.pull_request_files(repository_name, issue_number).inject(0) do |size, file|
       weight = weights.find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
 
       size + ((file.additions + file.deletions) * weight).floor
@@ -73,7 +73,7 @@ def current_size_label
 end
 
 def issue_labels
-  @issue_labels ||= gh.labels_for_issue(repository_name, payload['number'])
+  @issue_labels ||= gh.labels_for_issue(repository_name, issue_number)
 end
 
 def configured_size_labels

@@ -22,11 +22,11 @@ end
 private
 
 def close_pr
-  gh.close_pull_request(repository_name, payload['number'])
+  gh.close_pull_request(repository_name, issue_number)
 end
 
 def mention_pr_owner
-  gh.add_comment(repository_name, payload['number'], comment)
+  gh.add_comment(repository_name, issue_number, comment)
 end
 
 def user
