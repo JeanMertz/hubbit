@@ -1,4 +1,4 @@
-Feature: slack_notification_on_new_pr
+Feature: slack_notification_on_new_feature
 
   @vcr
   Scenario: Trigger action when a new PR is opened that contains Cucumber features
@@ -24,5 +24,5 @@ Feature: slack_notification_on_new_pr
       """
       https://github.com/blendle/test/pull/13
       """
-    And the action "slack_notification_on_new_pr" should have fired
+    And the action "slack_notification_on_new_feature" should have fired
     And the status code should be "204"
