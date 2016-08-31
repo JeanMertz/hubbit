@@ -37,7 +37,7 @@ module Hubbit
     end
 
     def debug
-      false
+      ENV['DEBUG']
     end
 
     def action
