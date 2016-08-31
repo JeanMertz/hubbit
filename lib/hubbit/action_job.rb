@@ -40,11 +40,11 @@ module Hubbit
     end
 
     def hubbit_config_logs(action, tag)
-      log("#{'hubbit_config:'.rjust(14)} #{action.hubbit_config}", tag: tag)
+      log("#{'hubbit_config:'.rjust(14)} #{action.hubbit_config.to_json}", tag: tag)
     end
 
     def event_payload_logs(source, tag)
-      log("#{'payload:'.rjust(14)} #{source.payload}", tag: tag, level: :error)
+      log("#{'payload:'.rjust(14)} #{source.payload.to_json}", tag: tag, level: :error)
     end
 
     def octokit_logs(exception, tag)
