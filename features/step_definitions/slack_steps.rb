@@ -7,7 +7,7 @@ end
 
 Then(/^the slack notification containing body "([^"]*)" has( not)? fired in "([^"]*)"$/) do |body, negate, channel| # rubocop:disable Metrics/LineLength
   if negate
-    assert !SLACK_POSTS["##{channel}"].include?(body)
+    assert !SLACK_POSTS["##{channel}"].to_s.include?(body)
   else
     assert SLACK_POSTS.keys.include?("##{channel}")
     assert SLACK_POSTS["##{channel}"].include?(body)
