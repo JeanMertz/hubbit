@@ -20,7 +20,7 @@
 #       - bartsimpson
 
 def default_comment_styles
-  %W(lgtm :shipit: \u{1F44D})
+  %W(lgtm :shipit: \u{1F44D} :+1:)
 end
 
 def trigger_if_event
