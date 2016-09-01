@@ -8,7 +8,7 @@ http_interactions:
       string: ''
     headers:
       Accept: application/vnd.github.v3.patch
-      User-Agent: Octokit Ruby Gem 4.1.1
+      User-Agent: "<User-Agent>"
       Content-Type: application/json
       Authorization: token <OCTOKIT_ACCESS_TOKEN>
       Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
@@ -30,7 +30,7 @@ http_interactions:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
       Etag: "<Etag>"
-      Last-Modified: Mon, 30 May 2016 09:44:00 GMT
+      Last-Modified: Wed, 24 Aug 2016 06:01:15 GMT
       X-Oauth-Scopes: gist, repo, user
       X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; param=patch
@@ -86,5 +86,5 @@ http_interactions:
         +    When some action by the actor
         +    Then some testable outcome is achieved
     http_version: 
-  recorded_at: Mon, 30 May 2016 10:14:41 GMT
+  recorded_at: Wed, 31 Aug 2016 14:34:00 GMT
 recorded_with: VCR 2.9.3
