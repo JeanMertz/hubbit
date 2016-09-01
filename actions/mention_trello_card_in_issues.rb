@@ -10,7 +10,8 @@ def trigger_if_event
      trello.update_comment
      trello.update_card
      trello.create_check_item
-     trello.update_check_item)
+     trello.update_check_item
+     trello.add_attachment_to_card)
 end
 
 def trigger_if_true
@@ -60,7 +61,8 @@ end
 
 def card_text
   d = payload.dig('action', 'data')
-  d['text'] || d.dig('checkItem', 'name') || d.dig('card', 'desc') || d.dig('action', 'text') || ''
+  d['text'] || d.dig('checkItem', 'name') || d.dig('card', 'desc') || d.dig('action', 'text') ||
+    d.dig('attachment', 'url') || ''
 end
 
 def card_link

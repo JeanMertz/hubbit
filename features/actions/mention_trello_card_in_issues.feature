@@ -232,3 +232,31 @@ Feature: mention_trello_card_in_issues
       """
     Then the action "mention_trello_card_in_issues" should have fired
     And the status code should be "204"
+
+  @vcr
+  Scenario: Works when adding a GitHub attachment
+    When the "trello" event "add_attachment_to_card" is triggered:
+      """json
+      {
+        "action": {
+          "data": {
+            "board": {
+              "shortLink": "toTUaPXD",
+              "name": "test"
+            },
+            "card": {
+              "shortLink": "Wl0uuQPS",
+              "name": "hello!"
+            },
+            "attachment": {
+              "url": "https://github.com/blendle/test/issues/9",
+              "name": "https://github.com/blendle/test/issues/9",
+              "id": "57c74f502785a3ed66e220f5"
+            }
+          },
+          "type": "addAttachmentToCard"
+        }
+      }
+      """
+    Then the action "mention_trello_card_in_issues" should have fired
+    And the status code should be "204"
