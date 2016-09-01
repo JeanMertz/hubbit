@@ -20,3 +20,6 @@ Style/MultilineOperationIndentation:
 
 Style/MultilineMethodCallIndentation:
   EnforcedStyle: indented
+
+Style/AsciiComments:
+  Enabled: false
