@@ -91,7 +91,7 @@ def organisation
 end
 
 def labels
-  @labels ||= gh.labels_for_issue(repository_name, issue_number).map(&:name)
+  @labels ||= gh.labels_for_issue(repository_name, issue_number).map(&:name).map(&:downcase)
 end
 
 def max_reviewers
