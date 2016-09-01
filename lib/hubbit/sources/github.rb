@@ -74,8 +74,8 @@ module Hubbit
         def pr_calculated_size
           gh.pull_request_files(repository_name, issue_number).inject(0) do |size, file|
             weight = configured_pr_size_weights
-                     .map { |w| OpenStruct.new(w) }
-                     .find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
+              .map { |w| OpenStruct.new(w) }
+              .find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
 
             size + ((file.additions + file.deletions) * weight).floor
           end

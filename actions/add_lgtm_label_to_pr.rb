@@ -20,7 +20,12 @@
 #       - bartsimpson
 
 def default_comment_styles
-  %W(lgtm :shipit: \u{1F44D} :+1:)
+  %w(nice :shipit: lgtm :+1:) + default_emojis
+end
+
+# TODO: make custom-emojis in config work as expected
+def default_emojis
+  %w(👍 🎉 💃 🎉 🚢)
 end
 
 def trigger_if_event
@@ -62,7 +67,7 @@ def lgtm_label
 end
 
 def lgtm_comment_styles
-  config['types'] || default_comment_styles
+  comment_to_words((config['types'] || default_comment_styles).join(' '))
 end
 
 def lgtm_users
@@ -71,9 +76,22 @@ def lgtm_users
 end
 
 def lgtm_comments
-  @comments ||= gh.issue_comments(repository_name, issue_number)
-                  .select { |comment| lgtm_comment_styles.include?(comment[:body].strip) }
-                  .uniq { |comment| comment[:user][:login] }
+  @comments ||= gh
+    .issue_comments(repository_name, issue_number)
+    .select { |comment| (comment_to_words(comment[:body]) - lgtm_comment_styles).empty? }
+    .uniq { |comment| comment[:user][:login] }
+end
+
+def words_regexp
+  Regexp.new("[^a-z0-9:\+\s-_#{Regexp.escape(default_emojis.join)}]")
+end
+
+def comment_to_words(comment)
+  comment
+    .downcase
+    .gsub(words_regexp, '')
+    .strip
+    .split(/\s+/)
 end
 
 def lgtm_reactions

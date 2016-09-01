@@ -40,11 +40,11 @@ end
 
 Then('for each action, a feature file exists') do
   actions = Dir['actions/*.rb']
-            .map { |p| File.basename(p, '.rb') }
-            .reject { |p| p == '_example_action' }
+    .map { |p| File.basename(p, '.rb') }
+    .reject { |p| p == '_example_action' }
 
   features = Dir['features/actions/*.feature']
-             .map { |p| File.basename(p, '.feature') }
+    .map { |p| File.basename(p, '.feature') }
 
   assert_equal actions.sort, features.sort
 end

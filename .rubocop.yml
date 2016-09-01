@@ -17,3 +17,6 @@ Metrics/CyclomaticComplexity:
 
 Style/MultilineOperationIndentation:
   EnforcedStyle: indented
+
+Style/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
