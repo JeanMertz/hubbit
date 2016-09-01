@@ -25,8 +25,8 @@ end
 
 # TODO: make custom-emojis in config work as expected
 def default_emojis
-  # %w(👍 🎉 💃 🎉 🚢)
-  %W(\u{1F44D} \u{1F389} \u{1F483} \u{1F389} \u{1F6A2})
+  # %w(👍 🎉 💃 🚢)
+  %W(\u{1F44D} \u{1F389} \u{1F483} \u{1F6A2})
 end
 
 def trigger_if_event
