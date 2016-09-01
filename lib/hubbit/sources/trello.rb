@@ -15,6 +15,12 @@ module Hubbit
         'trello'
       end
 
+      def location
+        type = payload.dig('action', 'data', 'card') ? 'card' : 'board'
+
+        "https://trello.com/#{type[0]}/#{payload.dig('action', 'data', type, 'shortLink')}"
+      end
+
       def self_event?
         payload.dig('action', 'idMemberCreator') == ENV['TRELLO_SELF_ID']
       end
