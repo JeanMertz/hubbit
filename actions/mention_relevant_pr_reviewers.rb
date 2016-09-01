@@ -7,14 +7,14 @@
 # Options:
 #
 #   * `max_reviewers` - the maximum number of reviewers that should be mentioned
-#                       (default: 4)
+#                       (default: 3)
 #   * `assign_reviewers` - whether reviewers should be "assigned" to a pull
 #                          request (default: false)
 #
 # Example:
 #
 #   mention_relevant_pr_reviewers:
-#     max_reviewers: 3
+#     max_reviewers: 2
 #     assign_reviewers: true
 
 def trigger_if_event
@@ -95,7 +95,7 @@ def labels
 end
 
 def max_reviewers
-  (config['max_reviewers'] || 4).to_i
+  (config['max_reviewers'] || 3).to_i
 end
 
 def config
