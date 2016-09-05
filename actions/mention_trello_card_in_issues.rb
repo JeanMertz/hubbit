@@ -10,6 +10,19 @@
 # commenting in repositories that don't want this integration.
 #
 # TODO: support multiple Github links in a single text object
+#
+# Options:
+#
+#   * `types` - array of issue types (`pull` and/or `issue`) to support
+#               (default: both)
+#
+# Example:
+#
+# mention_trello_card_in_issues:
+#   types:
+#   - pull
+#   - issue
+#
 
 def trigger_if_event
   %w(trello.comment_card
@@ -21,7 +34,10 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  gh_link.present? && !trello_card_mentioned?
+  gh_link.present? &&
+    repository_contains_hubbit_config? &&
+    issue_type_allowed? &&
+    !trello_card_mentioned?
 end
 
 def action
@@ -49,6 +65,16 @@ rescue Octokit::NotFound
   true
 end
 
+def repository_contains_hubbit_config?
+  !github_hubbit_config.nil?
+end
+
+def issue_type_allowed?
+  return true unless (types = github_hubbit_config['types'])
+
+  types.to_a.include?(issue_type)
+end
+
 def gh_link
   card_text[%r{https://github.com/[^/]+/[^/]+/(?:pull|issues)/\d+}]
 end
@@ -61,8 +87,12 @@ def issue_id
   gh_link[/(\d+)$/, 1]
 end
 
+def issue_type
+  gh_link[/(pull|issues)/, 1]
+end
+
 def issue_or_pr
-  gh_link[/(pull|issues)/, 1] == 'pull' ? 'PR' : 'issue'
+  issue_type == 'pull' ? 'PR' : 'issue'
 end
 
 def card_text
@@ -85,4 +115,15 @@ end
 
 def board_name
   payload.dig('action', 'data', 'board', 'name')
+end
+
+def github_hubbit_config
+  @github_hubbit_config ||= (
+    content = gh.contents(repository_name, path: '.hubbit.yml')
+    content = Base64.decode64(content.content)
+    content = YAML.load(content) || {}
+    content['mention_trello_card_in_issues'] || {}
+  )
+rescue
+  nil
 end
