@@ -1,7 +1,13 @@
 # frozen_string_literal: true
 
+# mention_trello_card_in_issues
+#
 # When a GitHub link to an issue or pull is posted in a Trello card, add a
 # comment on that issue/pull with a link to the relevant card.
+#
+# The repository of the issue or pull is **required** to have a `.hubbit.yml`
+# config file. If one is missing, no comment is made. This prevents Hubbit from
+# commenting in repositories that don't want this integration.
 #
 # TODO: support multiple Github links in a single text object
 

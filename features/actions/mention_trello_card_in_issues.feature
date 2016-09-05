@@ -260,3 +260,29 @@ Feature: mention_trello_card_in_issues
       """
     Then the action "mention_trello_card_in_issues" should have fired
     And the status code should be "204"
+
+  @vcr
+  Scenario: Skips action when no Hubbit configuration exists in GitHub repository
+    Given the Hubbit config file does not exist
+    When the "trello" event "comment_card" is triggered:
+      """json
+      {
+        "action": {
+          "idMemberCreator": "547e24f41d79a45fd2e57cfa",
+          "data": {
+            "board": {
+              "shortLink": "toTUaPXD",
+              "name": "test"
+            },
+            "card": {
+              "shortLink": "Wl0uuQPS",
+              "name": "hello!"
+            },
+            "text": "see implementation at: https://github.com/blendle/test/pull/12."
+          },
+          "type": "commentCard"
+        }
+      }
+      """
+    Then the action "mention_trello_card_in_issues" should not have fired
+    And the status code should be "204"
