@@ -70,9 +70,7 @@ def repository_contains_hubbit_config?
 end
 
 def issue_type_allowed?
-  return true unless (types = github_hubbit_config['types'])
-
-  types.to_a.include?(issue_type)
+  types.empty? || types.include?(issue_type)
 end
 
 def gh_link
@@ -115,6 +113,10 @@ end
 
 def board_name
   payload.dig('action', 'data', 'board', 'name')
+end
+
+def types
+  github_hubbit_config.fetch('types', [])
 end
 
 def github_hubbit_config
