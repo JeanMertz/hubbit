@@ -1,0 +1,60 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?cards_limit=1&idBoards&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: "<User-Agent>"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: "<X-Trello-Version>"
+      X-Trello-Environment: Production
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      Access-Control-Allow-Headers: Authorization, Accept, Content-Type
+      X-Server-Time: "<X-Server-Time>"
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '198'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Connection: keep-alive
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+
+          ]
+        }
+    http_version: 
+  recorded_at: Mon, 05 Sep 2016 21:10:13 GMT
+recorded_with: VCR 2.9.3

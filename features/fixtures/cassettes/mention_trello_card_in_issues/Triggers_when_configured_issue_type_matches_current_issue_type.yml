@@ -1,0 +1,377 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?cards_limit=1&idBoards&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: "<User-Agent>"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: "<X-Trello-Version>"
+      X-Trello-Environment: Production
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      Access-Control-Allow-Headers: Authorization, Accept, Content-Type
+      X-Server-Time: "<X-Server-Time>"
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '198'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Connection: keep-alive
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+
+          ]
+        }
+    http_version: 
+  recorded_at: Mon, 05 Sep 2016 21:09:37 GMT
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/issues/12
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: "<User-Agent>"
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Transfer-Encoding: chunked
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      Last-Modified: Mon, 05 Sep 2016 21:04:53 GMT
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: repo
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "url": "https://api.github.com/repos/blendle/test/issues/12",
+          "repository_url": "https://api.github.com/repos/blendle/test",
+          "labels_url": "https://api.github.com/repos/blendle/test/issues/12/labels{/name}",
+          "comments_url": "https://api.github.com/repos/blendle/test/issues/12/comments",
+          "events_url": "https://api.github.com/repos/blendle/test/issues/12/events",
+          "html_url": "https://github.com/blendle/test/pull/12",
+          "id": 153986453,
+          "number": 12,
+          "title": "add single feature",
+          "user": {
+            "login": "JeanMertz",
+            "id": 383250,
+            "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/JeanMertz",
+            "html_url": "https://github.com/JeanMertz",
+            "followers_url": "https://api.github.com/users/JeanMertz/followers",
+            "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
+            "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
+            "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
+            "repos_url": "https://api.github.com/users/JeanMertz/repos",
+            "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
+            "type": "User",
+            "site_admin": false
+          },
+          "labels": [
+            {
+              "url": "https://api.github.com/repos/blendle/test/labels/size/M",
+              "name": "size/M",
+              "color": "EAB000"
+            },
+            {
+              "url": "https://api.github.com/repos/blendle/test/labels/stale",
+              "name": "stale",
+              "color": "AFAFAF"
+            }
+          ],
+          "state": "open",
+          "locked": false,
+          "assignee": null,
+          "assignees": [
+
+          ],
+          "milestone": null,
+          "comments": 0,
+          "created_at": "2016-05-10T11:43:48Z",
+          "updated_at": "2016-09-05T21:04:53Z",
+          "closed_at": null,
+          "pull_request": {
+            "url": "https://api.github.com/repos/blendle/test/pulls/12",
+            "html_url": "https://github.com/blendle/test/pull/12",
+            "diff_url": "https://github.com/blendle/test/pull/12.diff",
+            "patch_url": "https://github.com/blendle/test/pull/12.patch"
+          },
+          "body": "test file, nothing fancy",
+          "closed_by": {
+            "login": "blendle-hubbit-test",
+            "id": 15342207,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15342207?v=3",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/blendle-hubbit-test",
+            "html_url": "https://github.com/blendle-hubbit-test",
+            "followers_url": "https://api.github.com/users/blendle-hubbit-test/followers",
+            "following_url": "https://api.github.com/users/blendle-hubbit-test/following{/other_user}",
+            "gists_url": "https://api.github.com/users/blendle-hubbit-test/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/blendle-hubbit-test/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/blendle-hubbit-test/subscriptions",
+            "organizations_url": "https://api.github.com/users/blendle-hubbit-test/orgs",
+            "repos_url": "https://api.github.com/users/blendle-hubbit-test/repos",
+            "events_url": "https://api.github.com/users/blendle-hubbit-test/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/blendle-hubbit-test/received_events",
+            "type": "User",
+            "site_admin": false
+          }
+        }
+    http_version: 
+  recorded_at: Mon, 05 Sep 2016 21:09:38 GMT
+- request:
+    method: get
+    uri: https://api.github.com/repos/blendle/test/issues/12/comments
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: "<User-Agent>"
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '4'
+      Status: 200 OK
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: repo
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        [
+
+        ]
+    http_version: 
+  recorded_at: Mon, 05 Sep 2016 21:09:38 GMT
+- request:
+    method: post
+    uri: https://api.github.com/repos/blendle/test/issues/12/comments
+    body:
+      encoding: UTF-8
+      string: '{"body":"This PR was just mentioned in the Trello card \"[hello!](https://trello.com/c/Wl0uuQPS)\"
+        on the [test](https://trello.com/b/toTUaPXD) board.\n"}'
+    headers:
+      Accept: application/vnd.github.v3+json
+      User-Agent: "<User-Agent>"
+      Content-Type: application/json
+      Authorization: token <OCTOKIT_ACCESS_TOKEN>
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Server: GitHub.com
+      Date: "<Date>"
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '1611'
+      Status: 201 Created
+      X-Ratelimit-Limit: "<X-Ratelimit-Limit>"
+      X-Ratelimit-Remaining: "<X-Ratelimit-Remaining>"
+      X-Ratelimit-Reset: "<X-Ratelimit-Reset>"
+      Cache-Control: private, max-age=60, s-maxage=60
+      Vary:
+      - Accept, Authorization, Cookie, X-GitHub-OTP
+      - Accept-Encoding
+      Etag: "<Etag>"
+      X-Oauth-Scopes: gist, repo, user
+      X-Accepted-Oauth-Scopes: repo
+      Location: https://api.github.com/repos/blendle/test/issues/comments/244811629
+      X-Github-Media-Type: github.v3; format=json
+      Access-Control-Expose-Headers: ETag, Link, X-GitHub-OTP, X-RateLimit-Limit,
+        X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes,
+        X-Poll-Interval
+      Access-Control-Allow-Origin: "*"
+      Content-Security-Policy: default-src 'none'
+      Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: deny
+      X-Xss-Protection: 1; mode=block
+      X-Served-By: "<X-Served-By>"
+      X-Github-Request-Id: "<X-Github-Request-Id>"
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "url": "https://api.github.com/repos/blendle/test/issues/comments/244811629",
+          "html_url": "https://github.com/blendle/test/pull/12#issuecomment-244811629",
+          "issue_url": "https://api.github.com/repos/blendle/test/issues/12",
+          "id": 244811629,
+          "user": {
+            "login": "blendle-hubbit-test",
+            "id": 15342207,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15342207?v=3",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/blendle-hubbit-test",
+            "html_url": "https://github.com/blendle-hubbit-test",
+            "followers_url": "https://api.github.com/users/blendle-hubbit-test/followers",
+            "following_url": "https://api.github.com/users/blendle-hubbit-test/following{/other_user}",
+            "gists_url": "https://api.github.com/users/blendle-hubbit-test/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/blendle-hubbit-test/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/blendle-hubbit-test/subscriptions",
+            "organizations_url": "https://api.github.com/users/blendle-hubbit-test/orgs",
+            "repos_url": "https://api.github.com/users/blendle-hubbit-test/repos",
+            "events_url": "https://api.github.com/users/blendle-hubbit-test/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/blendle-hubbit-test/received_events",
+            "type": "User",
+            "site_admin": false
+          },
+          "created_at": "2016-09-05T21:09:39Z",
+          "updated_at": "2016-09-05T21:09:39Z",
+          "body": "This PR was just mentioned in the Trello card \"[hello!](https://trello.com/c/Wl0uuQPS)\" on the [test](https://trello.com/b/toTUaPXD) board.\n"
+        }
+    http_version: 
+  recorded_at: Mon, 05 Sep 2016 21:09:39 GMT
+- request:
+    method: get
+    uri: https://api.trello.com/1/search/?cards_limit=1&idBoards&key=ed1b5eeb784d6ab0f213ac9135f747f3&modelTypes=cards&query=.hubbit.yml&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept: "*/*; q=0.5, application/xml"
+      Accept-Encoding: gzip, deflate
+      User-Agent: "<User-Agent>"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=15768000
+      X-Xss-Protection: 1; mode=block
+      X-Frame-Options: DENY
+      X-Trello-Version: "<X-Trello-Version>"
+      X-Trello-Environment: Production
+      Access-Control-Allow-Origin: "*"
+      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      Access-Control-Allow-Headers: Authorization, Accept, Content-Type
+      X-Server-Time: "<X-Server-Time>"
+      Expires: Thu, 01 Jan 1970 00:00:00
+      Content-Type: application/json; charset=utf-8
+      Content-Length: '198'
+      Etag: "<Etag>"
+      Vary: Accept-Encoding
+      Date: "<Date>"
+      Connection: keep-alive
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "options": {
+            "terms": [
+              {
+                "text": ".hubbit.yml"
+              }
+            ],
+            "modifiers": [
+
+            ],
+            "modelTypes": [
+              "cards"
+            ],
+            "partial": false
+          },
+          "cards": [
+
+          ]
+        }
+    http_version: 
+  recorded_at: Mon, 05 Sep 2016 21:09:39 GMT
+recorded_with: VCR 2.9.3

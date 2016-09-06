@@ -20,3 +20,11 @@ Thoughts and ideas to be implemented by _someone_ (feel free to create a PR!).
 
 - [ ] post new project cucumber Features to configurable channel when a PR is
   merged that contains new/updated scenarios.
+
+- [ ] decouple action file names to config names. Instead, have an array of
+      names that can be used in config files, allowing legacy names to stick
+      around.
+
+      example: `mention_trello_card_in_issues` becomes
+      `mention_trello_card_in_issue_or_pull`, the file name can be renamed, and
+      the file itself makes sure both names still work.
