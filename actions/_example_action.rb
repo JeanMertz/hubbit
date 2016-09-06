@@ -8,12 +8,11 @@
 #
 # see: https://developer.github.com/webhooks/#events
 #
-
 def trigger_if_event
   'github.pull_request'
 end
 
-# General method to prevent runing the action if the method returns false.
+# General method to prevent running the action if the method returns false.
 #
 # Trigger returns true by default if left undefined.
 #
