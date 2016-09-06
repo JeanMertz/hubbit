@@ -2,10 +2,10 @@
 
 # slack_notification_on_issue_or_pull_event
 #
-# Send a notification to configured Slack channels when a PR is opened.
+# Send a notification to configured Slack channels when an event is triggered.
 #
 # To use this action, add the proper configuration to a repository, for Hubbit
-# to know where to post the notification.
+# to know on which event to act, and where to post the notification.
 #
 # Options:
 #
@@ -19,8 +19,14 @@
 #                          both.
 #                          (default: both)
 #
-#   * `channels[].events` - Array of events (`opened` and/or `closed`).
+#   * `channels[].events` - Array of events (`opened`, `closed`, `labeled`).
 #                          (default: opened)
+#
+#                           If an event has extra configuration options, this
+#                           should be an array of hashes, with `name` for the
+#                           event name, and any extra event-specific options
+#                           like a `labels` array for the `labeled` event. See
+#                           example below.
 #
 # Example:
 #
@@ -35,7 +41,13 @@
 #     types:
 #     - pull
 #   - name: developers
-#
+#   - name: android
+#     types:
+#     - issue
+#     events:
+#     - name: labeled
+#       labels:
+#       - critical
 
 def trigger_if_event
   %w(github.pull_request github.issues)
@@ -66,19 +78,40 @@ def trigger_channel_on_current_type?(channel)
 end
 
 def trigger_channel_on_current_event?(channel)
-  return true if channel['events'].to_a.empty? && payload['action'] == 'opened'
+  return true if events(channel).empty? && payload['action'] == 'opened'
 
-  channel['events'].include?(payload['action'])
+  events(channel).include?(payload['action']) && event_options_match?(channel)
+end
+
+def event_options_match?(channel)
+  return true unless channel['events'].respond_to?(:keys)
+  return true if channel['events'].keys == ['name']
+
+  case payload['action']
+  when 'labeled'
+    event_options(channel).fetch('labels', {}).include?(payload['label']['name'])
+  else
+    true
+  end
 end
 
 def message
-  "#{actor_name} just #{payload['action']} #{issue_or_pull} [#{issue_id}](#{url}): _#{title}_"
+  "#{actor_name} just #{action_message} #{issue_or_pull} [#{issue_id}](#{url}): _#{title}_"
 end
 
 def actor_name
   @actor_name ||= begin
     user = gh.user(payload['sender']['login'])
     user.name || user.login
+  end
+end
+
+def action_message
+  case payload['action']
+  when 'labeled'
+    "added label \`#{payload['label']['name']}\` to"
+  else
+    payload['action']
   end
 end
 
@@ -104,6 +137,14 @@ end
 
 def channels
   config.fetch('channels', [])
+end
+
+def events(channel)
+  channel['events'].to_a.map { |e| e.respond_to?(:keys) ? e['name'] : e }
+end
+
+def event_options(channel)
+  channel['events'].to_a.find { |e| e.respond_to?(:keys) && e['name'] == payload['action'] } || {}
 end
 
 def config
