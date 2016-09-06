@@ -18,6 +18,7 @@
 #       - 'hit it!'
 #     core-contributors:
 #       - bartsimpson
+#
 
 def default_comment_styles
   %w(nice :shipit: lgtm :+1:) + default_emojis
