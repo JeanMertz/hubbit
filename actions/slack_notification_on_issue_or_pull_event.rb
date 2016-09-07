@@ -84,8 +84,7 @@ def trigger_channel_on_current_event?(channel)
 end
 
 def event_options_match?(channel)
-  return true unless channel['events'].respond_to?(:keys)
-  return true if channel['events'].keys == ['name']
+  return true if event_options(channel).empty? || event_options(channel).keys == ['name']
 
   case payload['action']
   when 'labeled'

@@ -144,3 +144,38 @@ Feature: slack_notification_on_issue_or_pull_event
     And the slack notification containing body "BartSimpson just added label `priority`" has fired in "jean-test"
     And the action "slack_notification_on_issue_or_pull_event" should have fired
     And the status code should be "204"
+
+  Scenario: Skip when label does not match
+    Given the Hubbit config file contains:
+      """yml
+      slack_notification_on_issue_or_pull_event:
+        channels:
+        - name: jean-test
+          types:
+          - issue
+          events:
+          - name: labeled
+            labels:
+            - priority
+      """
+    When the "github" event "issues" is triggered:
+      """json
+      {
+        "action": "labeled",
+        "number": 13,
+        "issue": {
+          "html_url": "https://github.com/blendle/test/issues/11"
+        },
+        "label": {
+          "name": "not-important"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    And the action "slack_notification_on_issue_or_pull_event" should not have fired
+    And the status code should be "204"
