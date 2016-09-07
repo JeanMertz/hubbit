@@ -106,7 +106,9 @@ def labels
   labels = payload.dig('issue', 'labels')
   return labels.map { |l| l['name'] } unless labels.nil?
 
-  gh.labels_for_issue(repository_name, issue_number).map(&:name)
+  retriable(on: Octokit::NotFound) do
+    gh.labels_for_issue(repository_name, issue_number).map(&:name)
+  end
 end
 
 def core_contributors

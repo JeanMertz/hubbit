@@ -100,6 +100,7 @@ GEM
       http-cookie (>= 1.0.2, < 2.0)
       mime-types (>= 1.16, < 3.0)
       netrc (~> 0.7)
+    retriable (2.1.0)
     rubocop (0.39.0)
       parser (>= 2.3.0.7, < 3.0)
       powerpack (~> 0.1)
@@ -157,6 +158,7 @@ DEPENDENCIES
   rack
   rack-test
   rash-shell
+  retriable
   rubocop
   ruby-trello
   slack-notifier

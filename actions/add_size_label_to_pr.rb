@@ -60,10 +60,12 @@ def pr_size
   @pr_size ||= (
     weights = configured_size_weights.map { |w| OpenStruct.new(w) }
 
-    gh.pull_request_files(repository_name, issue_number).inject(0) do |size, file|
-      weight = weights.find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
+    retriable(on: Octokit::NotFound) do
+      gh.pull_request_files(repository_name, issue_number).inject(0) do |size, file|
+        weight = weights.find { |w| File.fnmatch?(w.pattern, file.filename) }&.weight || 1
 
-      size + ((file.additions + file.deletions) * weight).floor
+        size + ((file.additions + file.deletions) * weight).floor
+      end
     end
   )
 end
