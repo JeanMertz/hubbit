@@ -91,7 +91,9 @@ def organisation
 end
 
 def labels
-  @labels ||= gh.labels_for_issue(repository_name, issue_number).map(&:name).map(&:downcase)
+  @labels ||= retriable(on: Octokit::NotFound) do
+    gh.labels_for_issue(repository_name, issue_number).map(&:name).map(&:downcase)
+  end
 end
 
 def max_reviewers
