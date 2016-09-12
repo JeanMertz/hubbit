@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
       - name: hubbit
-        image: quay.io/blendle/hubbit:latest
+        image: quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT
         imagePullPolicy: Always
         env:
         - name: APP_NAME
@@ -58,7 +58,7 @@ spec:
             path: /health
             port: 80
       - name: hubbit-cron
-        image: quay.io/blendle/hubbit-cron:latest
+        image: quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT
         imagePullPolicy: Always
         env:
         - name: APP_NAME
@@ -67,10 +67,7 @@ spec:
           value: cron
         - name: TZ
           value: CET
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 80
+
 ---
 apiVersion: v1
 kind: Service
@@ -89,7 +86,7 @@ apiVersion: extensions/v1beta1
 metadata:
   name: hubbit
   annotations:
-    kubernetes.io/ingress.allowHTTP: "true"
+    kubernetes.io/ingress.allow-http: "true"
 spec:
   backend:
     serviceName: hubbit

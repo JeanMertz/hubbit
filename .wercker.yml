@@ -65,11 +65,15 @@ build:
 
 deploy:
   steps:
-  - script:
-    name: verify quay.io tags
-    code: |
-      curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit/tag/$WERCKER_GIT_COMMIT/images || fail "missing image: quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT"
-      curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit-cron/tag/$WERCKER_GIT_COMMIT/images || fail "missing image: quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT"
+  - blendle/verify-quay-tag:
+    token: $QUAY_API_TOKEN
+    repository: blendle/hubbit
+    tag: $WERCKER_GIT_COMMIT
+
+  - blendle/verify-quay-tag:
+    token: $QUAY_API_TOKEN
+    repository: blendle/hubbit-cron
+    tag: $WERCKER_GIT_COMMIT
 
   - script:
     name: install expenv
@@ -95,7 +99,7 @@ deploy:
   - script:
     name: parse kubernetes configuration
     code: |
-      cat config/kubernetes/resources.yml > kubernetes.yml
+      cp config/kubernetes/resources.yml kubernetes.yml
       expenv -i -f kubernetes.yml
 
   - kubectl:
