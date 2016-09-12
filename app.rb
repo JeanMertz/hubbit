@@ -24,6 +24,7 @@ require 'sucker_punch'
 require 'rack/utils'
 require 'webmachine'
 require 'webmachine/adapters/rack'
+require 'hubbit/resources/health'
 require 'hubbit/resources/events'
 
 # :no-doc:
@@ -57,6 +58,7 @@ module Hubbit
 
   App = Webmachine::Application.new do |app|
     app.routes do
+      add %w(health), HealthResource
       add %w(events container), ContainerEventsResource
       add %w(events cron), CronEventsResource
       add %w(events generic), GenericEventsResource
