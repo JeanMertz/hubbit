@@ -51,6 +51,7 @@ build:
     working-dir: /app
     tag: $WERCKER_GIT_COMMIT
     cmd: bundle exec puma -t 4:8 -w 3 --preload -p 80
+    disable-sync: true
     ports: "80"
   - internal/docker-push:
     username: blendle+wercker
@@ -58,6 +59,7 @@ build:
     repository: quay.io/blendle/hubbit-cron
     registry: https://quay.io
     working-dir: /app
+    disable-sync: true
     tag: $WERCKER_GIT_COMMIT
     cmd: ./config/start-cron.sh
 
@@ -68,32 +70,38 @@ deploy:
     code: |
       curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit/tag/$WERCKER_GIT_COMMIT/images || fail "missing image: quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT"
       curl -fso /dev/null -H "Authorization: Bearer $QUAY_API_TOKEN" https://quay.io/api/v1/repository/blendle/hubbit-cron/tag/$WERCKER_GIT_COMMIT/images || fail "missing image: quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT"
+
   - script:
-    name: prepare kubectl
+    name: install expenv
     code: |
-      test -f $WERCKER_CACHE_DIR/kubectl-1.3.5 || curl -Lo $WERCKER_CACHE_DIR/kubectl-1.3.5 https://storage.googleapis.com/kubernetes-release/release/v1.3.5/bin/linux/amd64/kubectl
-      cp $WERCKER_CACHE_DIR/kubectl-1.3.5 /usr/local/bin/kubectl
-      chmod +x /usr/local/bin/kubectl
+      wget -qO- https://github.com/blang/expenv/releases/download/v1.2.0/expenv_amd64.tar.gz | tar -xzC /usr/bin/
+      chmod +x /usr/bin/expenv
 
-      echo -e "$KUBERNETES_CA_CERT" > /ca.pem
-      echo -e "$KUBERNETES_CLIENT_CERT" > /admin.pem
-      echo -e "$KUBERNETES_CLIENT_KEY" > /admin.key
+  - create-file:
+    filename: ca.pem
+    content: $KUBERNETES_CA_CERT
+    hide-from-log: true
 
-      kubectlGlobalArgs=""
-      kubectlGlobalArgs="$kubectlGlobalArgs --server=$KUBERNETES_ADDRESS"
-      kubectlGlobalArgs="$kubectlGlobalArgs --namespace=production"
-      kubectlGlobalArgs="$kubectlGlobalArgs --username=admin"
-      kubectlGlobalArgs="$kubectlGlobalArgs --password=$KUBERNETES_PASSWORD"
-      kubectlGlobalArgs="$kubectlGlobalArgs --client-certificate=/admin.pem"
-      kubectlGlobalArgs="$kubectlGlobalArgs --client-key=/admin.key"
-      kubectlGlobalArgs="$kubectlGlobalArgs --certificate-authority=/ca.pem"
-      export kubectlGlobalArgs
+  - create-file:
+    filename: admin.pem
+    content: $KUBERNETES_CLIENT_CERT
+    hide-from-log: true
+
+  - create-file:
+    filename: admin-key.pem
+    content: $KUBERNETES_CLIENT_KEY
+    hide-from-log: true
+
   - script:
-    name: deploy secrets
-    code: eval echo "\"$(cat config/kubernetes/secrets.tpl.yml)\"" | kubectl $kubectlGlobalArgs apply -f- --record --validate
-  - script:
-    name: deploy service
-    code: kubectl $kubectlGlobalArgs apply -f config/kubernetes/service.yml --record --validate
-  - script:
-    name: deploy replicaset
-    code: cat config/kubernetes/replicaset.yml | sed "s/\(quay.io\/blendle\/[^:]*\):.*\$/\1:$WERCKER_GIT_COMMIT/" | kubectl $kubectlGlobalArgs apply -f- --record --validate
+    name: parse kubernetes configuration
+    code: |
+      cat config/kubernetes/resources.yml > kubernetes.yml
+      expenv -i -f kubernetes.yml
+
+  - kubectl:
+    server: $KUBERNETES_ADDRESS
+    certificate-authority: ca.pem
+    client-certificate: admin.pem
+    client-key: admin-key.pem
+    raw_global_args: --namespace production
+    command: apply -f kubernetes.yml --record --validate
