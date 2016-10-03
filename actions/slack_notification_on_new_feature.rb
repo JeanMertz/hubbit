@@ -15,7 +15,7 @@ def action
   patches = GitDiffParser.parse(diff)
   pr_has_features = patches.find { |n| n.file.end_with? '.feature' }
 
-  slack.ping pr_url, channel: '#erik-test', icon_url: closed_icon_url if pr_has_features
+  slack.ping message, channel: '#proposals', icon_url: closed_icon_url if pr_has_features
 end
 
 private
@@ -32,6 +32,10 @@ end
 
 def pr_url
   payload['pull_request']['html_url']
+end
+
+def message
+  "#{pr.user.login}: #{pr.title} #{pr_url}"
 end
 
 def closed_icon_url
