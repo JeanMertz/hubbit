@@ -81,31 +81,17 @@ deploy:
       wget -qO- https://github.com/blang/expenv/releases/download/v1.2.0/expenv_amd64.tar.gz | tar -xzC /usr/bin/
       chmod +x /usr/bin/expenv
 
-  - create-file:
-    filename: ca.pem
-    content: $KUBERNETES_CA_CERT
-    hide-from-log: true
-
-  - create-file:
-    filename: admin.pem
-    content: $KUBERNETES_CLIENT_CERT
-    hide-from-log: true
-
-  - create-file:
-    filename: admin-key.pem
-    content: $KUBERNETES_CLIENT_KEY
-    hide-from-log: true
-
   - script:
     name: parse kubernetes configuration
     code: |
       cp config/kubernetes/resources.yml kubernetes.yml
       expenv -i -f kubernetes.yml
 
-  - kubectl:
+  - blendle/kubectl:
+    gcloud-key-json: $KUBERNETES_DEPLOY_AUTH
+    gke-cluster-name: blendle-default
+    gke-cluster-zone: europe-west1-d
+    gke-cluster-project: bnl-blendle
     server: $KUBERNETES_ADDRESS
-    certificate-authority: ca.pem
-    client-certificate: admin.pem
-    client-key: admin-key.pem
-    raw_global_args: --namespace production
+    raw_global_args: --namespace=$KUBERNETES_NAMESPACE
     command: apply -f kubernetes.yml --record --validate

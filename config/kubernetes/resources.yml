@@ -2,7 +2,7 @@
 apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
-  name: hubbit
+  name: bot
 spec:
   replicas: 1
   revisionHistoryLimit: 3
@@ -12,12 +12,12 @@ spec:
         app: hubbit
     spec:
       containers:
-      - name: hubbit
+      - name: bot
         image: quay.io/blendle/hubbit:$WERCKER_GIT_COMMIT
         imagePullPolicy: Always
         env:
         - name: APP_NAME
-          value: hubbit
+          value: "${APP_NAME}"
         - name: APP_COMPONENT
           value: bot
         - name: GITHUB_SELF_NAME
@@ -57,12 +57,12 @@ spec:
           httpGet:
             path: /health
             port: 80
-      - name: hubbit-cron
+      - name: cron
         image: quay.io/blendle/hubbit-cron:$WERCKER_GIT_COMMIT
         imagePullPolicy: Always
         env:
         - name: APP_NAME
-          value: hubbit
+          value: "${APP_NAME}"
         - name: APP_COMPONENT
           value: cron
         - name: TZ
@@ -72,7 +72,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: hubbit
+  name: bot
 spec:
   type: NodePort
   ports:
@@ -84,12 +84,12 @@ spec:
 kind: Ingress
 apiVersion: extensions/v1beta1
 metadata:
-  name: hubbit
+  name: bot
   annotations:
     kubernetes.io/ingress.allow-http: "true"
 spec:
   backend:
-    serviceName: hubbit
+    serviceName: bot
     servicePort: 80
   tls:
   - secretName: blendle.io

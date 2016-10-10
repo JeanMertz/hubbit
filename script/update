@@ -6,12 +6,7 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-# point to the correct Docker daemon
-if command -v docker-machine >/dev/null; then
-  eval `docker-machine env default --shell bash`
-fi
-
 bundle install
 
-source .environment.sh
+. ./.environment.sh
 wercker build --pipeline setup
