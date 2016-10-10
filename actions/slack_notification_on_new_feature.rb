@@ -27,7 +27,7 @@ def diff
 end
 
 def pr
-  @pr ||= gh.pull(repository_name, payload['pull_request']['html_url'][/\d$/])
+  @pr ||= gh.pull(repository_name, issue_number)
 end
 
 def pr_url

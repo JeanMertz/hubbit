@@ -86,10 +86,10 @@ http_interactions:
         +    When some action by the actor
         +    Then some testable outcome is achieved
     http_version: 
-  recorded_at: Wed, 31 Aug 2016 14:34:00 GMT
+  recorded_at: Mon, 10 Oct 2016 09:55:40 GMT
 - request:
     method: get
-    uri: https://api.github.com/repos/blendle/test/pulls/3
+    uri: https://api.github.com/repos/blendle/test/pulls/13
     body:
       encoding: US-ASCII
       string: ''
@@ -117,7 +117,7 @@ http_interactions:
       - Accept, Authorization, Cookie, X-GitHub-OTP
       - Accept-Encoding
       Etag: "<Etag>"
-      Last-Modified: Sun, 18 Sep 2016 21:58:48 GMT
+      Last-Modified: Wed, 24 Aug 2016 06:01:15 GMT
       X-Oauth-Scopes: gist, repo, user
       X-Accepted-Oauth-Scopes: ''
       X-Github-Media-Type: github.v3; format=json
@@ -136,55 +136,55 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "url": "https://api.github.com/repos/blendle/test/pulls/3",
-          "id": 48652093,
-          "html_url": "https://github.com/blendle/test/pull/3",
-          "diff_url": "https://github.com/blendle/test/pull/3.diff",
-          "patch_url": "https://github.com/blendle/test/pull/3.patch",
-          "issue_url": "https://api.github.com/repos/blendle/test/issues/3",
-          "number": 3,
-          "state": "closed",
+          "url": "https://api.github.com/repos/blendle/test/pulls/13",
+          "id": 71877330,
+          "html_url": "https://github.com/blendle/test/pull/13",
+          "diff_url": "https://github.com/blendle/test/pull/13.diff",
+          "patch_url": "https://github.com/blendle/test/pull/13.patch",
+          "issue_url": "https://api.github.com/repos/blendle/test/issues/13",
+          "number": 13,
+          "state": "open",
           "locked": false,
-          "title": "Update README.md",
+          "title": "Adds Cucumber test and Hello world command",
           "user": {
-            "login": "JeanMertz",
-            "id": 383250,
-            "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
+            "login": "eterps",
+            "id": 39518,
+            "avatar_url": "https://avatars.githubusercontent.com/u/39518?v=3",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/JeanMertz",
-            "html_url": "https://github.com/JeanMertz",
-            "followers_url": "https://api.github.com/users/JeanMertz/followers",
-            "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
-            "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
-            "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
-            "repos_url": "https://api.github.com/users/JeanMertz/repos",
-            "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
+            "url": "https://api.github.com/users/eterps",
+            "html_url": "https://github.com/eterps",
+            "followers_url": "https://api.github.com/users/eterps/followers",
+            "following_url": "https://api.github.com/users/eterps/following{/other_user}",
+            "gists_url": "https://api.github.com/users/eterps/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/eterps/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/eterps/subscriptions",
+            "organizations_url": "https://api.github.com/users/eterps/orgs",
+            "repos_url": "https://api.github.com/users/eterps/repos",
+            "events_url": "https://api.github.com/users/eterps/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/eterps/received_events",
             "type": "User",
             "site_admin": false
           },
-          "body": "",
-          "created_at": "2015-10-24T09:03:06Z",
-          "updated_at": "2015-10-28T22:54:45Z",
-          "closed_at": "2015-10-28T22:54:28Z",
-          "merged_at": "2015-10-28T22:54:27Z",
-          "merge_commit_sha": "6dca6371ce2da2f466c2d65e4c6fb793ef76a08b",
+          "body": "Hi there",
+          "created_at": "2016-05-30T09:43:25Z",
+          "updated_at": "2016-08-24T06:01:15Z",
+          "closed_at": null,
+          "merged_at": null,
+          "merge_commit_sha": "2f75e6ffe43902ef2870aa6df4507a53f57bee0f",
           "assignee": null,
           "assignees": [
 
           ],
           "milestone": null,
-          "commits_url": "https://api.github.com/repos/blendle/test/pulls/3/commits",
-          "review_comments_url": "https://api.github.com/repos/blendle/test/pulls/3/comments",
+          "commits_url": "https://api.github.com/repos/blendle/test/pulls/13/commits",
+          "review_comments_url": "https://api.github.com/repos/blendle/test/pulls/13/comments",
           "review_comment_url": "https://api.github.com/repos/blendle/test/pulls/comments{/number}",
-          "comments_url": "https://api.github.com/repos/blendle/test/issues/3/comments",
-          "statuses_url": "https://api.github.com/repos/blendle/test/statuses/798a87d7a1a750a085f93eb93d2dca4b7bf1cca6",
+          "comments_url": "https://api.github.com/repos/blendle/test/issues/13/comments",
+          "statuses_url": "https://api.github.com/repos/blendle/test/statuses/decb4a48f673036edd1fd13af0e622a1b1082189",
           "head": {
-            "label": "blendle:JeanMertz-patch-2",
-            "ref": "JeanMertz-patch-2",
-            "sha": "798a87d7a1a750a085f93eb93d2dca4b7bf1cca6",
+            "label": "blendle:feature/cucumber-test-and-hello-world",
+            "ref": "feature/cucumber-test-and-hello-world",
+            "sha": "decb4a48f673036edd1fd13af0e622a1b1082189",
             "user": {
               "login": "blendle",
               "id": 7072577,
@@ -296,7 +296,7 @@ http_interactions:
           "base": {
             "label": "blendle:master",
             "ref": "master",
-            "sha": "5cf083fda19d79b9524474f7e1d0b0a8df82bcca",
+            "sha": "2c8fea36362d3946fdfd0544e6380ab34d43afc3",
             "user": {
               "login": "blendle",
               "id": 7072577,
@@ -407,59 +407,41 @@ http_interactions:
           },
           "_links": {
             "self": {
-              "href": "https://api.github.com/repos/blendle/test/pulls/3"
+              "href": "https://api.github.com/repos/blendle/test/pulls/13"
             },
             "html": {
-              "href": "https://github.com/blendle/test/pull/3"
+              "href": "https://github.com/blendle/test/pull/13"
             },
             "issue": {
-              "href": "https://api.github.com/repos/blendle/test/issues/3"
+              "href": "https://api.github.com/repos/blendle/test/issues/13"
             },
             "comments": {
-              "href": "https://api.github.com/repos/blendle/test/issues/3/comments"
+              "href": "https://api.github.com/repos/blendle/test/issues/13/comments"
             },
             "review_comments": {
-              "href": "https://api.github.com/repos/blendle/test/pulls/3/comments"
+              "href": "https://api.github.com/repos/blendle/test/pulls/13/comments"
             },
             "review_comment": {
               "href": "https://api.github.com/repos/blendle/test/pulls/comments{/number}"
             },
             "commits": {
-              "href": "https://api.github.com/repos/blendle/test/pulls/3/commits"
+              "href": "https://api.github.com/repos/blendle/test/pulls/13/commits"
             },
             "statuses": {
-              "href": "https://api.github.com/repos/blendle/test/statuses/798a87d7a1a750a085f93eb93d2dca4b7bf1cca6"
+              "href": "https://api.github.com/repos/blendle/test/statuses/decb4a48f673036edd1fd13af0e622a1b1082189"
             }
           },
-          "merged": true,
-          "mergeable": null,
-          "mergeable_state": "unknown",
-          "merged_by": {
-            "login": "JeanMertz",
-            "id": 383250,
-            "avatar_url": "https://avatars.githubusercontent.com/u/383250?v=3",
-            "gravatar_id": "",
-            "url": "https://api.github.com/users/JeanMertz",
-            "html_url": "https://github.com/JeanMertz",
-            "followers_url": "https://api.github.com/users/JeanMertz/followers",
-            "following_url": "https://api.github.com/users/JeanMertz/following{/other_user}",
-            "gists_url": "https://api.github.com/users/JeanMertz/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/JeanMertz/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/JeanMertz/subscriptions",
-            "organizations_url": "https://api.github.com/users/JeanMertz/orgs",
-            "repos_url": "https://api.github.com/users/JeanMertz/repos",
-            "events_url": "https://api.github.com/users/JeanMertz/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/JeanMertz/received_events",
-            "type": "User",
-            "site_admin": false
-          },
-          "comments": 7,
+          "merged": false,
+          "mergeable": true,
+          "mergeable_state": "clean",
+          "merged_by": null,
+          "comments": 1,
           "review_comments": 0,
           "commits": 1,
-          "additions": 1,
-          "deletions": 1,
-          "changed_files": 1
+          "additions": 13,
+          "deletions": 0,
+          "changed_files": 2
         }
     http_version: 
-  recorded_at: Mon, 03 Oct 2016 09:11:16 GMT
+  recorded_at: Mon, 10 Oct 2016 09:55:40 GMT
 recorded_with: VCR 2.9.3
