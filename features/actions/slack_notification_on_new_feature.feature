@@ -22,7 +22,7 @@ Feature: slack_notification_on_new_feature
       """
     Then the following slack notification has fired in "proposals":
       """
-      JeanMertz: Update README.md https://github.com/blendle/test/pull/13
+      eterps: Adds Cucumber test and Hello world command https://github.com/blendle/test/pull/13
       """
     And the action "slack_notification_on_new_feature" should have fired
     And the status code should be "204"
