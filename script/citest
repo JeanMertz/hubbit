@@ -5,12 +5,7 @@
 
 set -e
 
-# Requires the correct environment
-if command -v docker-machine >/dev/null; then
-  eval `docker-machine env default --shell bash`
-fi
-
-source .environment.sh
-export X_CUCUMBER_EXTRA_ARGS="$@"
+. ./.environment.sh
+export X_CUCUMBER_EXTRA_ARGS=$*
 wercker build --pipeline setup
 wercker build --pipeline test

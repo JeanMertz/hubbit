@@ -7,6 +7,6 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-source .environment.sh
+. ./.environment.sh
 wercker build --pipeline setup
 wercker build --pipeline build

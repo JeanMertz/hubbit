@@ -7,11 +7,6 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-# point to the correct Docker daemon
-if command -v docker-machine >/dev/null; then
-  eval `docker-machine env default --shell bash`
-fi
-
 script/bootstrap
 
 # clean up temporary directories
