@@ -93,5 +93,5 @@ deploy:
     gke-cluster-zone: europe-west1-d
     gke-cluster-project: bnl-blendle
     server: $KUBERNETES_ADDRESS
-    raw_global_args: --namespace=$KUBERNETES_NAMESPACE
+    raw_global_args: --namespace="$APP_NAME-production"
     command: apply -f kubernetes.yml --record --validate
