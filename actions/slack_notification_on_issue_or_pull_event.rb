@@ -109,6 +109,10 @@ def action_message
   case payload['action']
   when 'labeled'
     "added label \`#{payload['label']['name']}\` to"
+  when 'closed'
+    return 'merged' if payload['merged']
+
+    payload['action']
   else
     payload['action']
   end
