@@ -52,6 +52,74 @@ Feature: slack_notification_on_issue_or_pull_event
     And the action "slack_notification_on_issue_or_pull_event" should have fired
     And the status code should be "204"
 
+  @vcr
+  Scenario: Trigger action for succesful merged PR
+    Given the Hubbit config file contains:
+      """yml
+      slack_notification_on_issue_or_pull_event:
+        channels:
+        - name: jean-test
+          types:
+          - pull
+          events:
+          - closed
+          - opened
+      """
+    When the "github" event "pull_request" is triggered:
+      """json
+      {
+        "action": "closed",
+        "merged": true,
+        "number": 13,
+        "pull_request": {
+          "html_url": "https://github.com/blendle/test/pull/13"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    And the slack notification containing body "BartSimpson just merged pull request" has fired in "jean-test"
+    And the action "slack_notification_on_issue_or_pull_event" should have fired
+    And the status code should be "204"
+
+  @vcr
+  Scenario: Trigger action for a closed PR
+    Given the Hubbit config file contains:
+      """yml
+      slack_notification_on_issue_or_pull_event:
+        channels:
+        - name: jean-test
+          types:
+          - pull
+          events:
+          - closed
+          - opened
+      """
+    When the "github" event "pull_request" is triggered:
+      """json
+      {
+        "action": "closed",
+        "merged": false,
+        "number": 13,
+        "pull_request": {
+          "html_url": "https://github.com/blendle/test/pull/13"
+        },
+        "repository": {
+          "full_name": "blendle/test"
+        },
+        "sender": {
+          "login": "bartsimpson"
+        }
+      }
+      """
+    And the slack notification containing body "BartSimpson just closed pull request" has fired in "jean-test"
+    And the action "slack_notification_on_issue_or_pull_event" should have fired
+    And the status code should be "204"
+
   Scenario: Skip action without matching type
     Given the Hubbit config file contains:
       """yml
