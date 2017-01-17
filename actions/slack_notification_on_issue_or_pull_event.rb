@@ -110,7 +110,7 @@ def action_message
   when 'labeled'
     "added label \`#{payload['label']['name']}\` to"
   when 'closed'
-    return 'merged' if payload['merged']
+    return 'merged' if payload.dig('pull_request', 'merged')
 
     payload['action']
   else

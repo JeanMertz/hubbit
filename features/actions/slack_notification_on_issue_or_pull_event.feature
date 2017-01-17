@@ -69,9 +69,9 @@ Feature: slack_notification_on_issue_or_pull_event
       """json
       {
         "action": "closed",
-        "merged": true,
         "number": 13,
         "pull_request": {
+          "merged": true,
           "html_url": "https://github.com/blendle/test/pull/13"
         },
         "repository": {
@@ -103,9 +103,9 @@ Feature: slack_notification_on_issue_or_pull_event
       """json
       {
         "action": "closed",
-        "merged": false,
         "number": 13,
         "pull_request": {
+          "merged": false,
           "html_url": "https://github.com/blendle/test/pull/13"
         },
         "repository": {
