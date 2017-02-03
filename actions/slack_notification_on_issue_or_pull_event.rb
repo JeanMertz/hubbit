@@ -95,7 +95,11 @@ def event_options_match?(channel)
 end
 
 def message
-  "#{actor_name} just #{action_message} #{issue_or_pull} [#{issue_id}](#{url}): _#{title}_"
+  "#{escaped_actor_name} just #{action_message} #{issue_or_pull} [#{issue_id}](#{url}): _#{title}_"
+end
+
+def escaped_actor_name
+  actor_name.split.compact.map { |n| n.insert(1, "\u200B") }.join(' ')
 end
 
 def actor_name
