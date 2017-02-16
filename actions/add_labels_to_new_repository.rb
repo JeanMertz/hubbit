@@ -1,6 +1,9 @@
 # frozen_string_literal: true
-# This action adds all global labels to each repository the "services" team is
-# added to. These labels can then be used in the other actions.
+# This action adds all global labels to each repository a team other than the
+# "services" team is added to. This is to work around the issue that adding a
+# team to a repository only grants read access by default, and Hubbit needs
+# write access to create labels. These labels can then be used in the other
+# actions.
 
 LABELS = {
   'size/XS'      => '068D00',
