@@ -11,3 +11,7 @@ end
 every :day, at: '02:00' do
   event 'daily_0200'
 end
+
+every :hour do
+  event 'hourly'
+end
