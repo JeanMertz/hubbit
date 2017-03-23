@@ -2,14 +2,15 @@
 
 # script/console: Launch a console for the application.
 
-set -e
+set -aeu
 
 cd "$(dirname "$0")/.."
 
-eval echo "$(sed 's/X_//g' .environment.sh)"
-export GITHUB_SELF_NAME=blendle-hubbit-test
-export TRELLO_DEVELOPER_PUBLIC_KEY=$(pass show services/hubbit/trello-test/developer-public-key)
-export TRELLO_MEMBER_TOKEN=$(pass show services/hubbit/trello-test/member-token)
-export TRELLO_SELF_ID=5710a91e45e087dad3d8cb41
+. config/deploy/environment.sh
+
+GITHUB_SELF_NAME=blendle-hubbit-test
+TRELLO_DEVELOPER_PUBLIC_KEY=$(pass show services/hubbit/trello-test/developer-public-key)
+TRELLO_MEMBER_TOKEN=$(pass show services/hubbit/trello-test/member-token)
+TRELLO_SELF_ID=5710a91e45e087dad3d8cb41
 
 bundle exec rash

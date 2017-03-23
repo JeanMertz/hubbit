@@ -2,6 +2,7 @@ AllCops:
   TargetRubyVersion: 2.3
   Exclude:
     - '.wercker/**/*'
+    - 'vendor/**/*'
 
 Metrics/LineLength:
   Max: 100
