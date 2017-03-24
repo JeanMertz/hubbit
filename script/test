@@ -5,5 +5,7 @@
 
 set -e
 
-bundle exec cucumber --color --format pretty --quiet --strict --expand --order random --no-duration --strict --tag ~@wip "$@"
-bundle exec rubocop -DSE
+cd "$(dirname "$0")/.."
+
+script/tests/rubocop
+script/tests/cucumber "$@"

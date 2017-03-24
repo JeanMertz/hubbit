@@ -7,6 +7,6 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-. ./.environment.sh
-wercker build --pipeline setup
-wercker build --pipeline build
+. config/deploy/environment.sh
+
+docker build -t eu.gcr.io/bnl-blendle/hubbit:${GIT_COMMIT}-dev

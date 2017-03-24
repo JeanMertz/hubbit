@@ -7,6 +7,3 @@ set -e
 cd "$(dirname "$0")/.."
 
 bundle install
-
-. ./.environment.sh
-wercker build --pipeline setup

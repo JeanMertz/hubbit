@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# script/tests/cucumber: Run Cucumber test suite
+
+set -e
+
+cd "$(dirname "$0")/../.."
+
+export TZ=CET
+bundle exec cucumber --color --format progress --quiet --strict --expand --order random --no-duration --tag ~@wip "$@"
