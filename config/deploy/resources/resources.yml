@@ -3,11 +3,12 @@ apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
   name: bot
-  blendle-metadata: >
-    {
-      "repository": "https://github.com/blendle/hubbit",
-      "contacts": ["jean@blendle.com"]
-    }
+  annotations:
+    blendle-metadata: >
+      {
+        "repository": "https://github.com/blendle/hubbit",
+        "contacts": ["jean@blendle.com"]
+      }
 spec:
   replicas: 1
   revisionHistoryLimit: 3
