@@ -27,7 +27,7 @@ end
 
 def recent_items
   items.select do |item|
-    item.date > Time.now - 3600
+    item.date > Time.now - 3600 + 300 # 1 hour + 5 minutes leeway
   end
 end
 
