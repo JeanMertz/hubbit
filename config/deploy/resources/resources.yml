@@ -21,6 +21,13 @@ spec:
       - name: bot
         image: eu.gcr.io/bnl-blendle/hubbit:{{ GIT_COMMIT }}
         command: ["bundle", "exec", "puma", "-t4:8", "-w3", "--preload", "-p80"]
+        resources:
+          limits:
+            memory: 1Gi
+            cpu: 100m
+          requests:
+            memory: 512Mi
+            cpu: 3m
         env:
         - name: GITHUB_SELF_NAME
           value: blendle-hubbit
