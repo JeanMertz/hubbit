@@ -13,7 +13,8 @@ Currently, it supports the following _types_ of events:
 * Cron
 * Docker
 
-[![Build Status](https://app.wercker.com/status/8c9534a33b4f8133440f41635ba35977/s/master)](https://app.wercker.com/project/bykey/8c9534a33b4f8133440f41635ba35977) [![Image Repository](https://quay.io/repository/blendle/hubbit/status?token=daa44622-6951-4f27-990a-c982549ff323)](https://quay.io/repository/blendle/hubbit)
+[![Build Status](https://ci.blendle.io/buildStatus/icon?job=blendle/hubbit/master)](https://ci.blendle.io/job/blendle/job/hubbit/job/master/)
+[![Image Repository](https://quay.io/repository/blendle/hubbit/status?token=daa44622-6951-4f27-990a-c982549ff323)](https://quay.io/repository/blendle/hubbit)
 
 ## How To Contribute
 
