@@ -8,4 +8,5 @@ set -e
 cd "$(dirname "$0")/.."
 
 script/tests/rubocop
+script/tests/reek
 script/tests/cucumber "$@"
