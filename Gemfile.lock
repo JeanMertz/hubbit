@@ -13,6 +13,7 @@ GEM
     as-notifications (1.0.1)
     ast (2.3.0)
     builder (3.2.3)
+    codeclimate-engine-rb (0.4.0)
     coderay (1.1.0)
     concurrent-ruby (1.0.5)
     crack (0.4.3)
@@ -79,6 +80,10 @@ GEM
     rash-shell (0.1.0)
       pry
       pry-theme
+    reek (4.7.2)
+      codeclimate-engine-rb (~> 0.4.0)
+      parser (>= 2.4.0.0, < 2.5)
+      rainbow (~> 2.0)
     rest-client (2.0.2)
       http-cookie (>= 1.0.2, < 2.0)
       mime-types (>= 1.16, < 4.0)
@@ -141,6 +146,7 @@ DEPENDENCIES
   rack
   rack-test
   rash-shell
+  reek
   retriable
   rubocop
   ruby-trello
