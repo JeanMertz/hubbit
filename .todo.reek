@@ -1,4 +1,7 @@
 ---
+exclude_paths:
+- vendor
+
 IrresponsibleModule:
   exclude:
   - Hubbit::Source::Base::BaseActionHelpers
