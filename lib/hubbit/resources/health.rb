@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'webmachine'
 
 # :no-doc:
@@ -7,7 +8,7 @@ module Hubbit
   #
   class HealthResource < Webmachine::Resource
     def allowed_methods
-      %w(HEAD GET)
+      %w[HEAD GET]
     end
 
     def content_types_provided

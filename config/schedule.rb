@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 set :output, '/var/log/cron.log'
 
 job_type :event, '/usr/bin/curl -sXPOST -H "X-Cron-Event: :task" ' \

@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'webmock'
 require 'vcr'
 
@@ -6,7 +7,7 @@ VCR.configure do |c|
   c.cassette_library_dir = 'features/fixtures/cassettes'
   c.hook_into :webmock
   c.default_cassette_options = {
-    match_requests_on: %i(method host path),
+    match_requests_on: %i[method host path],
     decode_compressed_response: true,
     record: (ENV['CI'] ? :none : :new_episodes),
     allow_unused_http_interactions: false
@@ -14,7 +15,7 @@ VCR.configure do |c|
   c.allow_http_connections_when_no_cassette = false
   c.filter_sensitive_data('<OCTOKIT_ACCESS_TOKEN>') { ENV['OCTOKIT_ACCESS_TOKEN'] }
 
-  %w(X-Ratelimit-Limit
+  %w[X-Ratelimit-Limit
      X-Ratelimit-Remaining
      X-Ratelimit-Reset
      X-Served-By
@@ -24,7 +25,7 @@ VCR.configure do |c|
      X-Trello-Version
      X-Server-Time
      User-Agent
-     X-Iinfo).each do |header|
+     X-Iinfo].each do |header|
        c.filter_sensitive_data("<#{header}>") { |i| i.response.headers[header].to_a.first }
        c.filter_sensitive_data("<#{header}>") { |i| i.request.headers[header].to_a.first }
      end
@@ -60,11 +61,11 @@ VCR.configure do |c|
     type, charset = Array(i.response.headers['Content-Type']).join(',').split(';')
 
     i.response.headers.delete 'Set-Cookie'
-    i.response.body.force_encoding(Regexp.last_match(1)) if charset =~ /charset=(\S+)/
+    i.response.body.force_encoding(Regexp.last_match(1)) if charset.match?(/charset=(\S+)/)
 
     bin2ascii.call(i.response.status.message)
 
-    if type =~ %r{[/+]json$} || 'text/javascript' == type
+    if type =~ %r{[/+]json$} || type == 'text/javascript'
       begin
         data = JSON.parse i.response.body
       rescue

@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 Then('the slack notifications containing body "$body" has fired in:') do |body, table|
   table.hashes.each do |row|
     step %(the slack notification containing body "#{body}" has fired in "#{row['channel']}")

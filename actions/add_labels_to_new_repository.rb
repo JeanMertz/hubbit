@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action adds all global labels to each repository a team other than the
 # "services" team is added to. This is to work around the issue that adding a
 # team to a repository only grants read access by default, and Hubbit needs

@@ -1,4 +1,3 @@
-# encoding: UTF-8
 # frozen_string_literal: true
 
 # This is an example action, using the `cron` source, to tell the weather at 8
@@ -33,19 +32,19 @@ def forecast_url
 end
 
 def message
-  <<-EOF
-Good morning everyone,
+  <<~EOF
+    Good morning everyone,
 
-it looks like the weather will be #{forecast['hourly']['summary'].downcase}
-Enjoy your day with lots of _happy hackin'_!
+    it looks like the weather will be #{forecast['hourly']['summary'].downcase}
+    Enjoy your day with lots of _happy hackin'_!
 EOF
 end
 
 def xkcd_message
-  <<-EOF
-By the way, today is XKCD day! Enjoy.
+  <<~EOF
+    By the way, today is XKCD day! Enjoy.
 
-https://xkcd.com/#{xkcd['num']}
+    https://xkcd.com/#{xkcd['num']}
 EOF
 end
 

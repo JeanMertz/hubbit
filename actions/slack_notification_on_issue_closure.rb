@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # Send a notification to #closed-issues channel on Slack when an issue is closed
 
 def trigger_if_event
@@ -41,7 +42,7 @@ def closed_icon_url
 end
 
 def channels
-  config['channels'] || %w(closed-issues)
+  config['channels'] || %w[closed-issues]
 end
 
 def config

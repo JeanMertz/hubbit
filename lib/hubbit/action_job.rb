@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'sucker_punch'
 require 'hubbit/action'
 
@@ -50,7 +51,7 @@ module Hubbit
     def octokit_logs(exception, tag)
       h = exception.instance_variable_get(:@response).response.headers
 
-      %w(X-Ratelimit-Limit X-Ratelimit-Remaining X-Ratelimit-Reset).each do |name|
+      %w[X-Ratelimit-Limit X-Ratelimit-Remaining X-Ratelimit-Reset].each do |name|
         log("#{"#{name}:".rjust(14)} #{h[name]}", tag: tag, level: :error)
       end
     end

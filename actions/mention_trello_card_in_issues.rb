@@ -25,12 +25,12 @@
 #
 
 def trigger_if_event
-  %w(trello.comment_card
+  %w[trello.comment_card
      trello.update_comment
      trello.update_card
      trello.create_check_item
      trello.update_check_item
-     trello.add_attachment_to_card)
+     trello.add_attachment_to_card]
 end
 
 def trigger_if_true
@@ -47,8 +47,8 @@ end
 private
 
 def comment
-  <<-EOF
-This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](#{board_link}) board.
+  <<~EOF
+    This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](#{board_link}) board.
 EOF
 end
 
@@ -120,12 +120,12 @@ def types
 end
 
 def github_hubbit_config
-  @github_hubbit_config ||= (
+  @github_hubbit_config ||= begin
     content = gh.contents(repository_name, path: '.hubbit.yml')
     content = Base64.decode64(content.content)
-    content = YAML.load(content) || {}
+    content = YAML.safe_load(content) || {}
     content['mention_trello_card_in_issues'] || {}
-  )
+  end
 rescue
   nil
 end

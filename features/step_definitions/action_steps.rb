@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 Given('I am testing the "$action" action') do |action|
   Hubbit.send(:remove_instance_variable, :@actions) if Hubbit.instance_variable_get(:@actions)
   Hubbit.expects(:action_paths).returns(["actions/#{action}.rb"])

@@ -50,7 +50,7 @@
 #       - critical
 
 def trigger_if_event
-  %w(github.pull_request github.issues)
+  %w[github.pull_request github.issues]
 end
 
 def trigger_if_true
