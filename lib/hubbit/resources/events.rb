@@ -27,7 +27,7 @@ module Hubbit
 
     def process_post
       Hubbit.actions.each_key do |name|
-        ActionJob.new.async.perform(name, source)
+        ActionJob.perform_async(name, source)
       end
 
       true
