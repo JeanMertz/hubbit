@@ -1,0 +1,126 @@
+---
+IrresponsibleModule:
+  exclude:
+  - Hubbit::Source::Base::BaseActionHelpers
+  - Hubbit::Source::GitHub::ActionHelpers
+  - CustomFormater
+  - Hubbit
+  - Hubbit::Action::NotImplementedError
+  - Hubbit::HealthResource
+ManualDispatch:
+  exclude:
+  - NoOpHTTPClient#self.post
+  - event_options
+  - events
+  - Hubbit::ActionJob#log_action
+NestedIterators:
+  exclude:
+  - NoOpHTTPClient#self.post
+  - current_size_label
+  - pr_size
+  - committers
+  - add_checklists
+  - Hubbit::Source::GitHub::ActionHelpers#pr_calculated_size
+TooManyStatements:
+  exclude:
+  - initialize
+  - NoOpHTTPClient#self.post
+  - Hubbit#self.logger
+  - pr_size
+  - unprocessed_stale_pulls
+  - committers
+  - contributors
+  - from_to_lists
+  - unprocessed_lists
+  - add_checklists
+  - Hubbit#self.actions
+  - Hubbit::ActionJob#perform
+  - Hubbit::Source::GitHub::ActionHelpers#hubbit_config
+  - Hubbit::Source::GitHub::ActionHelpers#pr_calculated_size
+UncommunicativeVariableName:
+  exclude:
+  - NoOpHTTPClient#self.post
+  - labels
+  - current_size_label
+  - pr_size
+  - remove_board_webhook
+  - webhook_exists?
+  - committers
+  - contributors
+  - card_text
+  - trello_card_mentioned?
+  - escaped_actor_name
+  - event_options
+  - events
+  - action
+  - xkcd_day?
+  - Hubbit#self.actions
+  - Hubbit::ActionJob#octokit_logs
+  - Hubbit::ActionJob#perform
+  - Hubbit::ActionTriggers#trigger_if_event?
+  - Hubbit::ActionTriggers#trigger_if_source?
+  - Hubbit::Source::GitHub::ActionHelpers#pr_calculated_size
+UtilityFunction:
+  exclude:
+  - app
+  - comment
+  - pull_has_stale_comment?
+  - pull_label_names
+  - from_to_lists
+  - events
+  - forecast_url
+  - Hubbit::Action#debug
+  - Hubbit::ActionJob#log
+  - Hubbit::ContainerEventsResource#is_authorized?
+  - Hubbit::CronEventsResource#is_authorized?
+  - Hubbit::EventsResource#handle_exception
+  - Hubbit::GenericEventsResource#is_authorized?
+  - Hubbit::HealthResource#to_json
+  - Hubbit::Source::Base::BaseActionHelpers#day_period
+LongParameterList:
+  exclude:
+  - CustomFormater#call
+  - Hubbit::ActionJob#log_action
+  - Hubbit::Source::GitHub::ActionHelpers#add_label_to_issue
+DuplicateMethodCall:
+  exclude:
+  - issue_size_label
+  - count_matched?
+  - mergeable?
+  - retrieve_mergeable_status
+  - from_to_lists
+  - add_checklists
+  - message
+  - action_message
+  - event_options_match?
+  - trigger_channel_on_current_event?
+  - trigger_channel_on_current_type?
+  - pusher
+  - Hubbit::ActionJob#perform
+  - Hubbit::EventsResource#handle_exception
+NilCheck:
+  exclude:
+  - labels
+  - mergeable?
+  - retrieve_mergeable_status
+  - pr_size
+  - size_changed?
+  - committers
+  - repository_contains_hubbit_config?
+  - trigger_if_true
+  - Hubbit::Source::GitHub::ActionHelpers#pr_calculated_size
+FeatureEnvy:
+  exclude:
+  - unprocessed_stale_pulls
+  - card_text
+  - event_options
+  - trigger_channel_on_current_type?
+  - pusher
+  - xkcd_day?
+  - Hubbit::ActionJob#perform
+PrimaDonnaMethod:
+  exclude:
+  - Hubbit::Action
+UncommunicativeParameterName:
+  exclude:
+  - Hubbit::EventsResource#handle_exception
