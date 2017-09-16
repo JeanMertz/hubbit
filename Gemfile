@@ -22,7 +22,6 @@ group :development, :test do
   gem 'cucumber'
   gem 'pry'
   gem 'reek'
-  gem 'rspec'
   gem 'rubocop'
   gem 'rubocop-rspec'
   gem 'timecop'
