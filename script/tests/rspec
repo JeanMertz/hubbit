@@ -1,9 +1,0 @@
-#!/bin/sh
-
-# script/tests/rubocop: Run RSpec test suite
-
-set -e
-
-cd "$(dirname "$0")/../.."
-
-bundle exec rspec --require spec_helper --force-color "$@"
