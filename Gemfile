@@ -24,6 +24,7 @@ group :development, :test do
   gem 'reek'
   gem 'rspec'
   gem 'rubocop'
+  gem 'rubocop-rspec'
   gem 'timecop'
 end
 
