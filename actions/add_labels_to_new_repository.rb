@@ -27,14 +27,14 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  payload['team']['name'] != services_team_name && labels_mismatch?
+  return false unless (team = payload.dig('team', 'name'))
+
+  team != services_team_name && labels_mismatch?
 end
 
 def action
   LABELS.each { |name, color| add_label(name, color) }
 end
-
-private
 
 def add_label(name, color)
   return if remote_labels.include?(name)

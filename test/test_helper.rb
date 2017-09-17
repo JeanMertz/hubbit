@@ -17,6 +17,10 @@ class Action
     self.class.class_eval(File.read(path))
   end
 
+  def services_team_name
+    'services'
+  end
+
   def repository_name
     'repo'
   end
