@@ -22,6 +22,7 @@ group :development, :test do
   gem 'cucumber'
   gem 'm'
   gem 'minitest'
+  gem 'minitest-stub-const'
   gem 'pry'
   gem 'reek'
   gem 'rubocop'
