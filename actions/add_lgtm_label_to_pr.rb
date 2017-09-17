@@ -43,8 +43,6 @@ def action
   gh.add_labels_to_an_issue(repository_name, issue_number, [lgtm_label])
 end
 
-private
-
 # checks if the current event is "unlabeled", this is to prevent a loop where
 # someone manually removes the "lgtm" label, and Hubbit automatically adds it
 # back.
