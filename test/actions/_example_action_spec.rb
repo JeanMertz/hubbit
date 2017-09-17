@@ -3,7 +3,7 @@
 require_relative '../test_helper'
 
 describe Action do
-  subject { Action.new('_example_action') }
+  subject { Class.new(Action).new('_example_action') }
 
   def action
     subject
@@ -36,13 +36,28 @@ describe Action do
   end
 
   describe '#issue_size_label' do
-    it 'returns smallest size without data' do
-      value(action.issue_size_label).must_equal 'size/XS'
-    end
-
-    it 'returns the correct size based on payload' do
-      action.stub :payload, 'pull_request' => { 'additions' => 16, 'deletions' => 16 } do
+    it 'returns the correct size based on pr complexity' do
+      action.stub :pr_complexity, 32 do
         value(action.issue_size_label).must_equal 'size/M'
+      end
+    end
+  end
+
+  describe '#pr_complexity' do
+    states = {
+      {} => 0,
+      { 'pull_request' => { 'deletions' => 0 } } => 0,
+      { 'pull_request' => { 'additions' => 0 } } => 0,
+      { 'pull_request' => { 'additions' => 0, 'deletions' => 0 } } => 0,
+      { 'pull_request' => { 'additions' => 1, 'deletions' => 0 } } => 1,
+      { 'pull_request' => { 'additions' => 4, 'deletions' => 5 } } => 9
+    }
+
+    states.each do |state, outcome|
+      it "returns #{outcome} when provided with #{state}" do
+        action.stub :payload, state do
+          value(action.pr_complexity).must_equal outcome
+        end
       end
     end
   end
