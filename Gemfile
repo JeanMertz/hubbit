@@ -21,6 +21,7 @@ end
 group :development, :test do
   gem 'cucumber'
   gem 'pry'
+  gem 'reek'
   gem 'rubocop'
   gem 'timecop'
 end
