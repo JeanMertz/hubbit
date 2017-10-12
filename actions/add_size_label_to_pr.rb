@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action adds a "size" label to each PR, to make it easier to decide which
 # PR to quickly review, and which to save for later.
 
@@ -57,7 +58,7 @@ def issue_size_label
 end
 
 def pr_size
-  @pr_size ||= (
+  @pr_size ||= begin
     weights = configured_size_weights.map { |w| OpenStruct.new(w) }
 
     retriable(on: Octokit::NotFound) do
@@ -67,7 +68,7 @@ def pr_size
         size + ((file.additions + file.deletions) * weight).floor
       end
     end
-  )
+  end
 end
 
 def current_size_label

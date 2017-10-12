@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'json'
 require 'openssl'
 
@@ -13,8 +14,10 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   if source == 'github'
     if payload.fetch('team', {}).fetch('name', nil) == 'services'
       payload['team']['name'] = 'services-test'
-      puts 'DEBUG: "team.name" key found in event with value "services", ' \
-           'overriding value to "services-test"' unless ENV['CI']
+      unless ENV['CI']
+        puts 'DEBUG: "team.name" key found in event with value "services", ' \
+             'overriding value to "services-test"'
+      end
     end
 
     digest = OpenSSL::Digest.new('sha1')
@@ -25,8 +28,10 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   elsif source == 'trello'
     if payload.dig('action', 'idMemberCreator') == '57102186ef0f14f904c26e6b'
       payload['action']['idMemberCreator'] = '5710a91e45e087dad3d8cb41'
-      puts 'DEBUG: "action.idMemberCreator" key found in event from user ' \
-           '"hubbit", overriding with value for user "hubbittest"' unless ENV['CI']
+      unless ENV['CI']
+        puts 'DEBUG: "action.idMemberCreator" key found in event from user ' \
+             '"hubbit", overriding with value for user "hubbittest"'
+      end
     end
 
     payload['action']['type'] = event.camelize(:lower)

@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # Send a message to Slack whenever the Brains hourly test package failed
 
 def trigger_if_event
@@ -23,7 +24,7 @@ def attachment
     title: title,
     text: output,
     color: '#ff6255',
-    mrkdwn_in: %w(text)
+    mrkdwn_in: %w[text]
   }
 end
 

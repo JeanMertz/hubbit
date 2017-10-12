@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action adds a "lgtm" label to each PR, as soon as the PR is marked as
 # "looks good to merge".
 #
@@ -21,17 +22,17 @@
 #
 
 def default_comment_styles
-  %w(nice :shipit: lgtm :+1:) + default_emojis
+  %w[nice :shipit: lgtm :+1:] + default_emojis
 end
 
 # TODO: make custom-emojis in config work as expected
 def default_emojis
   # %w(👍 🎉 💃 🚢)
-  %W(\u{1F44D} \u{1F389} \u{1F483} \u{1F6A2})
+  %W[\u{1F44D} \u{1F389} \u{1F483} \u{1F6A2}]
 end
 
 def trigger_if_event
-  %w(github.issue_comment github.pull_request github.pull_request_review_comment)
+  %w[github.issue_comment github.pull_request github.pull_request_review_comment]
 end
 
 def trigger_if_true

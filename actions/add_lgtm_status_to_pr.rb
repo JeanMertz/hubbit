@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action adds a "lgtm" status to each PR, as soon as the PR is marked as
 # "looks good to merge", the status is updated to "success".
 #
@@ -16,7 +17,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  %w(opened labeled unlabeled synchronize).include?(payload['action'])
+  %w[opened labeled unlabeled synchronize].include?(payload['action'])
 end
 
 def action

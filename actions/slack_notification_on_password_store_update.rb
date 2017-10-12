@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # Notify #developers Slack channel whenever the password-store master branch is
 # updated.
 
@@ -23,9 +24,9 @@ def message
 end
 
 def pusher
-  @pusher ||= (
+  @pusher ||= begin
     user = gh.user(payload['pusher']['name'])
     user = user.name || user.login
     user.to_s.downcase.include?('koen') ? user : user.to_s.split.first
-  )
+  end
 end

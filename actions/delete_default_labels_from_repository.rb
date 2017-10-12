@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action deletes all default labels from each repository the "services"
 # team is added to.
 

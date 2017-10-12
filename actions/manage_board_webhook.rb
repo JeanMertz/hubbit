@@ -10,7 +10,7 @@
 # the board, we remove the webhook.
 
 def trigger_if_event
-  %w(trello.add_member_to_board trello.remove_member_from_board)
+  %w[trello.add_member_to_board trello.remove_member_from_board]
 end
 
 def trigger_if_true

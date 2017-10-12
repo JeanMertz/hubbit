@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action adds a "wip" label to each new PR that has no description added to
 # it. A comment is also added, to explain the reason of the label.
 #
@@ -31,23 +32,23 @@ def user
 end
 
 def comment
-  <<-EOF
-Hello @#{user}, Hubbit here, Your Friendly GitHub Automator.
+  <<~EOF
+    Hello @#{user}, Hubbit here, Your Friendly GitHub Automator.
 
-I've marked this PR as "work in progress" due to a missing description. Did you
-know that adding a description saves every developer on average 2 minutes of his
-or her time while reviewing your code?
+    I've marked this PR as "work in progress" due to a missing description. Did you
+    know that adding a description saves every developer on average 2 minutes of his
+    or her time while reviewing your code?
 
-Please consider adding a description to this Pull Request that...
+    Please consider adding a description to this Pull Request that...
 
-* explains what the purpose of this code change is,
-* guides the reviewer towards the juicy parts of the diff,
-* and mentions any possible concerns you might have.
+    * explains what the purpose of this code change is,
+    * guides the reviewer towards the juicy parts of the diff,
+    * and mentions any possible concerns you might have.
 
-Also think about who you want want to review your code? Maybe mention them?
+    Also think about who you want want to review your code? Maybe mention them?
 
-Together we can improve our code quality and development flow.
+    Together we can improve our code quality and development flow.
 
-*Happy Hackin'!*
+    *Happy Hackin'!*
 EOF
 end

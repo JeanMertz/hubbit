@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 # This action adds a "stale" label to PRs that have been inactive for too long.
 # It will also inform the author how to handle such a situation.
 
@@ -45,30 +46,30 @@ def mention_pr_owners
 end
 
 def comment(pull)
-  <<-EOF
-Hello @#{pull.user.login}, Hubbit here, Your Friendly Blendle Bot.
+  <<~EOF
+    Hello @#{pull.user.login}, Hubbit here, Your Friendly Blendle Bot.
 
-I've marked this Pull Request as `stale` as it hasn't been updated in a while :sleeping:.
+    I've marked this Pull Request as `stale` as it hasn't been updated in a while :sleeping:.
 
-Here are some actions you can take to recover from this enormous stigma I just
-placed on your Pull Request reputation:
+    Here are some actions you can take to recover from this enormous stigma I just
+    placed on your Pull Request reputation:
 
-* **Merge** this Pull Request if you think it is ready to be rolled out to
-  production.
+    * **Merge** this Pull Request if you think it is ready to be rolled out to
+      production.
 
-* **@-mention** the people that you think can move this Pull Request forward.
+    * **@-mention** the people that you think can move this Pull Request forward.
 
-* **Close** this Pull Request if it is no longer valid. Remember, you can always
-  re-open a Pull Request at a later point in time.
+    * **Close** this Pull Request if it is no longer valid. Remember, you can always
+      re-open a Pull Request at a later point in time.
 
-Together we can improve our code quality and development flow.
+    Together we can improve our code quality and development flow.
 
-*Happy Hackin'!*
+    *Happy Hackin'!*
 EOF
 end
 
 def unprocessed_stale_pulls
-  @pulls ||= (
+  @pulls ||= begin
     pulls = gh.repos(nil, sort: 'pushed', direction: 'desc', per_page: 1000)
     pulls.map! { |repo| repo.rels[:pulls].get(uri: { state: 'open' }).data }
     pulls.flatten!
@@ -76,7 +77,7 @@ def unprocessed_stale_pulls
     pulls.reject! { |pull| pull_label_names(pull).include?(STALE_PULL_LABEL) }
 
     pulls
-  )
+  end
 end
 
 def pull_has_stale_comment?(pull)

@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'octokit'
 require 'yaml'
 
@@ -60,12 +61,12 @@ module Hubbit
         end
 
         def hubbit_config
-          @config ||= (
+          @config ||= begin
             @hubbit_config_present = true
             content = gh.contents(repository_name, path: '.hubbit.yml')
             content = Base64.decode64(content.content)
-            YAML.load(content) || {}
-          )
+            YAML.safe_load(content) || {}
+          end
         rescue Octokit::NotFound
           @hubbit_config_present = false
           {}

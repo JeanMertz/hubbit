@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'timecop'
 
 Given('time is frozen at $time') do |time|

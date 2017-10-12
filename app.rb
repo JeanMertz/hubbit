@@ -1,7 +1,8 @@
 # frozen_string_literal: true
+
 ENV['TZ'] ||= 'UTC'
 
-%w(
+%w[
   OCTOKIT_ACCESS_TOKEN
   WEBHOOK_SECRET_TOKEN
   SLACK_WEBHOOK_URL
@@ -9,7 +10,7 @@ ENV['TZ'] ||= 'UTC'
   TRELLO_DEVELOPER_PUBLIC_KEY
   TRELLO_MEMBER_TOKEN
   TRELLO_SELF_ID
-).each { |env| raise LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
+].each { |env| raise LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
 
 $LOAD_PATH.unshift(File.join(__dir__, 'lib'))
 $VERBOSE = nil
@@ -58,12 +59,12 @@ module Hubbit
 
   App = Webmachine::Application.new do |app|
     app.routes do
-      add %w(health), HealthResource
-      add %w(events container), ContainerEventsResource
-      add %w(events cron), CronEventsResource
-      add %w(events generic), GenericEventsResource
-      add %w(events github), GithubEventsResource
-      add %w(events trello), TrelloEventsResource
+      add %w[health], HealthResource
+      add %w[events container], ContainerEventsResource
+      add %w[events cron], CronEventsResource
+      add %w[events generic], GenericEventsResource
+      add %w[events github], GithubEventsResource
+      add %w[events trello], TrelloEventsResource
     end
 
     app.configure do |config|

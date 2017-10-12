@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 #
 # Mention contributors in PRs, based on who modified the changed files most
 # before.  This is a rudimentary first step, more improvements are needed for
@@ -46,7 +47,7 @@ end
 
 def comment
   <<~EOF
-  Based on the modified files, and historical file contributions, I am tagging #{tagged_users_string} to review this PR.
+    Based on the modified files, and historical file contributions, I am tagging #{tagged_users_string} to review this PR.
   EOF
 end
 
@@ -70,16 +71,16 @@ def committers
 end
 
 def contributors
-  @contributors ||= (
+  @contributors ||= begin
     ranking = Hash.new(0)
     committers.each { |contributor| ranking[contributor] += 1 }
     ranking = ranking.sort_by(&:last).reverse.to_h.tap { |r| r.delete(payload['sender']['login']) }
 
     ranking.keys
-           .first(20)
-           .select { |contributor| gh.organization_member?(organisation, contributor) }
-           .first(max_reviewers)
-  )
+      .first(20)
+      .select { |contributor| gh.organization_member?(organisation, contributor) }
+      .first(max_reviewers)
+  end
 end
 
 def contributors_with_at_sign

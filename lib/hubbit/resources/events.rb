@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 require 'rack/utils'
 require 'openssl'
 require 'securerandom'
@@ -14,7 +15,7 @@ module Hubbit
   #
   class EventsResource < Webmachine::Resource
     def allowed_methods
-      %w(HEAD POST)
+      %w[HEAD POST]
     end
 
     def content_types_provided

@@ -35,18 +35,18 @@ end
 private
 
 def unprocessed_lists
-  @unprocessed_lists ||= (
+  @unprocessed_lists ||= begin
     query = { cards_limit: 100, modelTypes: 'cards', card_fields: 'desc,idBoard' }
     cards = trello::Action.search('.hubbit.yml', query)['cards']
 
     cards.map do |card|
-      next unless (config = YAML.load(card.desc.lines.to_a[1..-2].to_a.join))
+      next unless (config = YAML.safe_load(card.desc.lines.to_a[1..-2].to_a.join))
       next unless (config = config.dig('trello', 'move_trello_cards_between_lists'))
       next unless config['from'] && config['to']
 
       from_to_lists(card, config)
     end.compact
-  )
+  end
 end
 
 def from_to_lists(card, config)
