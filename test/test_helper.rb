@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'minitest/autorun'
+require 'minitest/stub_const'
 require 'minitest/mock'
 require 'minitest/pride'
 
@@ -14,6 +15,10 @@ class Action
     @action_name = name
     path = File.expand_path(File.join('actions', name + '.rb'))
     self.class.class_eval(File.read(path))
+  end
+
+  def services_team_name
+    'services'
   end
 
   def repository_name
