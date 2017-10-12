@@ -7,7 +7,7 @@ module Hubbit
   # WebMachine resource to handle Generic events
   #
   class GenericEventsResource < EventsResource
-    def is_authorized?(header) # rubocop:disable Style/PredicateName
+    def is_authorized?(header) # rubocop:disable Naming/PredicateName
       header.to_s.strip == 'supersecret'
     end
 

@@ -7,7 +7,7 @@ module Hubbit
   # WebMachine resource to handle Trello events
   #
   class TrelloEventsResource < EventsResource
-    def is_authorized?(_) # rubocop:disable Style/PredicateName
+    def is_authorized?(_) # rubocop:disable Naming/PredicateName
       true # TODO: add validation
     end
 
