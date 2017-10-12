@@ -4,7 +4,7 @@ require: rubocop-rspec
 AllCops:
   TargetRubyVersion: 2.4
   Exclude:
-    - 'vendor/**/*'
+  - 'vendor/**/*'
 
 Metrics/LineLength:
   Max: 100
@@ -17,3 +17,13 @@ Layout/MultilineOperationIndentation:
 
 Layout/MultilineMethodCallIndentation:
   EnforcedStyle: indented
+
+RSpec/DescribedClass:
+  Enabled: false # using minitest
+
+RSpec/MultipleExpectations:
+  Enabled: false # using minitest
+
+Metrics/BlockLength:
+  Exclude:
+  - 'test/actions/*'

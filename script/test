@@ -9,5 +9,5 @@ cd "$(dirname "$0")/.."
 
 script/tests/rubocop
 script/tests/reek
-script/tests/rspec
+script/tests/minitest
 script/tests/cucumber "$@"

@@ -20,9 +20,10 @@ end
 
 group :development, :test do
   gem 'cucumber'
+  gem 'm'
+  gem 'minitest'
   gem 'pry'
   gem 'reek'
-  gem 'rspec'
   gem 'rubocop'
   gem 'rubocop-rspec'
   gem 'timecop'

@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# script/tests/rubocop: Run Minitest test suite
+
+set -e
+
+cd "$(dirname "$0")/../.."
+
+bundle exec m -r ${@:-test}

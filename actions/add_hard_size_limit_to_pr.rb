@@ -20,8 +20,6 @@ def action
   mention_pr_owner
 end
 
-private
-
 def close_pr
   gh.close_pull_request(repository_name, issue_number)
 end
@@ -31,7 +29,7 @@ def mention_pr_owner
 end
 
 def user
-  payload['pull_request']['user']['login']
+  payload.dig('pull_request', 'user', 'login')
 end
 
 def comment
@@ -111,9 +109,7 @@ def pr
 end
 
 def exceeds_allowed_size?
-  return false unless label_config
-
-  pr_calculated_size > label_config['max']
+  (label_config || {}).key?('max') && pr_calculated_size > label_config['max']
 end
 
 def pr_opened?
@@ -137,5 +133,5 @@ def config
 end
 
 def label_config
-  configured_pr_size_labels.find { |label| label['name'] == max_allowed_size_label }
+  configured_pr_size_labels.find { |label| label['name'] == max_allowed_size_label } || {}
 end
