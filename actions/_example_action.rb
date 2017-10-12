@@ -37,11 +37,18 @@ end
 #####
 
 def issue_size_label
-  case payload['pull_request']['additions'] + payload['pull_request']['deletions']
+  case pr_complexity
   when 0..10    then 'size/XS'
   when 11..30   then 'size/S'
   when 31..100  then 'size/M'
   when 100..500 then 'size/L'
   else 'size/XL'
   end
+end
+
+def pr_complexity
+  add = payload.dig('pull_request', 'additions').to_i
+  del = payload.dig('pull_request', 'deletions').to_i
+
+  add + del
 end
