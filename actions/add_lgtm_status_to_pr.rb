@@ -24,8 +24,6 @@ def action
   lgtm_label? ? mark_success! : mark_pending!
 end
 
-private
-
 def lgtm_label?
   labels.include?(lgtm_label)
 end
