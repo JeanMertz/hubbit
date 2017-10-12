@@ -1,4 +1,4 @@
 happyHackin {
-  image = 'ruby:2.3'
+  image = 'ruby:2.4'
   deployToNewCluster = true
 }
