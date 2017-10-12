@@ -14,7 +14,7 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   if source == 'github'
     if payload.fetch('team', {}).fetch('name', nil) == 'services'
       payload['team']['name'] = 'services-test'
-      unless ENV['CI']
+      if ENV['DEBUG']
         puts 'DEBUG: "team.name" key found in event with value "services", ' \
              'overriding value to "services-test"'
       end
@@ -28,7 +28,7 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   elsif source == 'trello'
     if payload.dig('action', 'idMemberCreator') == '57102186ef0f14f904c26e6b'
       payload['action']['idMemberCreator'] = '5710a91e45e087dad3d8cb41'
-      unless ENV['CI']
+      if ENV['DEBUG']
         puts 'DEBUG: "action.idMemberCreator" key found in event from user ' \
              '"hubbit", overriding with value for user "hubbittest"'
       end

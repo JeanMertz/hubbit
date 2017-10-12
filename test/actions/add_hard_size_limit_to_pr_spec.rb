@@ -3,7 +3,7 @@
 require_relative '../test_helper'
 
 describe Action do
-  subject { Action.new('add_hard_size_limit_to_pr') }
+  subject { Class.new(Action).new('add_hard_size_limit_to_pr') }
 
   def action
     subject
