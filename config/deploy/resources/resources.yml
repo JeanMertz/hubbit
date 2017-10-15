@@ -58,6 +58,11 @@ spec:
             secretKeyRef:
               name: hubbit
               key: trello-member-token
+        - name: RUBYGEMS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: rubygems-api-key
         ports:
         - containerPort: 80
         readinessProbe:
@@ -105,3 +110,4 @@ data:
   slack-webhook-url: {{ SLACK_WEBHOOK_URL | b64enc }}
   trello-developer-public-key: {{ TRELLO_DEVELOPER_PUBLIC_KEY | b64enc }}
   trello-member-token: {{ TRELLO_MEMBER_TOKEN | b64enc }}
+  rubygems-api-key: {{ RUBYGEMS_API_KEY | b64enc }}
