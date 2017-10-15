@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'sucker_punch'
+require 'tmpdir'
+
 require 'hubbit/action'
 
 # :no-doc:
@@ -12,16 +14,19 @@ module Hubbit
     workers 4
 
     def perform(action, source)
-      tag    = SecureRandom.hex(4)
-      action = Hubbit.actions[action].new(name: action, source: source)
-      source.helpers.each { |h| action = action.extend(h) }
-      return unless action.run? || action.debug
+      tag = SecureRandom.hex(4)
 
-      status = action.run? ? 'RUNNING' : 'DEBUG'
-      log("[#{action.action_name}]: #{status}", tag: tag)
+      Dir.mktmpdir do |dir|
+        action = Hubbit.actions[action].new(name: action, source: source, workdir: dir)
 
-      action.run! if action.run?
-      log_action(tag, source, action)
+        break unless action.run? || action.debug
+
+        status = action.run? ? 'RUNNING' : 'DEBUG'
+        log("[#{action.action_name}]: #{status}", tag: tag)
+
+        action.run! if action.run?
+        log_action(tag, source, action)
+      end
     rescue => exception
       log_action(tag, source, action, exception)
     end
