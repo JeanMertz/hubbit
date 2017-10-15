@@ -5,6 +5,7 @@ require 'sucker_punch/testing/inline'
 # rubocop:disable Metrics/LineLength
 ENV['TZ']                            = 'CET'
 ENV['WEBHOOK_SECRET_TOKEN']          = 'secret'
+ENV['RUBYGEMS_API_KEY']              = 'secret'
 ENV['GITHUB_SELF_NAME']              = 'blendle-hubbit-test'
 ENV['SLACK_WEBHOOK_URL']             = 'http://localhost'
 ENV['OCTOKIT_ACCESS_TOKEN']        ||= `pass show services/hubbit/blendle-hubbit-test/access-token`.strip

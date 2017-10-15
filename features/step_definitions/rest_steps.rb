@@ -41,6 +41,11 @@ Given('the "$source" event "$event" is triggered:') do |source, event, payload|
   elsif source == 'container'
     header('X-Container-Event', event)
     header('Authorization', 'supersecret')
+  elsif source == 'rubygems'
+    expected_token = Digest::SHA256.new
+    expected_token << (payload['name'] + payload['version'].to_s + ENV['RUBYGEMS_API_KEY'])
+
+    header('Authorization', expected_token.to_s)
   else
     header('X-Event', event)
     header('Authorization', 'supersecret')

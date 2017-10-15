@@ -12,6 +12,7 @@ Currently, it supports the following _types_ of events:
 * Trello
 * Cron
 * Docker
+* Rubygems
 
 [![Build Status](https://ci.blendle.io/buildStatus/icon?job=blendle/hubbit/master)](https://ci.blendle.io/job/blendle/job/hubbit/job/master/)
 
