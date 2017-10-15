@@ -17,7 +17,9 @@ module Hubbit
       tag = SecureRandom.hex(4)
 
       Dir.mktmpdir do |dir|
-        action = Hubbit.actions[action].new(name: action, source: source, workdir: dir)
+        action = Hubbit.actions[action].new(
+          name: action, source: source, uuid: SecureRandom.uuid, workdir: dir
+        )
 
         break unless action.run? || action.debug
 
