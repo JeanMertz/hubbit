@@ -10,6 +10,7 @@ cd "$(dirname "$0")/.."
 . config/deploy/environment.sh
 
 GITHUB_SELF_NAME=blendle-hubbit-test
+OCTOKIT_ACCESS_TOKEN=$(pass show services/hubbit/blendle-hubbit-test/access-token)
 TRELLO_DEVELOPER_PUBLIC_KEY=$(pass show services/hubbit/trello-test/developer-public-key)
 TRELLO_MEMBER_TOKEN=$(pass show services/hubbit/trello-test/member-token)
 TRELLO_SELF_ID=5710a91e45e087dad3d8cb41
