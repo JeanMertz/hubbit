@@ -79,24 +79,16 @@ There are several triggers you can use to run, or skip your action on an event:
 All triggers follow the simple rule: if undefined, the action will run _unless_
 it is prevented to by any other defined triggers.
 
-### Action Helpers
+### Action Variables
 
-Several helper methods exist to use in an action:
+Several variables are available by default inside an action:
 
-* `gh` – The [github client][], which is already authenticated to perform
-  actions against the GitHub API. This API has great power, and thus bears great
-  responsibility, use it wisely.
+* `action_name` – The name of the current action.
 
-* `slack` – A preconfigured [slack notifier][], to send message to our Slack
-  account.
+* `workdir` – A local path available only to the currently running action. It is
+  not shared with any other actions, or other instances of the same action.
 
-* `trello` - The preconfigured [ruby-trello][] library, ready to be used to
-  perform actions on boards to which the specified auth token has access.
-
-* `action` – **required** method, called when executing your action. Your action
-  script should start and end here.
-
-* `payload` - The GitHub payload converted to a Ruby Hash. Use this to get
+* `payload` – The GitHub payload converted to a Ruby Hash. Use this to get
   contextual information related to the event you are performing an action on.
 
 * `repository_name` – The GitHub repository name (if available) of the event
@@ -109,6 +101,23 @@ Several helper methods exist to use in an action:
 
 * `day_period` – The current period of the day (morning, afternoon, evening,
   night).
+
+### Action Helpers
+
+Several helper methods exist to use in an action:
+
+* `gh` – The [github client][], which is already authenticated to perform
+  actions against the GitHub API. This API has great power, and thus bears great
+  responsibility, use it wisely.
+
+* `slack` – A preconfigured [slack notifier][], to send message to our Slack
+  account.
+
+* `trello` – The preconfigured [ruby-trello][] library, ready to be used to
+  perform actions on boards to which the specified auth token has access.
+
+* `action` – **required** method, called when executing your action. Your action
+  script should start and end here.
 
 [the name of the event]: https://developer.github.com/webhooks/#events
 [octokit]: https://github.com/octokit/octokit.rb
