@@ -1,5 +1,5 @@
 #!/bin/sh
-set -au
+set -aeu
 
 GIT_COMMIT=$(git rev-parse --short @)
 
