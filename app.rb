@@ -3,13 +3,14 @@
 ENV['TZ'] ||= 'UTC'
 
 %w[
-  OCTOKIT_ACCESS_TOKEN
-  WEBHOOK_SECRET_TOKEN
-  SLACK_WEBHOOK_URL
   GITHUB_SELF_NAME
+  OCTOKIT_ACCESS_TOKEN
+  RUBYGEMS_API_KEY
+  SLACK_WEBHOOK_URL
   TRELLO_DEVELOPER_PUBLIC_KEY
   TRELLO_MEMBER_TOKEN
   TRELLO_SELF_ID
+  WEBHOOK_SECRET_TOKEN
 ].each { |env| raise LoadError, "missing: #{env}" if ENV[env].to_s.empty? }
 
 $LOAD_PATH.unshift(File.join(__dir__, 'lib'))
@@ -65,6 +66,7 @@ module Hubbit
       add %w[events generic], GenericEventsResource
       add %w[events github], GithubEventsResource
       add %w[events trello], TrelloEventsResource
+      add %w[events rubygems], RubygemsEventsResource
     end
 
     app.configure do |config|
