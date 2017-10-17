@@ -6,6 +6,8 @@ require 'octokit'
 require 'slack-notifier'
 require 'trello'
 
+require 'hubbit/git/repository'
+
 module Hubbit
   module Source
     # Base
@@ -62,6 +64,11 @@ module Hubbit
             username: 'Hubbit',
             icon_emoji: ':blendle:'
           )
+        end
+
+        # :reek:UtilityFunction
+        def local_repository(repo_name)
+          Git::Repository.new(name: repo_name, workdir: workdir, gh: gh)
         end
 
         def day_period

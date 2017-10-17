@@ -123,8 +123,46 @@ Several helper methods exist to use in an action:
 * `action` – **required** method, called when executing your action. Your action
   script should start and end here.
 
+* `local_repository(name)` – If called with an `ORG/REPO` argument, it will 
+  clone the repository to a temporary location, giving you the possibility to
+  work with the repository locally, and potentially pushing up changes. For more
+  details, see the _Local Git Access_ chapter next.
+
+### Local Git Access
+
+When using the `local_repository` helper, you can access a Git repository
+locally while an action is running.
+
+Calling the helper returns a `Git::Repository` object you can use. It exposes
+the following methods: 
+
+* `fetch` – retrieve git details from the remote Git server
+
+* `exists?` – if passed in a filename, returns if that file exists
+
+* `checkout` – If passed in a Git refs, checks out that ref. If it does not
+  exist, a branch with that name is created.
+
+* `execute` – If passed a string, that string is executed in a shell within the
+  path of the repository.
+
+* `modified?` – If passed in a filename, returns a boolean, indicating if the
+  file has been changed (`git status`)
+
+* `stage` – If passed in a filename, stages that file to be committed.
+
+* `commit` – Requires a `message` keyword argument, commits the current staged
+  files to the currently checked-out branch
+
+* `push` – pushes the current branch to the remote (using the same branch name)
+
+See [`lib/git/repository.rb`](lib/git/repository.rb) for some other helpers that
+could be useful to you. If all else fails, you can use the `repo` method, which
+gives access to the underlying [`Rugged::Repository`][rr] object.
+
 [the name of the event]: https://developer.github.com/webhooks/#events
 [octokit]: https://github.com/octokit/octokit.rb
 [ruby-trello]: https://github.com/jeremytregunna/ruby-trello
 [github client]: https://github.com/octokit/octokit.rb
 [slack notifier]: https://github.com/stevenosloan/slack-notifier
+[rr]: http://www.rubydoc.info/github/libgit2/rugged/Rugged/Repository

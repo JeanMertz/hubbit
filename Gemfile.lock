@@ -120,6 +120,7 @@ GEM
       json
       oauth (>= 0.4.5)
       rest-client (>= 1.8.0)
+    rugged (0.26.0)
     safe_yaml (1.0.4)
     sawyer (0.8.1)
       addressable (>= 2.3.5, < 2.6)
@@ -176,6 +177,7 @@ DEPENDENCIES
   rubocop
   rubocop-rspec
   ruby-trello
+  rugged
   slack-notifier
   sucker_punch
   test-unit
