@@ -30,11 +30,12 @@ module Hubbit
     extend Forwardable
     delegate(payload: :source)
 
-    attr_reader :action_name, :source, :workdir
+    attr_reader :action_name, :source, :action_uuid, :workdir
 
-    def initialize(name:, source:, workdir:)
+    def initialize(name:, source:, uuid:, workdir:)
       @action_name = name
       @source = source
+      @action_uuid = uuid
       @workdir = workdir
 
       source.helpers.each { |helper| extend(helper) }

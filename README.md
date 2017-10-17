@@ -85,6 +85,10 @@ Several variables are available by default inside an action:
 
 * `action_name` – The name of the current action.
 
+* `action_uuid` – A universally unique ID, which can be used if you need to
+  work with shared storage, but want each execution of an action to have its own
+  namespace to work in.
+
 * `workdir` – A local path available only to the currently running action. It is
   not shared with any other actions, or other instances of the same action.
 
