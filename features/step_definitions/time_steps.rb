@@ -2,7 +2,7 @@
 
 require 'timecop'
 
-Given('time is frozen at $time') do |time|
+Given('time is frozen at {string}') do |time|
   Timecop.freeze Time.parse(time).utc
 end
 
