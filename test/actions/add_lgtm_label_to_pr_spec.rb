@@ -51,7 +51,7 @@ describe Action do
     }
 
     states.each do |state, outcome|
-      it "returns #{outcome} when provided with #{state}" do # rubocop:disable RSpec/ExampleLength
+      it "returns #{outcome} when provided with #{state}" do
         action.stub :unlabeled_event?, state[0] do
           action.stub :no_lgtm_label?, state[1] do
             action.stub :count_matched?, state[2] do
@@ -66,7 +66,7 @@ describe Action do
   end
 
   describe '#action' do
-    it 'calls correct methods' do # rubocop:disable RSpec/ExampleLength
+    it 'calls correct methods' do
       gh = Minitest::Mock.new
       gh.expect :add_labels_to_an_issue, true, ['repo', 0, ['lgtm']]
 
@@ -124,7 +124,7 @@ describe Action do
     }
 
     states.each do |state, outcome|
-      it "returns #{outcome} when provided with #{state}" do # rubocop:disable RSpec/ExampleLength
+      it "returns #{outcome} when provided with #{state}" do
         action.stub :lgtm_reactions, state[0] do
           action.stub :lgtm_comments, state[1] do
             action.stub :count, state[2] do
@@ -171,7 +171,7 @@ describe Action do
       end
     end
 
-    it 'uses default config if no config provided' do # rubocop:disable RSpec/ExampleLength
+    it 'uses default config if no config provided' do
       action.stub :comment_to_words, ->(a) { a } do
         action.stub :config, {} do
           action.stub :default_comment_styles, %w[d e f] do
@@ -193,7 +193,7 @@ describe Action do
   end
 
   describe '#lgtm_comments' do
-    it 'returns the correct lgtm comments' do # rubocop:disable RSpec/ExampleLength
+    it 'returns the correct lgtm comments' do
       gh = Minitest::Mock.new
       comment1 = { body: ':+1:', user: { login: 'bart' } }
       comment2 = { body: 'nope', user: { login: 'ned' } }
@@ -228,7 +228,7 @@ describe Action do
   end
 
   describe '#lgtm_reactions' do
-    it 'correctly calls (cached) gh#issue_reactions' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls (cached) gh#issue_reactions' do
       gh = Minitest::Mock.new
       gh.expect :issue_reactions, true, ['repo', 0, { content: '+1' }]
 
@@ -239,9 +239,9 @@ describe Action do
       end
     end
 
-    it 'returns empty array on Octokit::NotFound' do # rubocop:disable RSpec/ExampleLength
+    it 'returns empty array on Octokit::NotFound' do
       gh = Minitest::Mock.new
-      def gh.issue_reactions(_, _, _)
+      def gh.issue_reactions(_repo, _number, _options)
         raise Octokit::NotFound
       end
 
@@ -258,7 +258,7 @@ describe Action do
       end
     end
 
-    it 'uses gh#labels_for_issue if payload is empty' do # rubocop:disable RSpec/ExampleLength
+    it 'uses gh#labels_for_issue if payload is empty' do
       def action.retriable(*)
         yield
       end

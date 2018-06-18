@@ -28,7 +28,7 @@ describe Action do
     }
 
     states.each do |state, outcome|
-      it "returns #{outcome} when provided with #{state}" do # rubocop:disable RSpec/ExampleLength
+      it "returns #{outcome} when provided with #{state}" do
         action.stub :pr, 'state' => state[0] do
           action.stub :action_enabled?, state[1] do
             action.stub :pr_opened?, state[2] do
@@ -45,7 +45,7 @@ describe Action do
   describe '#action' do
     # TODO: Find a way to test this without having to rely on functionality of
     #       external methods.
-    it 'calls correct methods' do # rubocop:disable RSpec/ExampleLength
+    it 'calls correct methods' do
       gh = Minitest::Mock.new
       gh.expect :close_pull_request, true, ['repo', 0]
       gh.expect :add_comment, true, ['repo', 0, 'hello world']
@@ -60,7 +60,7 @@ describe Action do
   end
 
   describe '#close_pr' do
-    it 'correctly calls gh#close_pull_request' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls gh#close_pull_request' do
       gh = Minitest::Mock.new
       gh.expect :close_pull_request, true, ['repo', 0]
       action.stub :gh, gh do
@@ -71,7 +71,7 @@ describe Action do
   end
 
   describe '#mention_pr_owner' do
-    it 'correctly calls gh#add_comment' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls gh#add_comment' do
       gh = Minitest::Mock.new
       gh.expect :add_comment, true, ['repo', 0, 'hello world']
       action.stub :comment, 'hello world' do

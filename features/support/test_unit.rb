@@ -12,9 +12,7 @@ World(Mocha::API)
 Before { mocha_setup }
 
 After do
-  begin
-    mocha_verify
-  ensure
-    mocha_teardown
-  end
+  mocha_verify
+ensure
+  mocha_teardown
 end

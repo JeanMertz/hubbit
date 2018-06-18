@@ -13,6 +13,7 @@ module Git
   class Repository
     attr_reader :name, :workdir, :gh
 
+    # rubocop:disable Naming/UncommunicativeMethodParamName
     def initialize(name:, workdir:, gh:)
       @name = name
       @workdir = workdir
@@ -20,6 +21,7 @@ module Git
 
       fetch
     end
+    # rubocop:enable Naming/UncommunicativeMethodParamName
 
     def fetch
       repo.fetch('origin', credentials: CREDENTIALS)

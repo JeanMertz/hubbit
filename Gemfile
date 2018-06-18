@@ -27,7 +27,6 @@ group :development, :test do
   gem 'pry'
   gem 'reek'
   gem 'rubocop'
-  gem 'rubocop-rspec'
   gem 'timecop'
 end
 

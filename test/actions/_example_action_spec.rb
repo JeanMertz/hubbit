@@ -22,7 +22,7 @@ describe Action do
   end
 
   describe '#action' do
-    it 'calls correct methods' do # rubocop:disable RSpec/ExampleLength
+    it 'calls correct methods' do
       gh = Minitest::Mock.new
       gh.expect :add_labels_to_an_issue, true, ['repo', 0, ['size/S']]
 

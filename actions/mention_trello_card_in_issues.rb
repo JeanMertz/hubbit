@@ -49,7 +49,7 @@ private
 def comment
   <<~EOF
     This #{issue_or_pr} was just mentioned in the Trello card "[#{card_name}](#{card_link})" on the [#{board_name}](#{board_link}) board.
-EOF
+  EOF
 end
 
 def trello_card_mentioned?

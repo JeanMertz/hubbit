@@ -50,5 +50,5 @@ def comment
     Together we can improve our code quality and development flow.
 
     *Happy Hackin'!*
-EOF
+  EOF
 end

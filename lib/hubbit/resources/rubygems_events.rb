@@ -8,7 +8,7 @@ module Hubbit
   # WebMachine resource to handle Rubygems events
   #
   class RubygemsEventsResource < EventsResource
-    def is_authorized?(_) # rubocop:disable Naming/PredicateName
+    def is_authorized?(_header) # rubocop:disable Naming/PredicateName
       expected_token = Digest::SHA256.new
       expected_token << [event_name, gem_info['version'], ENV['RUBYGEMS_API_KEY']].join('')
 

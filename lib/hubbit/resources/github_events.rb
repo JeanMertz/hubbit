@@ -8,7 +8,7 @@ module Hubbit
   # WebMachine resource to handle GitHub events
   #
   class GithubEventsResource < EventsResource
-    def is_authorized?(_) # rubocop:disable Naming/PredicateName
+    def is_authorized?(_header) # rubocop:disable Naming/PredicateName
       hex = OpenSSL::HMAC.hexdigest(
         OpenSSL::Digest.new('sha1'),
         ENV['WEBHOOK_SECRET_TOKEN'],

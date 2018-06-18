@@ -40,7 +40,7 @@ module Hubbit
         end
 
         def hubbit_config
-          @config ||= begin
+          @hubbit_config ||= begin
             options = { idBoards: board_id, cards_limit: 1, modelTypes: 'cards' }
             return {} unless (card = trello::Action.search('.hubbit.yml', options)['cards'].first)
 

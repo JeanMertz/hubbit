@@ -77,7 +77,7 @@ def lgtm_users
 end
 
 def lgtm_comments
-  @comments ||= gh
+  @lgtm_comments ||= gh
     .issue_comments(repository_name, issue_number)
     .select { |comment| (comment_to_words(comment[:body]) - lgtm_comment_styles).empty? }
     .uniq { |comment| comment[:user][:login] }

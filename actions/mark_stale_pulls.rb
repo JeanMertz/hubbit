@@ -3,7 +3,7 @@
 # This action adds a "stale" label to PRs that have been inactive for too long.
 # It will also inform the author how to handle such a situation.
 
-include Hubbit::Source::GitHub::ActionHelpers
+include Hubbit::Source::GitHub::ActionHelpers # rubocop:disable Style/MixinUsage
 
 STALE_PULL_LABEL = 'stale'
 STALE_PERIOD = 7 * 24 * 60 * 60 # 7 days ago
@@ -25,23 +25,19 @@ private
 
 def add_stale_labels
   unprocessed_stale_pulls.each do |pull|
-    begin
-      add_label_to_issue(pull.base.repo.full_name, pull.number, STALE_PULL_LABEL, 'AFAFAF')
-    rescue Octokit::NotFound
-      true # we have no access to this repository, moving on...
-    end
+    add_label_to_issue(pull.base.repo.full_name, pull.number, STALE_PULL_LABEL, 'AFAFAF')
+  rescue Octokit::NotFound
+    true # we have no access to this repository, moving on...
   end
 end
 
 def mention_pr_owners
   unprocessed_stale_pulls.each do |pull|
-    begin
-      next if pull_has_stale_comment?(pull)
+    next if pull_has_stale_comment?(pull)
 
-      gh.add_comment(pull.base.repo.full_name, pull.number, comment(pull))
-    rescue Octokit::NotFound
-      true # we have no access to this repository, moving on...
-    end
+    gh.add_comment(pull.base.repo.full_name, pull.number, comment(pull))
+  rescue Octokit::NotFound
+    true # we have no access to this repository, moving on...
   end
 end
 
@@ -65,11 +61,11 @@ def comment(pull)
     Together we can improve our code quality and development flow.
 
     *Happy Hackin'!*
-EOF
+  EOF
 end
 
 def unprocessed_stale_pulls
-  @pulls ||= begin
+  @unprocessed_stale_pulls ||= begin
     pulls = gh.repos(nil, sort: 'pushed', direction: 'desc', per_page: 1000)
     pulls.map! { |repo| repo.rels[:pulls].get(uri: { state: 'open' }).data }
     pulls.flatten!

@@ -32,7 +32,7 @@ describe Action do
     }
 
     states.each do |state, outcome|
-      it "returns #{outcome} when provided with #{state}" do # rubocop:disable RSpec/ExampleLength
+      it "returns #{outcome} when provided with #{state}" do
         action.stub :payload, state[0] do
           action.stub :services_team_name, state[1] do
             action.stub :labels_mismatch?, state[2] do
@@ -45,7 +45,7 @@ describe Action do
   end
 
   describe '#action' do
-    it 'calls correct methods' do # rubocop:disable RSpec/ExampleLength
+    it 'calls correct methods' do
       labels = {}
       action.class.stub_const :LABELS, 'S' => 0, 'M' => 1, 'L' => 2 do
         action.stub :add_label, ->(k, v) { labels[k] = v } do
@@ -64,7 +64,7 @@ describe Action do
       end
     end
 
-    it 'adds label if label is missing' do # rubocop:disable RSpec/ExampleLength
+    it 'adds label if label is missing' do
       gh = Minitest::Mock.new
       gh.expect :add_label, true, %w[repo wip red]
 
@@ -96,7 +96,7 @@ describe Action do
   end
 
   describe '#remote_labels' do
-    it 'returns (cached) remote labels' do # rubocop:disable RSpec/ExampleLength
+    it 'returns (cached) remote labels' do
       label = Minitest::Mock.new
       label.expect :name, 'wip'
 

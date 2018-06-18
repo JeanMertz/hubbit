@@ -21,7 +21,7 @@ SLACK_POSTS = {} # rubocop:disable Style/MutableConstant
 # sending of messages.
 #
 class NoOpHTTPClient
-  def self.post(_, body = {})
+  def self.post(_uri, body = {})
     data = JSON.parse(body[:payload])
 
     text = [data['text']]

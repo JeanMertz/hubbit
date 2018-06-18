@@ -12,7 +12,7 @@ Lint/AmbiguousBlockAssociation:
     - 'features/step_definitions/action_steps.rb'
 
 # Offense count: 3
-Lint/RescueWithoutErrorClass:
+Style/RescueStandardError:
   Exclude:
     - 'actions/mention_trello_card_in_issues.rb'
     - 'features/support/vcr.rb'

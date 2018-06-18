@@ -37,7 +37,7 @@ def message
 
     it looks like the weather will be #{forecast['hourly']['summary'].downcase}
     Enjoy your day with lots of _happy hackin'_!
-EOF
+  EOF
 end
 
 def xkcd_message
@@ -45,7 +45,7 @@ def xkcd_message
     By the way, today is XKCD day! Enjoy.
 
     https://xkcd.com/#{xkcd['num']}
-EOF
+  EOF
 end
 
 def xkcd_day?

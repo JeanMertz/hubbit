@@ -80,7 +80,7 @@ describe Action do
   end
 
   describe '#mark_success!' do
-    it 'correctly calls #create_status' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls #create_status' do
       gh = Minitest::Mock.new
       gh.expect :create_status, true, [
         'repo',
@@ -101,7 +101,7 @@ describe Action do
   end
 
   describe '#mark_pending!' do
-    it 'correctly calls #create_status' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls #create_status' do
       gh = Minitest::Mock.new
       gh.expect :create_status, true, [
         'repo',
@@ -122,7 +122,7 @@ describe Action do
   end
 
   describe '#create_status' do
-    it 'correctly calls #gh' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls #gh' do
       gh = Minitest::Mock.new
       gh.expect :create_status, true, [
         'repo',
@@ -149,7 +149,7 @@ describe Action do
   end
 
   describe '#labels' do
-    it 'correctly calls #gh' do # rubocop:disable RSpec/ExampleLength
+    it 'correctly calls #gh' do
       label = Minitest::Mock.new
       label.expect :name, 'wip'
 

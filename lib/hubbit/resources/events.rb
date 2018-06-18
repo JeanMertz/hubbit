@@ -34,9 +34,9 @@ module Hubbit
       true
     end
 
-    def handle_exception(e)
+    def handle_exception(exception)
       ref = SecureRandom.hex(3)
-      Hubbit.logger.error("[#{ref}] Exception occurred: #{e}")
+      Hubbit.logger.error("[#{ref}] Exception occurred: #{exception}")
       e.backtrace.each { |line| Hubbit.logger.error("[#{ref}] #{line}") }
     end
 

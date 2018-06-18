@@ -31,7 +31,7 @@ require 'hubbit/resources/events'
 
 # :no-doc:
 class CustomFormater < Logger::Formatter
-  def call(_, time, _, msg)
+  def call(_severity, time, _progname, msg)
     "#{time} - #{msg2str(msg)}\n"
   end
 end

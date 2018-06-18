@@ -10,7 +10,7 @@ Then(/^the slack notification containing body "([^"]*)" has( not)? fired in "([^
   if negate
     assert !SLACK_POSTS["##{channel}"].to_s.include?(body)
   else
-    assert SLACK_POSTS.keys.include?("##{channel}")
+    assert SLACK_POSTS.key?("##{channel}")
     assert SLACK_POSTS["##{channel}"].delete("\u200b").include?(body)
   end
 end
