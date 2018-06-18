@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: bot
-        image: eu.gcr.io/bnl-blendle/hubbit:{{ GIT_COMMIT }}
+        image: eu.gcr.io/bnl-blendle/hubbit:{{ env "GIT_COMMIT" }}
         command: ["bundle", "exec", "puma", "-t4:8", "-w3", "--preload", "-p80"]
         resources:
           limits:
@@ -70,7 +70,7 @@ spec:
             path: /health
             port: 80
       - name: cron
-        image: eu.gcr.io/bnl-blendle/hubbit:{{ GIT_COMMIT }}
+        image: "eu.gcr.io/bnl-blendle/hubbit:{{ env "GIT_COMMIT" }}"
         command: ["./config/start-cron.sh"]
 
 ---
@@ -105,9 +105,9 @@ kind: Secret
 metadata:
   name: hubbit
 data:
-  octokit-access-token: {{ OCTOKIT_ACCESS_TOKEN | b64enc }}
-  webhook-secret-token: {{ WEBHOOK_SECRET_TOKEN | b64enc }}
-  slack-webhook-url: {{ SLACK_WEBHOOK_URL | b64enc }}
-  trello-developer-public-key: {{ TRELLO_DEVELOPER_PUBLIC_KEY | b64enc }}
-  trello-member-token: {{ TRELLO_MEMBER_TOKEN | b64enc }}
-  rubygems-api-key: {{ RUBYGEMS_API_KEY | b64enc }}
+  octokit-access-token: {{ env "OCTOKIT_ACCESS_TOKEN" | b64enc }}
+  webhook-secret-token: {{ env "WEBHOOK_SECRET_TOKEN" | b64enc }}
+  slack-webhook-url: {{ env "SLACK_WEBHOOK_URL" | b64enc }}
+  trello-developer-public-key: {{ env "TRELLO_DEVELOPER_PUBLIC_KEY" | b64enc }}
+  trello-member-token: {{ env "TRELLO_MEMBER_TOKEN" | b64enc }}
+  rubygems-api-key: {{ env "RUBYGEMS_API_KEY" | b64enc }}
