@@ -126,7 +126,7 @@ GEM
       json
       oauth (>= 0.4.5)
       rest-client (>= 1.8.0)
-    rugged (0.27.1)
+    rugged (0.27.5)
     safe_yaml (1.0.4)
     sawyer (0.8.1)
       addressable (>= 2.3.5, < 2.6)
