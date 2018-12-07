@@ -119,11 +119,11 @@ module Git
 
     def repo
       @repo ||= begin
-        Rugged::Repository.new(path)
-      rescue StandardError
-        FileUtils.rm_rf(path)
-        Rugged::Repository.clone_at(github_url, path, credentials: CREDENTIALS)
-      end
+                  Rugged::Repository.new(path)
+                rescue StandardError
+                  FileUtils.rm_rf(path)
+                  Rugged::Repository.clone_at(github_url, path, credentials: CREDENTIALS)
+                end
     end
 
     def path
