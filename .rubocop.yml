@@ -21,3 +21,6 @@ Layout/MultilineMethodCallIndentation:
 Metrics/BlockLength:
   Exclude:
   - 'test/actions/*'
+
+Layout/AlignHash:
+  Enabled: false

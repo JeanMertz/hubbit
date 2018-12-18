@@ -31,6 +31,7 @@ end
 
 Then(/^these actions should( not)? have fired:$/) do |negate, table|
   next unless defined?(TESTLOG)
+
   string = negate ? 'skipped' : 'RUNNING'
 
   table.hashes.each do |row|

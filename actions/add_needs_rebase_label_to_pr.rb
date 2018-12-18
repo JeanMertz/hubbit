@@ -33,6 +33,7 @@ def retrieve_mergeable_status
     pr = gh.pull(repository_name, issue_number)
 
     return pr.mergeable unless pr.mergeable.nil?
+
     sleep 2
   end
 
