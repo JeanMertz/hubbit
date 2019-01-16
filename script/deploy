@@ -1,0 +1,32 @@
+#!/usr/bin/env sh
+set -eu
+
+finish() {
+    rm kubernetes.yml.template
+}
+trap finish EXIT
+
+export ENV=${1:-local}
+
+if ! command -v epp > /dev/null 2>&1; then
+    echo 'epp is required to deploy locally.' >&2
+    echo 'You can install it using the following command:' >&2
+    echo >&2
+    echo '  go get github.com/blendle/epp' >&2
+    echo >&2
+fi
+
+case $ENV in
+  development|production) ;;
+  *)
+    echo "Invalid environment $ENV. (use development, production)" >& 2
+    exit 1
+    ;;
+esac
+
+cd "$(dirname "$0")/.."
+
+. ./config/deploy/environment.sh
+
+cat ./config/deploy/resources/*.yml > kubernetes.yml.template
+epp kubernetes.yml.template | kubectl apply --namespace=hubbit-${ENV} -f- --record
