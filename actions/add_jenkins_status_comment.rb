@@ -11,7 +11,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  pr_build?
+  pr_build? && !successful_build?
 end
 
 def trigger_if_not_opted_in
@@ -43,7 +43,7 @@ def comment
   <<~COMMENT
     Hey,
 
-    Your build on the CI failed!
+    Your build on the CI failed! (build result: #{build_result})
 
     Click [here](#{build_url}) to view more information
 
@@ -78,8 +78,16 @@ def pr_build?
   issue_number.is_a? Integer
 end
 
+def successful_build?
+  build_result == 'SUCCESS'
+end
+
 def job_name
   payload.fetch('job_name')
+end
+
+def build_result
+  payload.fetch('build_result')
 end
 
 # :reek:FeatureEnvy

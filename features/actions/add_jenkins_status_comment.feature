@@ -5,7 +5,7 @@ Feature: add_jenkins_status_comment
       {
         "build_id": "11",
         "build_url": "https://ci.blendle.io/job/blendle/job/blendle-trending-android/job/PR-3728/11/",
-        "build_result": "SUCCESS",
+        "build_result": "FAILURE",
         "build_number": "11",
         "job_name": "blendle/blendle-trending-android/PR-3728"
       }

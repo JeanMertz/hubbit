@@ -15,13 +15,19 @@ describe Action do
 
   describe '#trigger_if_true' do
     it 'only triggers when the build is a PR-merge build' do
-      action.stub(:payload, 'job_name' => 'blendle/test/PR-1') do
+      action.stub(:payload, 'job_name' => 'blendle/test/PR-1', 'build_result' => 'FAILURE') do
         action.trigger_if_true.must_equal true
       end
     end
 
     it 'does not trigger on regular branches' do
-      action.stub(:payload, 'job_name' => 'blendle/test/master') do
+      action.stub(:payload, 'job_name' => 'blendle/test/master', 'build_result' => 'FAILURE') do
+        action.trigger_if_true.must_equal false
+      end
+    end
+
+    it 'does not trigger on successful builds' do
+      action.stub(:payload, 'job_name' => 'blendle/test/master', 'build_result' => 'SUCCESS') do
         action.trigger_if_true.must_equal false
       end
     end
@@ -78,7 +84,7 @@ describe Action do
       <<~COMMENT
         Hey,
 
-        Your build on the CI failed!
+        Your build on the CI failed! (build result: FAILURE)
 
         Click [here](#{build_url}) to view more information
 
@@ -113,10 +119,15 @@ describe Action do
 
     it 'posts a valid comment to Github' do
       gh = Minitest::Mock.new
-
       gh.expect :add_comment, true, ['blendle/test', 1, comment]
 
-      action.stub(:payload, 'job_name' => 'blendle/test/PR-1', 'build_url' => build_url) do
+      event_payload = {
+        'job_name' => 'blendle/test/PR-1',
+        'build_url' => build_url,
+        'build_result' => 'FAILURE'
+      }
+
+      action.stub(:payload, event_payload) do
         action.stub(:gh, gh) do
           action.action
         end
