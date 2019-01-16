@@ -11,7 +11,7 @@ def trigger_if_event
 end
 
 def trigger_if_true
-  pr_build? && !successful_build?
+  pr_build? && !successful_build? && repository_name == 'blendle/test'
 end
 
 def trigger_if_not_opted_in
