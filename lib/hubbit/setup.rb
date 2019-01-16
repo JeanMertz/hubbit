@@ -6,12 +6,15 @@ require 'trello'
 
 # required ENV values
 %w[
-  JENKINS_USER_NAME
+  GITHUB_SELF_NAME
   JENKINS_API_TOKEN
+  JENKINS_USER_NAME
   OCTOKIT_ACCESS_TOKEN
+  RUBYGEMS_API_KEY
   SLACK_WEBHOOK_URL
   TRELLO_DEVELOPER_PUBLIC_KEY
   TRELLO_MEMBER_TOKEN
+  TRELLO_SELF_ID
   WEBHOOK_SECRET_TOKEN
 ].each { |env| raise LoadError, "missing env variable: #{env}" if ENV[env].to_s.empty? }
 
