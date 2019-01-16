@@ -33,11 +33,18 @@ spec:
           value: blendle-hubbit
         - name: TRELLO_SELF_ID
           value: 57102186ef0f14f904c26e6b
+        - name: JENKINS_USER_NAME
+          value: blendle-hubbit
         - name: OCTOKIT_ACCESS_TOKEN
           valueFrom:
             secretKeyRef:
               name: hubbit
               key: octokit-access-token
+        - name: JENKINS_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hubbit
+              key: jenkins-api-token
         - name: WEBHOOK_SECRET_TOKEN
           valueFrom:
             secretKeyRef:
@@ -106,6 +113,7 @@ metadata:
   name: hubbit
 data:
   octokit-access-token: {{ env "OCTOKIT_ACCESS_TOKEN" | b64enc }}
+  jenkins-api-token: {{ env "JENKINS_API_TOKEN" | b64enc }}
   webhook-secret-token: {{ env "WEBHOOK_SECRET_TOKEN" | b64enc }}
   slack-webhook-url: {{ env "SLACK_WEBHOOK_URL" | b64enc }}
   trello-developer-public-key: {{ env "TRELLO_DEVELOPER_PUBLIC_KEY" | b64enc }}
