@@ -38,25 +38,28 @@ end
 
 def comment
   log_lines = fetch_log_lines
-  last_ten_log_lines = log_lines.pop(10).join("\n")
-  collapsed_log = log_lines.pop(100).join("\n")
+  last_ten_log_lines = log_lines.last(10).join("\n")
+  collapsed_log = log_lines.last(100).join("\n")
   <<~COMMENT
     Hey,
 
-    Your build on the CI failed! (build result: #{build_result})
+    Your last build failed with status `#{build_result}` on our CI.
 
-    Click [here](#{build_url}) to view more information
+    You can [view more information](#{build_url}) about your build or go directly to [the full log output](#{console_full_url}).
+    I’ve also inlined some context below, for your convenience.
 
-    Current log:
-    <details><summary>Click to expand log</summary>
-    [Click for full log](#{console_full_url})
+    Last 10 log lines:
+
+    ```
+    #{last_ten_log_lines}
+    ```
+
+    <details><summary>Click here to see the last 100 lines</summary>
+
     ```
     #{collapsed_log}
     ```
     </details>
-    ```
-    #{last_ten_log_lines}
-    ```
   COMMENT
 end
 

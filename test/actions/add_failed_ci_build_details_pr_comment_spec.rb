@@ -64,9 +64,9 @@ describe Action do
 
     let(:console_full_url) { build_url + 'consoleFull' }
     let(:console_text_url) { build_url + 'consoleText' }
-    let(:collapsed_log) { 4.upto(103).map(&:to_s).join("\n") }
+    let(:collapsed_log) { 14.upto(103).map(&:to_s).join("\n") }
     let(:last_ten_log_lines) do
-      <<~LOG
+      log = <<~LOG
         104
         105
         106
@@ -78,26 +78,31 @@ describe Action do
         BUILD FAILED in 56s
         117 actionable tasks: 22 executed, 95 up-to-date
       LOG
+      log.strip
     end
 
     let(:comment) do
       <<~COMMENT
         Hey,
 
-        Your build on the CI failed! (build result: FAILURE)
+        Your last build failed with status `FAILURE` on our CI.
 
-        Click [here](#{build_url}) to view more information
+        You can [view more information](#{build_url}) about your build or go directly to [the full log output](#{console_full_url}).
+        I’ve also inlined some context below, for your convenience.
 
-        Current log:
-        <details><summary>Click to expand log</summary>
-        [Click for full log](#{console_full_url})
+        Last 10 log lines:
+
+        ```
+        #{last_ten_log_lines}
+        ```
+
+        <details><summary>Click here to see the last 100 lines</summary>
+
         ```
         #{collapsed_log}
+        #{last_ten_log_lines}
         ```
         </details>
-        ```
-        #{last_ten_log_lines.strip}
-        ```
       COMMENT
     end
 
