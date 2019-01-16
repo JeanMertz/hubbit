@@ -1,0 +1,126 @@
+# frozen_string_literal: true
+
+require_relative '../test_helper'
+require 'excon'
+
+describe Action do
+  subject { Class.new(Action).new('add_jenkins_status_comment') }
+  let(:action) { subject }
+
+  describe '#trigger_if_event' do
+    it 'returns the accepted event types' do
+      action.trigger_if_event.must_equal 'generic.jenkins_build_status'
+    end
+  end
+
+  describe '#trigger_if_true' do
+    it 'only triggers when the build is a PR-merge build' do
+      action.stub(:payload, 'job_name' => 'blendle/test/PR-1') do
+        action.trigger_if_true.must_equal true
+      end
+    end
+
+    it 'does not trigger on regular branches' do
+      action.stub(:payload, 'job_name' => 'blendle/test/master') do
+        action.trigger_if_true.must_equal false
+      end
+    end
+  end
+
+  describe '#branch_name' do
+    it 'parses the branch name from the job name' do
+      action.stub(:payload, 'job_name' => 'blendle/test/PR-1') do
+        action.branch_name.must_equal 'PR-1'
+      end
+    end
+  end
+
+  describe '#repository_name' do
+    it 'parses the repository name from the job name' do
+      action.stub(:payload, 'job_name' => 'blendle/test/PR-1') do
+        action.repository_name.must_equal 'blendle/test'
+      end
+    end
+  end
+
+  describe '#issue_number' do
+    it 'parses the PR number from the job name' do
+      action.stub(:payload, 'job_name' => 'blendle/test/PR-1') do
+        action.issue_number.must_equal 1
+      end
+    end
+  end
+
+  describe '#action' do
+    let(:build_url) do
+      'https://ci.example.org/job/blendle/job/test/job/PR-1/1/'
+    end
+
+    let(:console_full_url) { build_url + 'consoleFull' }
+    let(:console_text_url) { build_url + 'consoleText' }
+    let(:collapsed_log) { 4.upto(103).map(&:to_s).join("\n") }
+    let(:last_ten_log_lines) do
+      <<~LOG
+        104
+        105
+        106
+        107
+        108
+        109
+        110
+
+        BUILD FAILED in 56s
+        117 actionable tasks: 22 executed, 95 up-to-date
+      LOG
+    end
+
+    let(:comment) do
+      <<~COMMENT
+        Hey,
+
+        Your build on the CI failed!
+
+        Click [here](#{build_url}) to view more information
+
+        Current log:
+        <details><summary>Click to expand log</summary>
+        [Click for full log](#{console_full_url})
+        ```
+        #{collapsed_log}
+        ```
+        </details>
+        ```
+        #{last_ten_log_lines.strip}
+        ```
+      COMMENT
+    end
+
+    before do
+      Excon.defaults[:mock] = true
+
+      Excon.stub({
+                   url: console_text_url,
+                   user: 'hubbit',
+                   password: 'hubbit-api-key'
+                 },
+                 body: fixture('console_text.log'), status: 200)
+    end
+
+    after do
+      Excon.defaults[:mock] = false
+      Excon.stubs.clear
+    end
+
+    it 'posts a valid comment to Github' do
+      gh = Minitest::Mock.new
+
+      gh.expect :add_comment, true, ['blendle/test', 1, comment]
+
+      action.stub(:payload, 'job_name' => 'blendle/test/PR-1', 'build_url' => build_url) do
+        action.stub(:gh, gh) do
+          action.action
+        end
+      end
+    end
+  end
+end

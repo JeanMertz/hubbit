@@ -1,0 +1,94 @@
+# frozen_string_literal: true
+
+require 'json'
+require 'uri'
+require 'excon'
+
+# Comments on Github whenever a PR merge build fails on Jenkins
+
+def trigger_if_event
+  'generic.jenkins_build_status'
+end
+
+def trigger_if_true
+  pr_build?
+end
+
+def trigger_if_not_opted_in
+  true
+end
+
+def action
+  gh.add_comment(repository_name, issue_number, comment)
+end
+
+def repository_name
+  job_name.rpartition('/').first
+end
+
+def branch_name
+  job_name.rpartition('/').last
+end
+
+def issue_number
+  return unless (pull_request = branch_name.match(/\APR-(\d+)\z/))
+
+  pull_request[1].to_i
+end
+
+def comment
+  log_lines = fetch_log_lines
+  last_ten_log_lines = log_lines.pop(10).join("\n")
+  collapsed_log = log_lines.pop(100).join("\n")
+  <<~COMMENT
+    Hey,
+
+    Your build on the CI failed!
+
+    Click [here](#{build_url}) to view more information
+
+    Current log:
+    <details><summary>Click to expand log</summary>
+    [Click for full log](#{console_full_url})
+    ```
+    #{collapsed_log}
+    ```
+    </details>
+    ```
+    #{last_ten_log_lines}
+    ```
+  COMMENT
+end
+
+private
+
+def build_url
+  payload.fetch('build_url')
+end
+
+def console_text_url
+  URI.join(build_url, 'consoleText').to_s
+end
+
+def console_full_url
+  URI.join(build_url, 'consoleFull').to_s
+end
+
+def pr_build?
+  issue_number.is_a? Integer
+end
+
+def job_name
+  payload.fetch('job_name')
+end
+
+# :reek:FeatureEnvy
+def fetch_log_lines
+  log_body = Excon.get(console_text_url,
+                       user: ENV.fetch('JENKINS_USER_NAME'),
+                       password: ENV.fetch('JENKINS_API_KEY')).body
+
+  lines = log_body.lines.last(500).map(&:rstrip)
+  artifacts_index = lines.rindex('[Pipeline] archiveArtifacts') || -1
+  lines[0...artifacts_index].delete_if { |line| line.start_with?('[Pipeline]') }
+end

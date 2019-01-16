@@ -4,6 +4,17 @@ require 'octokit'
 require 'retriable/core_ext/kernel'
 require 'trello'
 
+# required ENV values
+%w[
+  JENKINS_USER_NAME
+  JENKINS_API_KEY
+  OCTOKIT_ACCESS_TOKEN
+  SLACK_WEBHOOK_URL
+  TRELLO_DEVELOPER_PUBLIC_KEY
+  TRELLO_MEMBER_TOKEN
+  WEBHOOK_SECRET_TOKEN
+].each { |env| raise LoadError, "missing env variable: #{env}" if ENV[env].to_s.empty? }
+
 Trello.configure do |config|
   config.developer_public_key = ENV['TRELLO_DEVELOPER_PUBLIC_KEY']
   config.member_token = ENV['TRELLO_MEMBER_TOKEN']
