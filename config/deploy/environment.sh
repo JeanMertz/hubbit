@@ -1,7 +1,7 @@
 #!/bin/sh
 set -aeu
 
-GIT_COMMIT=$(git rev-parse --short @)
+GIT_COMMIT=$(git rev-parse @)
 
 OCTOKIT_ACCESS_TOKEN=$(pass show services/hubbit/blendle-hubbit/access-token)
 SLACK_WEBHOOK_URL=$(pass show services/hubbit/slack-webhook-url)
