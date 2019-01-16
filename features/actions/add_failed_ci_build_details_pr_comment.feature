@@ -1,4 +1,4 @@
-Feature: add_jenkins_status_comment
+Feature: add_failed_ci_build_details_pr_comment
   Scenario: Trigger action when jenkins notifies hubbit
     When the "generic" event "jenkins_build_status" is triggered:
       """json
@@ -10,5 +10,5 @@ Feature: add_jenkins_status_comment
         "job_name": "blendle/blendle-trending-android/PR-3728"
       }
       """
-    And the action "add_jenkins_status_comment" should have fired
+    And the action "add_failed_ci_build_details_pr_comment" should have fired
     And the status code should be "204"

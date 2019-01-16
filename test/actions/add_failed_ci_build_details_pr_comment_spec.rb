@@ -4,7 +4,7 @@ require_relative '../test_helper'
 require 'excon'
 
 describe Action do
-  subject { Class.new(Action).new('add_jenkins_status_comment') }
+  subject { Class.new(Action).new('add_failed_ci_build_details_pr_comment') }
   let(:action) { subject }
 
   describe '#trigger_if_event' do
