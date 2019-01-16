@@ -45,7 +45,7 @@ def comment
 
     Your last build failed with status `#{build_result}` on our CI.
 
-    You can [view more information](#{build_url}) about your build or go directly to [the full log output](#{console_full_url}).
+    You can [view more information](#{display_url}) about your build or go directly to [the full log output](#{console_full_url}).
     I’ve also inlined some context below, for your convenience.
 
     Last 10 log lines:
@@ -67,6 +67,10 @@ private
 
 def build_url
   payload.fetch('build_url')
+end
+
+def display_url
+  URI.join(build_url, 'display/redirect').to_s
 end
 
 def console_text_url
