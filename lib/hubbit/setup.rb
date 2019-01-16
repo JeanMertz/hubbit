@@ -18,6 +18,9 @@ require 'trello'
   WEBHOOK_SECRET_TOKEN
 ].each { |env| raise LoadError, "missing env variable: #{env}" if ENV[env].to_s.empty? }
 
+Encoding.default_internal = Encoding::UTF_8
+Encoding.default_external = Encoding::UTF_8
+
 Trello.configure do |config|
   config.developer_public_key = ENV['TRELLO_DEVELOPER_PUBLIC_KEY']
   config.member_token = ENV['TRELLO_MEMBER_TOKEN']
