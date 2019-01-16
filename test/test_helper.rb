@@ -63,4 +63,4 @@ def fixture(name)
 end
 
 ENV['JENKINS_USER_NAME'] = 'hubbit'
-ENV['JENKINS_API_KEY'] = 'hubbit-api-key'
+ENV['JENKINS_API_TOKEN'] = 'hubbit-api-token'

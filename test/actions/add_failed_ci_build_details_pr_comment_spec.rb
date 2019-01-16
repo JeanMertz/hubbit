@@ -107,7 +107,7 @@ describe Action do
       Excon.stub({
                    url: console_text_url,
                    user: 'hubbit',
-                   password: 'hubbit-api-key'
+                   password: 'hubbit-api-token'
                  },
                  body: fixture('console_text.log'), status: 200)
     end

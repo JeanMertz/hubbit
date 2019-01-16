@@ -94,7 +94,7 @@ end
 def fetch_log_lines
   log_body = Excon.get(console_text_url,
                        user: ENV.fetch('JENKINS_USER_NAME'),
-                       password: ENV.fetch('JENKINS_API_KEY')).body
+                       password: ENV.fetch('JENKINS_API_TOKEN')).body
 
   lines = log_body.lines.last(500).map(&:rstrip)
   artifacts_index = lines.rindex('[Pipeline] archiveArtifacts') || -1
