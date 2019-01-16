@@ -62,7 +62,6 @@ describe Action do
       'https://ci.example.org/job/blendle/job/test/job/PR-1/1/'
     end
 
-
     let(:display_url) { build_url + 'display/redirect' }
     let(:console_full_url) { build_url + 'consoleFull' }
     let(:console_text_url) { build_url + 'consoleText' }
@@ -85,12 +84,9 @@ describe Action do
 
     let(:comment) do
       <<~COMMENT
-        Hey,
-
-        Your last build failed with status `FAILURE` on our CI.
+        Your last PR build failed with status `FAILURE` on our CI.
 
         You can [view more information](#{display_url}) about your build or go directly to [the full log output](#{console_full_url}).
-        I’ve also inlined some context below, for your convenience.
 
         Last 10 log lines:
 

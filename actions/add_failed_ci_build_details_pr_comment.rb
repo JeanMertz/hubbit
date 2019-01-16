@@ -41,12 +41,9 @@ def comment
   last_ten_log_lines = log_lines.last(10).join("\n")
   collapsed_log = log_lines.last(100).join("\n")
   <<~COMMENT
-    Hey,
-
-    Your last build failed with status `#{build_result}` on our CI.
+    Your last PR build failed with status `#{build_result}` on our CI.
 
     You can [view more information](#{display_url}) about your build or go directly to [the full log output](#{console_full_url}).
-    I’ve also inlined some context below, for your convenience.
 
     Last 10 log lines:
 
