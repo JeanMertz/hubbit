@@ -53,3 +53,14 @@ class Action
     action_name
   end
 end
+
+TEST_DIR = __dir__
+FIXTURE_DIR = File.expand_path('fixtures', TEST_DIR)
+
+# :reek:UtilityFunction
+def fixture(name)
+  File.read(File.expand_path(name, FIXTURE_DIR))
+end
+
+ENV['JENKINS_USER_NAME'] = 'hubbit'
+ENV['JENKINS_API_TOKEN'] = 'hubbit-api-token'

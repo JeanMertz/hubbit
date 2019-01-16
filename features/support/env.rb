@@ -13,6 +13,8 @@ ENV['OCTOKIT_ACCESS_TOKEN']        ||= `pass show services/hubbit/blendle-hubbit
 ENV['TRELLO_DEVELOPER_PUBLIC_KEY'] ||= `pass show services/hubbit/trello-test/developer-public-key`.strip
 ENV['TRELLO_MEMBER_TOKEN']         ||= `pass show services/hubbit/trello-test/member-token`.strip
 ENV['TRELLO_SELF_ID']                = '5710a91e45e087dad3d8cb41'
+ENV['JENKINS_USER_NAME']             = 'hubbit'
+ENV['JENKINS_API_TOKEN']             = 'hubbit-api-token'
 # rubocop:enable Metrics/LineLength
 
 # When running "action" features, and the feature is named after the action,
