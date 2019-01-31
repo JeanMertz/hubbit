@@ -5,17 +5,17 @@ Feature: actions are processed as expected
     And non-Ruby files are not allowed as actions
 
   Scenario: actions are skipped if no ".hubbit.yml" file is found
-    Given I am testing the "add_lgtm_label_to_pr" action
+    Given I am testing the "add_needs_rebase_label_to_pr" action
     And the Hubbit config file does not exist
-    When the "github" event "issue_comment" is triggered:
+    When the "github" event "pull_request" is triggered:
       """json
       {
         "issue": {
-          "number": 2,
+          "number": 5,
           "labels": []
         },
-        "comment": {
-          "body": "lgtm"
+        "pull_request": {
+          "mergeable": false
         },
         "repository": {
           "full_name": "blendle/test"
@@ -25,25 +25,25 @@ Feature: actions are processed as expected
         }
       }
       """
-    Then the action "add_lgtm_label_to_pr" should not have fired
+    Then the action "add_needs_rebase_label_to_pr" should not have fired
     And the status code should be "204"
 
   Scenario: actions are skipped if ".hubbit.yml" file explicitly excludes the action
-    Given I am testing the "add_lgtm_label_to_pr" action
+    Given I am testing the "add_needs_rebase_label_to_pr" action
     And the Hubbit config file contains:
       """yml
       exclude:
-        - add_lgtm_label_to_pr
+        - add_needs_rebase_label_to_pr
       """
     When the "github" event "issue_comment" is triggered:
       """json
       {
         "issue": {
-          "number": 2,
+          "number": 5,
           "labels": []
         },
-        "comment": {
-          "body": "lgtm"
+        "pull_request": {
+          "mergeable": false
         },
         "repository": {
           "full_name": "blendle/test"
@@ -53,26 +53,26 @@ Feature: actions are processed as expected
         }
       }
       """
-    Then the action "add_lgtm_label_to_pr" should not have fired
+    Then the action "add_needs_rebase_label_to_pr" should not have fired
     And the status code should be "204"
 
   @vcr
   Scenario: actions are executed if ".hubbit.yml" file does not exclude the action
-    Given I am testing the "add_lgtm_label_to_pr" action
+    Given I am testing the "add_needs_rebase_label_to_pr" action
     And the Hubbit config file contains:
       """yml
       exclude:
         - add_size_label_to_pr
       """
-    When the "github" event "issue_comment" is triggered:
+    When the "github" event "pull_request" is triggered:
       """json
       {
         "issue": {
-          "number": 2,
+          "number": 5,
           "labels": []
         },
-        "comment": {
-          "body": "lgtm"
+        "pull_request": {
+          "mergeable": false
         },
         "repository": {
           "full_name": "blendle/test"
@@ -82,7 +82,7 @@ Feature: actions are processed as expected
         }
       }
       """
-    Then the action "add_lgtm_label_to_pr" should have fired
+    Then the action "add_needs_rebase_label_to_pr" should have fired
     And the status code should be "204"
 
   @vcr
@@ -125,9 +125,11 @@ Feature: actions are processed as expected
       | delete_default_labels_from_repository |
       | add_labels_to_new_repository          |
 
-  @vcr
   Scenario: actions are skipped if ".hubbit.yml" does not opt-in to specific action
     Given I am testing the "add_lgtm_status_to_pr" action
+    And the Hubbit config file contains:
+      """yml
+      """
     When the "github" event "pull_request" is triggered:
       """json
       {
@@ -149,7 +151,7 @@ Feature: actions are processed as expected
     Then the action "add_lgtm_status_to_pr" should not have fired
     And the status code should be "204"
 
-  @bvr
+  @vcr
   Scenario: exclusive actions are executed on opt-in
     Given I am testing the "add_lgtm_status_to_pr" action
     And the Hubbit config file contains:

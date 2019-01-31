@@ -58,10 +58,13 @@ VCR.configure do |c|
       i.response.headers.delete 'Content-Encoding'
     end
 
-    type, charset = Array(i.response.headers['Content-Type']).join(',').split(';')
+    type, charset = Array(i.response.headers['Content-Type']).join(',').split(';').map(&:strip)
 
     i.response.headers.delete 'Set-Cookie'
-    i.response.body.force_encoding(Regexp.last_match(1)) if charset.match?(/charset=(\S+)/)
+
+    if (encoding = charset[/charset=(\S+)/, 1])
+      i.response.body.force_encoding(encoding)
+    end
 
     bin2ascii.call(i.response.status.message)
 
