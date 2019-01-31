@@ -34,6 +34,5 @@ Naming/HeredocDelimiterNaming:
     - 'actions/add_hard_size_limit_to_pr.rb'
     - 'actions/add_wip_label_to_pr.rb'
     - 'actions/mark_stale_pulls.rb'
-    - 'actions/mention_relevant_pr_reviewers.rb'
     - 'actions/mention_trello_card_in_issues.rb'
     - 'actions/todays_weather_forecast.rb'
