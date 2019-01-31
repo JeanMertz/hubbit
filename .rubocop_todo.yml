@@ -22,11 +22,6 @@ Style/RescueStandardError:
 Metrics/AbcSize:
   Max: 21
 
-# Offense count: 2
-# Configuration parameters: CountComments, ExcludedMethods.
-Metrics/BlockLength:
-  Max: 64
-
 # Offense count: 1
 Metrics/CyclomaticComplexity:
   Max: 7
@@ -42,8 +37,3 @@ Naming/HeredocDelimiterNaming:
     - 'actions/mention_relevant_pr_reviewers.rb'
     - 'actions/mention_trello_card_in_issues.rb'
     - 'actions/todays_weather_forecast.rb'
-
-# Offense count: 1
-Style/AsciiComments:
-  Exclude:
-    - 'actions/add_lgtm_label_to_pr.rb'
