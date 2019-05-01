@@ -54,7 +54,7 @@ GEM
     faraday-http-cache (2.0.0)
       faraday (~> 0.8)
     gherkin (5.1.0)
-    git_diff_parser (3.1.0)
+    git_diff_parser (3.2.0)
     hashdiff (0.3.8)
     http-cookie (1.0.3)
       domain_name (~> 0.5)
