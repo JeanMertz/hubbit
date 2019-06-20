@@ -136,7 +136,7 @@ GEM
     slack-notifier (2.3.2)
     sucker_punch (2.1.2)
       concurrent-ruby (~> 1.0)
-    test-unit (3.3.2)
+    test-unit (3.3.3)
       power_assert
     thread_safe (0.3.6)
     timecop (0.9.1)
