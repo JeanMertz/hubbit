@@ -55,7 +55,7 @@ GEM
       faraday (~> 0.8)
     gherkin (5.1.0)
     git_diff_parser (3.2.0)
-    hashdiff (0.3.8)
+    hashdiff (0.4.0)
     http-cookie (1.0.3)
       domain_name (~> 0.5)
     i18n (0.9.5)
@@ -93,7 +93,7 @@ GEM
     pry-theme (1.2.0)
       coderay (~> 1.1)
     psych (3.1.0)
-    public_suffix (3.0.3)
+    public_suffix (3.1.0)
     puma (3.12.1)
     rack (2.0.7)
     rack-test (1.1.0)
@@ -129,7 +129,7 @@ GEM
       oauth (>= 0.4.5)
       rest-client (>= 1.8.0)
     rugged (0.28.1)
-    safe_yaml (1.0.4)
+    safe_yaml (1.0.5)
     sawyer (0.8.1)
       addressable (>= 2.3.5, < 2.6)
       faraday (~> 0.8, < 1.0)
@@ -156,10 +156,10 @@ GEM
       as-notifications (~> 1.0)
       i18n (>= 0.4.0)
       multi_json
-    webmock (3.5.1)
+    webmock (3.6.0)
       addressable (>= 2.3.6)
       crack (>= 0.3.2)
-      hashdiff
+      hashdiff (>= 0.4.0, < 2.0.0)
 
 PLATFORMS
   ruby
