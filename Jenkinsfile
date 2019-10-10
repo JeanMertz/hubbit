@@ -4,4 +4,8 @@ happyHackin {
     [file: 'Dockerfile', tag: '{{fullGitRef}}'],
     [file: 'Dockerfile.ci', tag: 'ci', onBranch: 'master']
   ]
+
+  deploymentEnvironments = [
+    [name: 'production', cluster: 'blendle']
+  ]
 }
