@@ -7,32 +7,49 @@ http_interactions:
       encoding: US-ASCII
       string: ''
     headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      User-Agent: Ruby
+      Accept: "*/*"
+      User-Agent: "<User-Agent>"
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
   response:
     status:
       code: 200
       message: OK
     headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
+      X-Dns-Prefetch-Control: 'off'
       X-Frame-Options: DENY
+      Strict-Transport-Security: max-age=15552000
+      X-Download-Options: noopen
+      Surrogate-Control: no-store
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      Pragma: no-cache
+      Expires: Thu, 01 Jan 1970 00:00:00
+      X-Content-Type-Options: nosniff
+      Referrer-Policy: strict-origin-when-cross-origin
+      X-Xss-Protection: 1; mode=block
       X-Trello-Version: "<X-Trello-Version>"
       X-Trello-Environment: Production
       Access-Control-Allow-Origin: "*"
       Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      Access-Control-Allow-Headers: Authorization, Accept, Content-Type
+      Access-Control-Expose-Headers: x-rate-limit-api-key-interval-ms, x-rate-limit-api-key-max,
+        x-rate-limit-api-key-remaining, x-rate-limit-api-token-interval-ms, x-rate-limit-api-token-max,
+        x-rate-limit-api-token-remaining
+      X-Rate-Limit-Api-Key-Interval-Ms: '10000'
+      X-Rate-Limit-Api-Key-Max: '300'
+      X-Rate-Limit-Api-Key-Remaining: '299'
+      X-Rate-Limit-Api-Token-Interval-Ms: '10000'
+      X-Rate-Limit-Api-Token-Max: '100'
+      X-Rate-Limit-Api-Token-Remaining: '99'
+      X-Rate-Limit-Member-Interval-Ms: '10000'
+      X-Rate-Limit-Member-Max: '200'
+      X-Rate-Limit-Member-Remaining: '199'
       X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
       Content-Type: application/json; charset=utf-8
       Etag: "<Etag>"
       Vary: Accept-Encoding
       Date: "<Date>"
-      Transfer-Encoding: chunked
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
+      Content-Length: '2133'
+      Connection: keep-alive
     body:
       encoding: UTF-8
       string: |-
@@ -55,6 +72,13 @@ http_interactions:
             {
               "id": "57113c4ef03f3c39483b60ea",
               "badges": {
+                "attachmentsByType": {
+                  "trello": {
+                    "board": 0,
+                    "card": 0
+                  }
+                },
+                "location": false,
                 "votes": 0,
                 "viewingMemberVoted": false,
                 "subscribed": false,
@@ -64,12 +88,14 @@ http_interactions:
                 "comments": 0,
                 "attachments": 0,
                 "description": true,
-                "due": null
+                "due": null,
+                "dueComplete": false
               },
               "checkItemStates": [
 
               ],
               "closed": false,
+              "dueComplete": false,
               "dateLastActivity": "2016-04-18T23:23:13.204Z",
               "desc": "```yml\n---\nnew_card_template:\n  templates:\n    default:\n      description: |\n        **As a** ...\n        **When** ...\n        **I want to** ...\n      checklists:\n      - title: \"AC\"\n        items:\n        - name: copy updated\n        - name: end-to-end tests\n        - name: tested on production\n      - title: \"PRs\"\n```",
               "descData": {
@@ -77,6 +103,7 @@ http_interactions:
                 }
               },
               "due": null,
+              "dueReminder": null,
               "email": null,
               "idBoard": "5710a96c6f3dcbddd31d6ae8",
               "idChecklists": [
@@ -91,24 +118,32 @@ http_interactions:
               ],
               "idShort": 1,
               "idAttachmentCover": null,
-              "manualCoverAttachment": false,
               "labels": [
 
               ],
               "idLabels": [
 
               ],
+              "manualCoverAttachment": false,
               "name": ".hubbit.yml",
               "pos": 65535,
               "shortLink": "e7CpfMg7",
               "shortUrl": "https://trello.com/c/e7CpfMg7",
               "subscribed": false,
-              "url": "https://trello.com/c/e7CpfMg7/1-hubbit-yml"
+              "url": "https://trello.com/c/e7CpfMg7/1-hubbityml",
+              "cover": {
+                "idAttachment": null,
+                "color": null,
+                "idUploadedBackground": null,
+                "size": "normal",
+                "brightness": "light"
+              },
+              "isTemplate": false
             }
           ]
         }
     http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:55 GMT
+  recorded_at: Mon, 25 Nov 2019 10:01:03 GMT
 - request:
     method: get
     uri: https://api.trello.com/1/cards/5711e32f5c34aa782c9804e2?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
@@ -116,469 +151,124 @@ http_interactions:
       encoding: US-ASCII
       string: ''
     headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      User-Agent: Ruby
+      Accept: "*/*"
+      User-Agent: "<User-Agent>"
+      Accept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3
   response:
     status:
       code: 200
       message: OK
     headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
+      X-Dns-Prefetch-Control: 'off'
       X-Frame-Options: DENY
+      Strict-Transport-Security: max-age=15552000
+      X-Download-Options: noopen
+      Surrogate-Control: no-store
+      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+      Pragma: no-cache
+      Expires: Thu, 01 Jan 1970 00:00:00
+      X-Content-Type-Options: nosniff
+      Referrer-Policy: strict-origin-when-cross-origin
+      X-Xss-Protection: 1; mode=block
       X-Trello-Version: "<X-Trello-Version>"
       X-Trello-Environment: Production
       Access-Control-Allow-Origin: "*"
       Access-Control-Allow-Methods: GET, PUT, POST, DELETE
+      Access-Control-Allow-Headers: Authorization, Accept, Content-Type
+      Access-Control-Expose-Headers: x-rate-limit-api-key-interval-ms, x-rate-limit-api-key-max,
+        x-rate-limit-api-key-remaining, x-rate-limit-api-token-interval-ms, x-rate-limit-api-token-max,
+        x-rate-limit-api-token-remaining
+      X-Rate-Limit-Api-Token-Interval-Ms: '10000'
+      X-Rate-Limit-Api-Token-Max: '100'
+      X-Rate-Limit-Api-Token-Remaining: '98'
+      X-Rate-Limit-Api-Key-Interval-Ms: '10000'
+      X-Rate-Limit-Api-Key-Max: '300'
+      X-Rate-Limit-Api-Key-Remaining: '298'
+      X-Rate-Limit-Member-Interval-Ms: '10000'
+      X-Rate-Limit-Member-Max: '200'
+      X-Rate-Limit-Member-Remaining: '198'
       X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
       Content-Type: application/json; charset=utf-8
-      Content-Length: '852'
       Etag: "<Etag>"
       Vary: Accept-Encoding
       Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
+      Content-Length: '1400'
+      Connection: keep-alive
     body:
       encoding: UTF-8
       string: |-
         {
           "id": "5711e32f5c34aa782c9804e2",
           "badges": {
+            "attachmentsByType": {
+              "trello": {
+                "board": 0,
+                "card": 0
+              }
+            },
+            "location": false,
             "votes": 0,
             "viewingMemberVoted": false,
             "subscribed": false,
             "fogbugz": "",
-            "checkItems": 0,
-            "checkItemsChecked": 0,
-            "comments": 0,
-            "attachments": 0,
-            "description": false,
-            "due": null
-          },
-          "checkItemStates": [
-
-          ],
-          "closed": false,
-          "dateLastActivity": "2016-04-18T23:23:01.976Z",
-          "desc": "",
-          "descData": {
-            "emoji": {
-            }
-          },
-          "due": null,
-          "email": null,
-          "idBoard": "5710a96c6f3dcbddd31d6ae8",
-          "idChecklists": [
-
-          ],
-          "idLabels": [
-
-          ],
-          "idList": "57113c2348a73cf006d8dd2b",
-          "idMembers": [
-
-          ],
-          "idShort": 14,
-          "idAttachmentCover": null,
-          "manualCoverAttachment": false,
-          "labels": [
-
-          ],
-          "name": "test",
-          "pos": 262143,
-          "shortUrl": "https://trello.com/c/fC2WIL45",
-          "url": "https://trello.com/c/fC2WIL45/14-test"
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:55 GMT
-- request:
-    method: put
-    uri: https://api.trello.com/1/cards/5711e32f5c34aa782c9804e2?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: UTF-8
-      string: desc=**As%20a**%20...%0A**When**%20...%0A**I%20want%20to**%20...%0A
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      Content-Length: '67'
-      Content-Type: application/x-www-form-urlencoded
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '898'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "id": "5711e32f5c34aa782c9804e2",
-          "badges": {
-            "votes": 0,
-            "viewingMemberVoted": false,
-            "subscribed": false,
-            "fogbugz": "",
-            "checkItems": 0,
+            "checkItems": 3,
             "checkItemsChecked": 0,
             "comments": 0,
             "attachments": 0,
             "description": true,
-            "due": null
+            "due": null,
+            "dueComplete": false
           },
           "checkItemStates": [
 
           ],
           "closed": false,
-          "dateLastActivity": "2016-04-18T23:24:55.728Z",
+          "dueComplete": false,
+          "dateLastActivity": "2016-04-18T23:24:56.975Z",
           "desc": "**As a** ...\n**When** ...\n**I want to** ...\n",
           "descData": {
             "emoji": {
             }
           },
           "due": null,
+          "dueReminder": null,
           "email": null,
           "idBoard": "5710a96c6f3dcbddd31d6ae8",
           "idChecklists": [
-
-          ],
-          "idLabels": [
-
+            "57156cc7cdad7f983a6bab74",
+            "57156cc982c1d1e2b7f6e53e"
           ],
           "idList": "57113c2348a73cf006d8dd2b",
           "idMembers": [
 
           ],
+          "idMembersVoted": [
+
+          ],
           "idShort": 14,
           "idAttachmentCover": null,
-          "manualCoverAttachment": false,
           "labels": [
 
           ],
+          "idLabels": [
+
+          ],
+          "manualCoverAttachment": false,
           "name": "test",
           "pos": 262143,
+          "shortLink": "fC2WIL45",
           "shortUrl": "https://trello.com/c/fC2WIL45",
-          "url": "https://trello.com/c/fC2WIL45/14-test"
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:55 GMT
-- request:
-    method: post
-    uri: https://api.trello.com/1/cards/5711e32f5c34aa782c9804e2/checklists?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: UTF-8
-      string: name=AC
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      Content-Length: '7'
-      Content-Type: application/x-www-form-urlencoded
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '175'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "id": "57156cc7cdad7f983a6bab74",
-          "name": "AC",
-          "idBoard": "5710a96c6f3dcbddd31d6ae8",
-          "idCard": "5711e32f5c34aa782c9804e2",
-          "pos": 16384,
-          "checkItems": [
-
-          ]
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:56 GMT
-- request:
-    method: get
-    uri: https://api.trello.com/1/checklists/57156cc7cdad7f983a6bab74?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '175'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "id": "57156cc7cdad7f983a6bab74",
-          "name": "AC",
-          "idBoard": "5710a96c6f3dcbddd31d6ae8",
-          "idCard": "5711e32f5c34aa782c9804e2",
-          "pos": 16384,
-          "checkItems": [
-
-          ]
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:56 GMT
-- request:
-    method: post
-    uri: https://api.trello.com/1/checklists/57156cc7cdad7f983a6bab74/checkItems?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: UTF-8
-      string: name=copy%20updated&checked=false&pos=bottom
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      Content-Length: '44'
-      Content-Type: application/x-www-form-urlencoded
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '147'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "state": "incomplete",
-          "id": "57156cc8fd02bb445329120d",
-          "name": "copy updated",
-          "nameData": {
-            "emoji": {
-            }
+          "subscribed": false,
+          "url": "https://trello.com/c/fC2WIL45/14-test",
+          "cover": {
+            "idAttachment": null,
+            "color": null,
+            "idUploadedBackground": null,
+            "size": "normal",
+            "brightness": "light"
           },
-          "pos": 16384
+          "isTemplate": false
         }
     http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:56 GMT
-- request:
-    method: post
-    uri: https://api.trello.com/1/checklists/57156cc7cdad7f983a6bab74/checkItems?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: UTF-8
-      string: name=end-to-end%20tests&checked=false&pos=bottom
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      Content-Length: '48'
-      Content-Type: application/x-www-form-urlencoded
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '151'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "state": "incomplete",
-          "id": "57156cc8e20c3ca5d7503d2a",
-          "name": "end-to-end tests",
-          "nameData": {
-            "emoji": {
-            }
-          },
-          "pos": 32768
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:56 GMT
-- request:
-    method: post
-    uri: https://api.trello.com/1/checklists/57156cc7cdad7f983a6bab74/checkItems?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: UTF-8
-      string: name=tested%20on%20production&checked=false&pos=bottom
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      Content-Length: '54'
-      Content-Type: application/x-www-form-urlencoded
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '155'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "state": "incomplete",
-          "id": "57156cc83c61af524af029ba",
-          "name": "tested on production",
-          "nameData": {
-            "emoji": {
-            }
-          },
-          "pos": 49152
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:57 GMT
-- request:
-    method: post
-    uri: https://api.trello.com/1/cards/5711e32f5c34aa782c9804e2/checklists?key=ed1b5eeb784d6ab0f213ac9135f747f3&token=076dc5cb3c76501e9f320ef26d811d58250e2b5e959408e28390e05b4beae0c8
-    body:
-      encoding: UTF-8
-      string: name=PRs
-    headers:
-      Accept: "*/*; q=0.5, application/xml"
-      Accept-Encoding: gzip, deflate
-      Content-Length: '8'
-      Content-Type: application/x-www-form-urlencoded
-      User-Agent: Ruby
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Cache-Control: max-age=0, must-revalidate, no-cache, no-store
-      X-Content-Type-Options: nosniff
-      Strict-Transport-Security: max-age=15768000
-      X-Xss-Protection: 1; mode=block
-      X-Frame-Options: DENY
-      X-Trello-Version: "<X-Trello-Version>"
-      X-Trello-Environment: Production
-      Access-Control-Allow-Origin: "*"
-      Access-Control-Allow-Methods: GET, PUT, POST, DELETE
-      X-Server-Time: "<X-Server-Time>"
-      Expires: Thu, 01 Jan 1970 00:00:00
-      Content-Type: application/json; charset=utf-8
-      Content-Length: '176'
-      Etag: "<Etag>"
-      Vary: Accept-Encoding
-      Date: "<Date>"
-      X-Iinfo: "<X-Iinfo>"
-      X-Cdn: Incapsula
-    body:
-      encoding: UTF-8
-      string: |-
-        {
-          "id": "57156cc982c1d1e2b7f6e53e",
-          "name": "PRs",
-          "idBoard": "5710a96c6f3dcbddd31d6ae8",
-          "idCard": "5711e32f5c34aa782c9804e2",
-          "pos": 32768,
-          "checkItems": [
-
-          ]
-        }
-    http_version: 
-  recorded_at: Mon, 18 Apr 2016 23:24:57 GMT
-recorded_with: VCR 2.9.3
+  recorded_at: Mon, 25 Nov 2019 10:01:03 GMT
+recorded_with: VCR 5.0.0
